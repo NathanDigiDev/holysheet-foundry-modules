@@ -3,7 +3,7 @@
   "type": "system",
   "title": "HolySheet",
   "description": "A simple, generic and customizable D100 system for Foundry Virtual Tabletop.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
