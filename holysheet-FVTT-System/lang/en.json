@@ -91,6 +91,8 @@
   "HOLYSHEET.Module.Resources": "Hit points",
   "HOLYSHEET.Module.SkillsTab": "Skills tab",
   "HOLYSHEET.Module.SpecialSkills": "Special skills",
+  "HOLYSHEET.Notify.ConfigSaveFailed": "HolySheet configuration could not be saved. See the console (F12).",
+  "HOLYSHEET.Notify.CurrencyRemoved": "A currency was removed while the dialog was open: its amount was ignored.",
   "HOLYSHEET.Notify.InsufficientFunds": "Not enough money for this withdrawal.",
   "HOLYSHEET.Notify.KeepOne": "At least one entry must remain.",
   "HOLYSHEET.Notify.MaxEntries": "Maximum reached: {max}.",

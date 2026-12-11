@@ -74,8 +74,8 @@
       <p class="hint">{{localize "HOLYSHEET.Config.CategoriesHint"}}</p>
       {{#each itemCategories}}
       <div class="hs-config-row hs-config-row--category">
-        <input type="text" value="{{this}}" data-setting="itemCategories" data-index="{{@index}}" />
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="itemCategories" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+        <input type="text" value="{{this}}" data-setting="itemCategories" data-index="{{@index}}" data-original="{{this}}" />
+        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="itemCategories" data-index="{{@index}}" data-original="{{this}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
       </div>
       {{/each}}
     </section>

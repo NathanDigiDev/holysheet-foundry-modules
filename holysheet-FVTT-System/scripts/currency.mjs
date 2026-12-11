@@ -76,6 +76,30 @@ function getCurrencyUpdateFromTotal(currencies, weights, total) {
  */
 export function getCurrencyAdjustmentUpdate(currencies, amounts, operation) {
   const update = {};
+  const adjustmentOf = (currency) => Math.max(0, Math.floor(Number(amounts[currency.key]) || 0));
+  const pathOf = (currency) => `system.currencies.${currency.key}.amount`;
+
+  // Ajout : chaque monnaie recoit exactement le montant saisi, sans conversion
+  // (ajouter 2 credits ne doit pas transformer 10 cuivres en 1 or).
+  if (operation === "add") {
+    for (const currency of currencies) {
+      const adjustment = adjustmentOf(currency);
+      if (adjustment) update[pathOf(currency)] = Math.floor(Number(currency.amount ?? 0)) + adjustment;
+    }
+    return update;
+  }
+
+  // Retrait payable monnaie par monnaie : on retire tel quel, sans conversion.
+  if (currencies.every((currency) => Number(currency.amount ?? 0) >= adjustmentOf(currency))) {
+    for (const currency of currencies) {
+      const adjustment = adjustmentOf(currency);
+      if (adjustment) update[pathOf(currency)] = Math.floor(Number(currency.amount ?? 0)) - adjustment;
+    }
+    return update;
+  }
+
+  // Sinon il faut « faire la monnaie » : on passe par le total de chaque groupe
+  // de monnaies liees (comportement de la 0.2.x), ce qui redistribue le groupe.
   for (const component of getCurrencyComponents(currencies)) {
     if (component.length === 1) {
       const currency = component[0];

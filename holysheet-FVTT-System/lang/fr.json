@@ -91,6 +91,8 @@
   "HOLYSHEET.Module.Resources": "Points de vie",
   "HOLYSHEET.Module.SkillsTab": "Onglet Compétences",
   "HOLYSHEET.Module.SpecialSkills": "Compétences spéciales",
+  "HOLYSHEET.Notify.ConfigSaveFailed": "La configuration HolySheet n'a pas pu être enregistrée. Voir la console (F12).",
+  "HOLYSHEET.Notify.CurrencyRemoved": "Une monnaie a été supprimée pendant la saisie : son montant a été ignoré.",
   "HOLYSHEET.Notify.InsufficientFunds": "Fonds insuffisants pour ce retrait.",
   "HOLYSHEET.Notify.KeepOne": "Il doit rester au moins une entrée.",
   "HOLYSHEET.Notify.MaxEntries": "Maximum atteint : {max}.",

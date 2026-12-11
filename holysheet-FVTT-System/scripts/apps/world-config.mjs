@@ -58,7 +58,10 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
   #queue = Promise.resolve();
 
   #enqueue(operation) {
-    this.#queue = this.#queue.then(operation).catch((error) => console.error("HolySheet | Configuration", error));
+    this.#queue = this.#queue.then(operation).catch((error) => {
+      console.error("HolySheet | Configuration", error);
+      ui.notifications.error(localize("HOLYSHEET.Notify.ConfigSaveFailed"));
+    });
     return this.#queue;
   }
 
@@ -132,8 +135,9 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     }
 
     if (setting === "itemCategories") {
-      const index = Number(input.dataset.index);
-      if (!(index in world.itemCategories)) return;
+      // Les categories n'ont pas de cle : on cible par nom d'origine + position.
+      const index = findCategoryIndex(world.itemCategories, input.dataset);
+      if (index < 0) return;
       world.itemCategories[index] = String(input.value || localize("HOLYSHEET.Default.Category")).trim();
       return this.#save(setting, world.itemCategories);
     }
@@ -227,7 +231,9 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     const entries = getHolySheetWorldConfig()[setting];
     if (!Array.isArray(entries)) return;
     // Cible par cle stable (pas par position : un autre MJ a pu reordonner la liste).
-    const index = dataset.key ? entries.findIndex((entry) => entry?.key === dataset.key) : Number(dataset.index);
+    const index = dataset.key
+      ? entries.findIndex((entry) => entry?.key === dataset.key)
+      : setting === "itemCategories" ? findCategoryIndex(entries, dataset) : Number(dataset.index);
     if (!(index in entries)) return;
 
     // Il faut garder au moins une entree, sauf pour les etats (liste vide autorisee).
@@ -266,4 +272,11 @@ function findEntry(entries, dataset) {
   if (!Array.isArray(entries)) return null;
   if (dataset.key) return entries.find((entry) => entry?.key === dataset.key) ?? null;
   return entries[Number(dataset.index)] ?? null;
+}
+
+function findCategoryIndex(categories, dataset) {
+  const index = Number(dataset.index);
+  if (dataset.original === undefined) return index in categories ? index : -1;
+  if (categories[index] === dataset.original) return index;
+  return categories.indexOf(dataset.original);
 }

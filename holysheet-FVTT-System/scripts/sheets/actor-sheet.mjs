@@ -133,19 +133,36 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     return context;
   }
 
+  /** Un re-rendu est en attente tant qu'un editeur de texte riche est ouvert. */
+  #pendingRender = false;
+
+  #hasOpenDraft() {
+    return Array.from(this.element?.querySelectorAll("prose-mirror") ?? []).some((editor) => editor.open && editor.isDirty?.());
+  }
+
   /**
-   * Un re-rendu remplace le DOM : un editeur de texte riche ouvert perdrait
-   * le texte en cours de saisie (clic sur le cadenas, etat coche, reglage MJ
-   * modifie...). On enregistre donc d'abord tout editeur ouvert et modifie.
+   * Un re-rendu remplace le DOM : un editeur de texte riche ouvert perdrait le
+   * texte en cours de saisie (clic sur un etat, modification du MJ, reglage du
+   * monde...). Tant qu'un brouillon est ouvert, on DIFFERE le re-rendu au lieu
+   * d'enregistrer a la place du joueur (ce qui ecraserait une version du MJ).
+   * Le rendu differe part a la fermeture de l'editeur.
    */
-  async _preRender(context, options) {
-    await super._preRender(context, options);
-    if (!this.rendered || !this.isEditable) return;
+  render(options = {}, _options = {}) {
+    if (this.rendered && this.#hasOpenDraft()) {
+      this.#pendingRender = true;
+      return Promise.resolve(this);
+    }
+    return super.render(options, _options);
+  }
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
     for (const editor of this.element.querySelectorAll("prose-mirror")) {
-      if (!editor.open || !editor.isDirty?.()) continue;
-      editor.save();
-      const name = editor.getAttribute("name");
-      if (name) await this.document.update({ [name]: editor.value });
+      editor.addEventListener("close", () => {
+        if (!this.#pendingRender) return;
+        this.#pendingRender = false;
+        this.render();
+      });
     }
   }
 
@@ -409,6 +426,10 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     // Solde relu APRES la fermeture du dialogue : un ajout fait entre-temps
     // (par le MJ par exemple) n'est pas ecrase.
     const fresh = this.#prepareCurrencies(getHolySheetWorldConfig().currencies, this.actor.system);
+    const known = new Set(fresh.map((currency) => currency.key));
+    if (Object.entries(result.amounts).some(([key, amount]) => amount > 0 && !known.has(key))) {
+      ui.notifications.warn(localize("HOLYSHEET.Notify.CurrencyRemoved"));
+    }
     const update = getCurrencyAdjustmentUpdate(fresh, result.amounts, result.operation);
     if (!update) return ui.notifications.warn(localize("HOLYSHEET.Notify.InsufficientFunds"));
     await this.actor.update(update);
