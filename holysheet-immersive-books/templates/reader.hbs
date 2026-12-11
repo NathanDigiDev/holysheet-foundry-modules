@@ -1,0 +1,49 @@
+<div class="ib-root" tabindex="0">
+  {{#if canRead}}
+    {{#if hasPages}}
+      <div class="ib-stage" data-stage></div>
+      <button type="button" class="ib-nav ib-nav-prev" data-action="ibPrev" aria-label="{{localize "IMMERSIVE_BOOKS.Actions.Previous"}}">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button type="button" class="ib-nav ib-nav-next" data-action="ibNext" aria-label="{{localize "IMMERSIVE_BOOKS.Actions.Next"}}">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="ib-counter" data-counter></div>
+    {{else}}
+      <div class="ib-empty">
+        <img src="{{img}}" alt="">
+        <p>{{localize "IMMERSIVE_BOOKS.Reader.NoPages"}}</p>
+        {{#if isGM}}
+          <button type="button" class="ib-btn" data-action="ibConfigure">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "IMMERSIVE_BOOKS.Actions.Configure"}}
+          </button>
+        {{/if}}
+      </div>
+    {{/if}}
+  {{else}}
+    <div class="ib-empty">
+      <img src="{{img}}" alt="">
+      <p>{{localize "IMMERSIVE_BOOKS.Reader.NotOwner"}}</p>
+    </div>
+  {{/if}}
+
+  {{!-- Barre d'outils : invisible tant que la souris n'est pas sur le livre. --}}
+  <div class="ib-toolbar">
+    <span class="ib-grip" data-grip data-tooltip="{{localize "IMMERSIVE_BOOKS.Actions.Move"}}">
+      <i class="fa-solid fa-grip-vertical"></i>
+      <span class="ib-title">{{name}}</span>
+    </span>
+    {{#if isGM}}
+      <button type="button" class="ib-tool" data-action="ibConfigure" data-tooltip="{{localize "IMMERSIVE_BOOKS.Actions.Configure"}}">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+      <button type="button" class="ib-tool" data-action="ibClassicSheet" data-tooltip="{{localize "IMMERSIVE_BOOKS.Actions.ClassicSheet"}}">
+        <i class="fa-solid fa-file-lines"></i>
+      </button>
+    {{/if}}
+    <button type="button" class="ib-tool" data-action="ibClose" data-tooltip="{{localize "IMMERSIVE_BOOKS.Actions.Close"}}">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+  <span class="ib-resize" data-resize data-tooltip="{{localize "IMMERSIVE_BOOKS.Actions.Resize"}}"></span>
+</div>

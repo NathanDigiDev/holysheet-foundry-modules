@@ -1,0 +1,92 @@
+<div class="ib-wizard">
+  <ol class="ib-steps">
+    {{#each steps}}
+      <li class="{{#if active}}active{{/if}} {{#if done}}done{{/if}}">
+        <span class="ib-step-dot">{{number}}</span>{{label}}
+      </li>
+    {{/each}}
+  </ol>
+
+  <div class="ib-wizard-body">
+    {{#if isStepSetup}}
+      <label class="ib-name">
+        <span>{{localize "IMMERSIVE_BOOKS.Wizard.Name"}}</span>
+        <input type="text" data-name value="{{itemName}}" autocomplete="off">
+      </label>
+      <h3>{{localize "IMMERSIVE_BOOKS.Wizard.ChooseFormat"}}</h3>
+      <div class="ib-cards ib-cards-formats">
+        {{#each formats}}
+          <button type="button" class="ib-card {{#if selected}}selected{{/if}}" data-action="pickFormat" data-format="{{id}}">
+            <span class="ib-format-shape {{#if isAuto}}ib-format-auto{{/if}}" style="aspect-ratio: {{width}} / {{height}}"></span>
+            <strong>{{label}}</strong>
+            <small>{{#if isAuto}}{{localize "IMMERSIVE_BOOKS.Formats.autoHint"}}{{else}}{{width}}:{{height}}{{/if}}</small>
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if isStepImages}}
+      <div class="ib-drop" data-drop>
+        <i class="fa-solid fa-images"></i>
+        <strong>{{localize "IMMERSIVE_BOOKS.Wizard.Drop"}}</strong>
+        <small>{{localize "IMMERSIVE_BOOKS.Wizard.DropHint"}}</small>
+        <div class="ib-drop-actions">
+          <button type="button" class="ib-btn small" data-action="browse">
+            <i class="fa-solid fa-folder-open"></i> {{localize "IMMERSIVE_BOOKS.Wizard.Browse"}}
+          </button>
+          <button type="button" class="ib-btn small" data-action="fromFoundry">
+            <i class="fa-solid fa-server"></i> {{localize "IMMERSIVE_BOOKS.Wizard.FromFoundry"}}
+          </button>
+        </div>
+        <input type="file" multiple accept="image/*,.pdf,application/pdf" data-file-input hidden>
+        <div class="ib-progress" data-progress>{{progress}}</div>
+      </div>
+
+      {{#if showToggles}}
+        <div class="ib-toggles">
+          <label><input type="checkbox" data-toggle="cover" {{checked cover}}> {{localize "IMMERSIVE_BOOKS.Wizard.Cover"}}</label>
+          <label><input type="checkbox" data-toggle="back" {{checked back}}> {{localize "IMMERSIVE_BOOKS.Wizard.BackCover"}}</label>
+        </div>
+      {{/if}}
+
+      {{#if pages.length}}
+        <p class="ib-muted">{{pageCount}} · {{localize "IMMERSIVE_BOOKS.Wizard.DragHint"}}</p>
+        <ul class="ib-thumbs" style="--ib-thumb-ratio: {{thumbRatio}}">
+          {{#each pages}}
+            <li class="ib-thumb" draggable="true" data-index="{{index}}">
+              <img src="{{src}}" alt="" draggable="false">
+              {{#if badge}}<span class="ib-badge">{{badge}}</span>{{/if}}
+              <span class="ib-thumb-name">{{name}}</span>
+              <button type="button" class="ib-thumb-remove" data-action="removePage" data-index="{{index}}" data-tooltip="{{localize "IMMERSIVE_BOOKS.Wizard.RemovePage"}}">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      {{/if}}
+    {{/if}}
+  </div>
+
+  <footer class="ib-wizard-footer">
+    {{#if wasReadable}}
+      <button type="button" class="ib-btn small danger" data-action="removeReading">
+        <i class="fa-solid fa-book-skull"></i> {{localize "IMMERSIVE_BOOKS.Actions.RemoveReading"}}
+      </button>
+    {{/if}}
+    <span class="ib-spacer"></span>
+    {{#unless isFirstStep}}
+      <button type="button" class="ib-btn" data-action="previousStep">
+        <i class="fa-solid fa-arrow-left"></i> {{localize "IMMERSIVE_BOOKS.Wizard.Back"}}
+      </button>
+    {{/unless}}
+    {{#if isLastStep}}
+      <button type="button" class="ib-btn primary" data-action="finish" {{disabled busy}}>
+        <i class="fa-solid fa-check"></i> {{localize "IMMERSIVE_BOOKS.Wizard.Finish"}}
+      </button>
+    {{else}}
+      <button type="button" class="ib-btn primary" data-action="nextStep">
+        {{localize "IMMERSIVE_BOOKS.Wizard.Next"}} <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    {{/if}}
+  </footer>
+</div>
