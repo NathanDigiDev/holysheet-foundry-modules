@@ -1,5 +1,5 @@
 import { getHolySheetWorldConfig, SYSTEM_ID } from "../config.mjs";
-import { enrichHTML, pickImage, plainTextToHTML } from "../utils.mjs";
+import { dropUntouchedRichText, enrichHTML, pickImage, plainTextToHTML } from "../utils.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -50,6 +50,12 @@ export class HolySheetItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) 
       }
     };
     return context;
+  }
+
+  /** N'ecrit un champ riche que s'il a vraiment change (voir utils.mjs). */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    return dropUntouchedRichText(submitData, this.document, ["system.description"]);
   }
 
   async _onFirstRender(context, options) {

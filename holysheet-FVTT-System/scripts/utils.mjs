@@ -52,3 +52,25 @@ export function pickImage(current, callback) {
   const FilePicker = foundry.applications.apps.FilePicker.implementation;
   return new FilePicker({ type: "image", current, callback }).render({ force: true });
 }
+
+/**
+ * L'editeur riche recoit la version HTML d'une ancienne description en texte
+ * brut. Sans precaution, la modification de N'IMPORTE QUEL autre champ
+ * renverrait cette version HTML et convertirait definitivement le texte.
+ * On retire donc des donnees soumises un champ riche reste identique a sa
+ * conversion d'affichage : il n'est ecrit que si l'utilisateur l'a modifie.
+ */
+export function dropUntouchedRichText(submitData, document, paths) {
+  for (const path of paths) {
+    // Donnees imbriquees ({system: {description}}) ou a plat ({"system.description"}).
+    const flat = Object.hasOwn(submitData, path);
+    const submitted = flat ? submitData[path] : foundry.utils.getProperty(submitData, path);
+    if (submitted === undefined) continue;
+    const stored = foundry.utils.getProperty(document, path);
+    if (submitted === stored || submitted === plainTextToHTML(stored)) {
+      if (flat) delete submitData[path];
+      else foundry.utils.deleteProperty(submitData, path);
+    }
+  }
+  return submitData;
+}

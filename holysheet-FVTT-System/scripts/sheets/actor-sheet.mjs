@@ -2,7 +2,7 @@ import { clampPercent, getHolySheetWorldConfig, SYSTEM_ID } from "../config.mjs"
 import { getCurrencyAdjustmentUpdate, getCurrencyNormalizeUpdate } from "../currency.mjs";
 import { confirmDelete, promptCurrencyAdjustment, promptRollModifier, promptSpecialSkill } from "../dialogs.mjs";
 import { promptRollD100 } from "../rolls.mjs";
-import { clampNumber, enrichHTML, localize, pickImage, plainTextToHTML } from "../utils.mjs";
+import { clampNumber, dropUntouchedRichText, enrichHTML, localize, pickImage, plainTextToHTML } from "../utils.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -164,6 +164,12 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
         this.render();
       });
     }
+  }
+
+  /** N'ecrit un champ riche que s'il a vraiment change (voir utils.mjs). */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    return dropUntouchedRichText(submitData, this.document, ["system.description", "system.history"]);
   }
 
   async _onFirstRender(context, options) {
