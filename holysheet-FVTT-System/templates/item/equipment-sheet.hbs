@@ -1,35 +1,40 @@
-<section class="holysheet-equipment">
-  <header class="hs-item-header">
-    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-    <div>
-      <textarea class="hs-name" name="name" rows="1" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}">{{item.name}}</textarea>
-      <div class="hs-item-fields">
-        <label>
-          {{localize "HOLYSHEET.Label.Category"}}
-          <select name="system.category" data-item-category>
-            {{#each hs.categoryChoices}}
-            <option value="{{label}}" {{#if selected}}selected{{/if}}>{{label}}</option>
-            {{/each}}
-          </select>
-        </label>
-        <label>
-          {{localize "HOLYSHEET.Label.Quantity"}}
-          <input name="system.quantity" type="number" value="{{system.quantity}}" min="0" />
-        </label>
-        <label>
-          {{localize "HOLYSHEET.Label.Equipable"}}
-          <input name="system.equipable" type="checkbox" {{checked system.equipable}} />
-        </label>
-        <label data-armor-value-field class="{{#unless hs.showArmorValue}}hs-hidden-field{{/unless}}">
-          {{localize "HOLYSHEET.Label.ArmorValue"}}
-          <input name="system.armorValue" type="number" value="{{system.armorValue}}" min="0" />
-        </label>
-      </div>
-    </div>
+<div class="hs-item-sheet">
+  <header class="hs-item-sheet__head">
+    <img src="{{item.img}}" alt="" {{#if hs.editable}}data-action="editItemImage" data-tooltip="{{localize "HOLYSHEET.Sheet.ChangeImage"}}"{{/if}} />
+    <input class="hs-hero__name" name="name" type="text" value="{{item.name}}" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" {{#unless hs.editable}}disabled{{/unless}} />
   </header>
 
-  <section class="hs-panel" style="margin-top:14px">
-    <h2>{{localize "HOLYSHEET.Label.Description"}}</h2>
-    <textarea name="system.description" rows="8">{{system.description}}</textarea>
-  </section>
-</section>
+  <div class="hs-scroll">
+    <div class="hs-card hs-item-sheet__fields">
+      <label>
+        <span>{{localize "HOLYSHEET.Label.Category"}}</span>
+        <select name="system.category" data-item-category {{#unless hs.editable}}disabled{{/unless}}>
+          {{#each hs.categoryChoices}}
+          <option value="{{label}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <label>
+        <span>{{localize "HOLYSHEET.Label.Quantity"}}</span>
+        <input name="system.quantity" type="number" value="{{system.quantity}}" min="0" {{#unless hs.editable}}disabled{{/unless}} />
+      </label>
+      <label class="hs-check">
+        <input name="system.equipable" type="checkbox" {{checked system.equipable}} {{#unless hs.editable}}disabled{{/unless}} />
+        <span>{{localize "HOLYSHEET.Label.Equipable"}}</span>
+      </label>
+      <label data-armor-value-field class="{{#unless hs.showArmorValue}}is-hidden{{/unless}}">
+        <span>{{localize "HOLYSHEET.Label.ArmorValue"}}</span>
+        <input name="system.armorValue" type="number" value="{{system.armorValue}}" min="0" {{#unless hs.editable}}disabled{{/unless}} />
+      </label>
+    </div>
+
+    <div class="hs-card">
+      <h2 class="hs-card__title">{{localize "HOLYSHEET.Label.Description"}}</h2>
+      {{#if hs.editable}}
+      <prose-mirror class="hs-editor" name="system.description" value="{{hs.description.raw}}" toggled>{{{hs.description.enriched}}}</prose-mirror>
+      {{else}}
+      <div class="hs-richtext">{{{hs.description.enriched}}}</div>
+      {{/if}}
+    </div>
+  </div>
+</div>

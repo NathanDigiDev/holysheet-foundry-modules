@@ -1,0 +1,15 @@
+<section class="holysheet-chat-card hs-roll hs-roll--{{outcome}}">
+  <header class="hs-roll__head">
+    <span class="hs-roll__label">{{label}}</span>
+    <span class="hs-roll__actor">{{actorName}}</span>
+  </header>
+  <div class="hs-roll__body">
+    <span class="hs-roll__natural">{{natural}}</span>
+    <span class="hs-roll__vs">/</span>
+    <span class="hs-roll__target">
+      {{finalTarget}}
+      {{#if hasModifier}}<small>({{rawTarget}} {{modifierLabel}})</small>{{/if}}
+    </span>
+  </div>
+  <footer class="hs-roll__status">{{status}}</footer>
+</section>

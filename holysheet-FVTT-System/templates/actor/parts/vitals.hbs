@@ -1,0 +1,23 @@
+{{#if hs.modules.resources}}
+<section class="hs-vitals">
+  <div class="hs-vital hs-vital--hp">
+    <span class="hs-vital__label">{{localize "HOLYSHEET.Label.Pv"}}</span>
+    <span class="hs-vital__values">
+      <input class="hs-vital__current" name="system.resources.pv.value" type="number" value="{{system.resources.pv.value}}" min="0"
+        {{#unless hs.editable}}disabled{{/unless}} aria-label="{{localize "HOLYSHEET.Label.Pv"}}" />
+      <span class="hs-vital__sep">/</span>
+      {{#if hs.editMode}}
+      <input class="hs-vital__max" name="system.resources.pv.max" type="number" value="{{system.resources.pv.max}}" min="0" aria-label="{{localize "HOLYSHEET.Placeholder.Max"}}" />
+      {{else}}
+      <span class="hs-vital__max">{{system.resources.pv.max}}</span>
+      {{/if}}
+    </span>
+  </div>
+  {{#if hs.modules.armor}}
+  <div class="hs-vital hs-vital--armor" data-tooltip="{{localize "HOLYSHEET.Sheet.ArmorHint"}}">
+    <span class="hs-vital__label"><i class="fa-solid fa-shield-halved"></i> {{localize "HOLYSHEET.Label.Armor"}}</span>
+    <span class="hs-vital__values"><strong>{{hs.armorTotal}}</strong></span>
+  </div>
+  {{/if}}
+</section>
+{{/if}}
