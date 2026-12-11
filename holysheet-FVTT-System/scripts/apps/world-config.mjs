@@ -139,7 +139,8 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
       const index = findCategoryIndex(world.itemCategories, input.dataset);
       if (index < 0) return;
       world.itemCategories[index] = String(input.value || localize("HOLYSHEET.Default.Category")).trim();
-      return this.#save(setting, world.itemCategories);
+      // Re-rendu : data-original doit suivre le nouveau nom (doublons, suppression juste apres).
+      return this.#save(setting, world.itemCategories, { rerender: true });
     }
 
     const entries = world[setting];

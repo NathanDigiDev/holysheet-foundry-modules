@@ -100,7 +100,9 @@ export function getCurrencyAdjustmentUpdate(currencies, amounts, operation) {
 
   // Sinon il faut « faire la monnaie » : on passe par le total de chaque groupe
   // de monnaies liees (comportement de la 0.2.x), ce qui redistribue le groupe.
+  // Seuls les groupes ou un montant a ete saisi sont touches.
   for (const component of getCurrencyComponents(currencies)) {
+    if (!component.some((currency) => adjustmentOf(currency) > 0)) continue;
     if (component.length === 1) {
       const currency = component[0];
       const current = Number(currency.amount ?? 0);
