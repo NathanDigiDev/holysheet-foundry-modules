@@ -57,7 +57,21 @@
   backdrop-filter: blur(7px);
   transition: border-color 0.12s, transform 0.06s, background 0.12s, box-shadow 0.12s;
 }
-.lock-config__type i { font-size: 22px; color: var(--hs-brass); }
+/* Foundry v14 impose aux <button> une hauteur fixe (≈ une ligne), un
+   line-height et une marge sur les icônes : la carte s'écrasait, l'icône
+   débordait au-dessus et le libellé en dessous. On rend la hauteur à son
+   contenu avec un sélecteur plus spécifique que celui du cœur. */
+.lock-config .lock-config__types .lock-config__type {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 72px;
+  min-width: 0;
+  justify-content: center;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+.lock-config__type i { font-size: 22px; color: var(--hs-brass); margin: 0; line-height: 1; }
 .lock-config__type:hover { background: var(--hs-glass-2); border-color: var(--hs-accent-line); }
 .lock-config__type.is-active {
   border-color: var(--hs-accent-line);
