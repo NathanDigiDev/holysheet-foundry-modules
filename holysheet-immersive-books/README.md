@@ -1,85 +1,62 @@
-# Holysheet Immersive Books for Foundry VTT
+# Holysheet Immersive Books (V2)
 
-**System-agnostic** module for Foundry VTT 13–14. A book remains a regular `JournalEntry`, but gains two dedicated experiences: an immersive reader for players and a layout workshop for the GM.
+Module FoundryVTT v14 qui transforme **n'importe quel objet** en écrit : un livre à feuilleter, ou une simple note s'il n'a qu'une page. Le joueur l'ouvre depuis son inventaire, et au lieu de la fiche habituelle il voit un lecteur sans cadre qu'il peut redimensionner sans déformer l'écrit.
 
-## Immersive reader
-
-- No Foundry window frame: only the book, its close button and the darkened scene.
-- Standalone front and back covers; interior pages shown as two-page spreads.
-- Fixed layout, identical for every player, with single-page mode on small screens.
-- Full-frame image pages or pages composed of blocks.
-- Navigation through page corners, keyboard and private bookmarks.
-- Private, draggable sticky note attached to each page.
-- Pages can be visible, GM-only, or locked behind a customizable visual.
-- GM action "Show this page to everyone".
-
-## Book workshop
-
-- Page thumbnails and reordering on the left, canvas in the center, properties on the right.
-- Image pages with cropping and focal point.
-- Text, image, callout, decoration, shape and page-number blocks.
-- Move, resize, rotate, opacity, layers, multi-selection and alignment.
-- Toggleable grid and snapping.
-- Visual detection of overflowing text.
-- Built-in templates: chapter, illustration, two columns, letter and bestiary.
-- Personal templates stored in the user's flags.
-- Auto-saved draft, explicit publishing, undo/redo and five published versions.
-- Recoverable trash until publication.
-- Single-GM editing lock.
-
-## Data
-
-- The Journal and its `JournalEntryPage` documents remain the Foundry documents of record.
-- The model, draft, published version and history are stored in `flags.holysheet-immersive-books.book`.
-- Bookmarks, notes and personal templates are stored in the flags of the relevant `User`.
-- No reading position is remembered: every opening starts at the cover.
+Fonctionne avec tous les systèmes. Testé en priorité avec HolySheet.
 
 ## Installation
 
-Install from the Foundry setup screen using this manifest URL:
+Depuis l'écran Setup de Foundry, avec ce manifest :
 
 ```text
 https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-immersive-books-module.json
 ```
 
-## Development installation
+> **Version 2 : changement complet.** La V1 transformait des Journaux en livres. La V2 transforme des **objets**. Les livres V1 ne sont pas convertis.
 
-Copy this folder into `Data/modules/holysheet-immersive-books`, then enable **Holysheet Immersive Books** in the world. The manifest is `module.json`.
+## Côté MJ
 
-## Usage
+1. **Créer un écrit** dans l'onglet Objets, ou **Rendre lisible** (icône livre) dans l'en-tête de n'importe quelle fiche d'objet.
+2. L'assistant tient en 2 écrans :
+   - **Nom et format** : le nom de l'écrit, et son format : Libre (suit la 1re image), Grimoire 2:3, Carnet de poche 3:4, Atlas 4:3, Codex carré 1:1.
+   - **Pages** : glisse toutes les images d'un coup (jpg, png, webp, avif, gif) ou un PDF. Elles sont rangées par nom de fichier (`01`, `02`… `10`), puis réordonnables par glisser-déposer. Une seule page fait une note. À partir de 2 pages, la 1re est la couverture et la dernière la 4e de couverture (désactivable).
+3. **Terminer** : l'objet devient lisible. Si son icône était celle par défaut, elle est remplacée par la couverture.
 
-1. In the Journal sidebar, click **Create book**.
-2. Compose the pages in the workshop; the draft is saved automatically.
-3. Use **Preview** to review the draft.
-4. Click **Publish** to make the version visible to players.
-5. Give the Journal at least the **Observer** permission.
+Depuis le lecteur, le MJ a deux boutons de plus : **Configurer** (rouvre l'assistant) et **Fiche classique** (poids, prix, description…). « Retirer le mode lecture » est en bas de l'assistant.
 
-Double-clicking a book in the Journal sidebar opens the reader directly. The context menu also lets you open the workshop or the native Journal.
+Les images sont envoyées dans `worlds/<monde>/holysheet-books/<idObjet>/`. Un PDF est découpé en une image WebP par page, avec le pdf.js fourni par Foundry.
+
+## Côté joueur
+
+- Clic gauche sur l'objet : le lecteur s'ouvre.
+- Au survol : déplacer (barre du titre), fermer, flèches, compteur, poignée de redimensionnement dans le coin bas droit. Chaque joueur retrouve la taille qu'il a choisie.
+- Le livre se déplace en le saisissant directement. Flèches du clavier, Page préc./suiv., Début/Fin.
+- Écran étroit (moins de 900 px) : un livre passe en page simple.
+- Seuls les propriétaires de l'objet (et le MJ) voient le contenu.
+
+## API
 
 ```js
-game.immersiveBooks.open("JOURNAL_ID");
-game.immersiveBooks.design("JOURNAL_ID");
-game.immersiveBooks.create();
-game.immersiveBooks.showToAll("JOURNAL_ID", "PAGE_LAYOUT_ID");
+const api = game.modules.get("holysheet-immersive-books").api;
+api.open(item);            // ouvre le lecteur
+api.configure(item);       // ouvre l'assistant (MJ)
+api.createWritten();       // crée un objet et ouvre l'assistant
+api.isReadable(item);
+api.openClassicSheet(item);
 ```
 
-## Local verification
+## Comment ça marche
 
-```powershell
-npm run check
-npm test
+Le module enregistre une feuille d'objet (`ReadableItemSheet`) pour tous les types d'objets, sans en faire la feuille par défaut. Rendre un objet lisible écrit `flags.core.sheetClass` sur cet objet : Foundry ouvre alors le lecteur partout où le système ouvre la fiche. Les données de l'écrit sont dans `flags.holysheet-immersive-books.readable`.
+
+## Développement
+
+```bash
+npm test        # logique pure (scripts/model.mjs)
+npm run check   # syntaxe des scripts + JSON
 ```
 
-## Bugs
+## Limites connues
 
-Please report issues on GitHub:
-
-```text
-https://github.com/NathanDigiDev/holysheet-foundry-modules/issues
-```
-
-## License
-
-MIT.
-
-The project borrows from [Xbozon/storyteller](https://github.com/Xbozon/storyteller) the idea of presenting a Journal as a book, but uses `ApplicationV2`, publishable drafts and a native composer without `turn.js`.
+- Retirer une page ou le mode lecture ne supprime pas les fichiers du serveur (Foundry n'offre pas de suppression de fichier côté client).
+- Si pdf.js n'est pas trouvé dans Foundry, le module le charge depuis jsDelivr.

@@ -2,14 +2,13 @@
   "id": "holysheet-immersive-books",
   "type": "module",
   "title": "Holysheet Immersive Books",
-  "description": "Turns Foundry journals into immersive page-turning books with covers, bookmarks, personal notes and a GM layout workshop.",
-  "version": "1.0.10",
+  "description": "Turns any item into a readable writing: a book to leaf through, or a one-page note. Players open it from their inventory in a frameless, resizable reader.",
+  "version": "2.0.0",
   "authors": [
     {
       "name": "Hal"
     }
   ],
-  "media": [],
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -18,6 +17,7 @@
     "scripts/main.mjs"
   ],
   "styles": [
+    "styles/holysheet.css",
     "styles/immersive-books.css"
   ],
   "languages": [
@@ -32,12 +32,13 @@
       "path": "lang/en.json"
     }
   ],
-  "socket": true,
+  "socket": false,
+  "media": [],
   "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
   "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-immersive-books-module.json",
   "download": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-immersive-books.zip",
-  "license": "https://opensource.org/licenses/MIT",
   "readme": "https://github.com/NathanDigiDev/holysheet-foundry-modules/blob/main/holysheet-immersive-books/README.md",
   "changelog": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases",
-  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues"
+  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues",
+  "license": "https://opensource.org/licenses/MIT"
 }
