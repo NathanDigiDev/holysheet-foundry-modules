@@ -161,6 +161,17 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
   async _onRender(context, options) {
     await super._onRender(context, options);
+    // Glisser un objet de l'inventaire (vers un autre acteur, la barre de
+    // macros, le repertoire...) : on fournit les donnees de drag Foundry.
+    for (const row of this.element.querySelectorAll(".hs-item[data-item-id]")) {
+      row.addEventListener("dragstart", (event) => {
+        const item = this.actor.items.get(row.dataset.itemId);
+        if (!item) return;
+        event.stopPropagation();
+        event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+        event.dataTransfer.effectAllowed = "copyMove";
+      });
+    }
     for (const fold of this.element.querySelectorAll("details[data-fold]")) {
       fold.addEventListener("toggle", () => {
         if (fold.open) this._openFolds.add(fold.dataset.fold);
@@ -184,6 +195,14 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
+
+    // Depot d'objet sur la fiche. Le gestionnaire de Foundry peut aussi le
+    // traiter : _onDropItem ignore un evenement deja traite (pas de doublon).
+    this.element.addEventListener("dragover", (event) => event.preventDefault());
+    this.element.addEventListener("drop", (event) => {
+      const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+      if (data?.type === "Item") this._onDrop(event);
+    });
     const html = this.element;
 
     // Apercu en direct d'une jauge pendant qu'on la fait glisser.
@@ -389,7 +408,29 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (!item) return;
     const delta = Number(target.dataset.delta) || 0;
-    await item.update({ "system.quantity": Math.max(0, Number(item.system.quantity ?? 0) + delta) });
+    const quantity = Math.max(0, Number(item.system.quantity ?? 0) + delta);
+    // Passage a 0 : on propose de retirer l'objet de l'inventaire.
+    if (quantity === 0 && delta < 0 && (await confirmDelete(item.name))) return item.delete();
+    await item.update({ "system.quantity": quantity });
+  }
+
+  /**
+   * Objet depose sur la fiche.
+   * - meme acteur : tri (comportement Foundry) ;
+   * - autre acteur dont on est proprietaire : TRANSFERT (cree ici, retire la-bas) ;
+   * - sinon (compendium, repertoire, acteur d'un autre joueur) : copie.
+   */
+  async _onDropItem(event, item) {
+    if (event.hsHandled) return null;
+    event.hsHandled = true;
+    if (!this.isEditable) return null;
+
+    const source = item.parent;
+    const created = await super._onDropItem(event, item);
+    if (source instanceof Actor && source !== this.actor && source.isOwner && created) {
+      await item.delete();
+    }
+    return created;
   }
 
   static async #onAdjustCurrency() {
