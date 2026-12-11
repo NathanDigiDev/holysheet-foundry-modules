@@ -1,9 +1,9 @@
 {
   "id": "holysheet-item-storage",
   "type": "module",
-  "title": "HolySheet Item Storage",
-  "description": "System-agnostic containers for Foundry VTT v14, with HolySheet-aware item creation, live shared inventories, canvas placement, and GM locking.",
-  "version": "0.1.2",
+  "title": "HolySheet Item Storage (Deprecated)",
+  "description": "DEPRECATED: No longer maintained. The module still works but will receive no further updates. System-agnostic containers for Foundry VTT v14, with HolySheet-aware item creation, live shared inventories, canvas placement, and GM locking.",
+  "version": "0.1.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14.364",
@@ -29,7 +29,7 @@
     },
     {
       "lang": "fr",
-      "name": "Fran\u00e7ais",
+      "name": "Français",
       "path": "lang/fr.json"
     }
   ],

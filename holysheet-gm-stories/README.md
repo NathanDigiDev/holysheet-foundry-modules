@@ -1,5 +1,9 @@
 # HolySheet GM Stories
 
+> **⚠️ Deprecated / Déprécié** — This module is no longer maintained and will receive no further updates. Existing installs keep working.
+>
+> Ce module n'est plus maintenu et ne recevra plus de mise à jour. Les installations existantes continuent de fonctionner.
+
 GM-only note workspace for Foundry VTT v14.
 
 ## Features

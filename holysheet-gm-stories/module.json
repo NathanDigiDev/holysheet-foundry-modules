@@ -1,9 +1,9 @@
 {
   "id": "holysheet-gm-stories",
   "type": "module",
-  "title": "HolySheet GM Stories",
-  "description": "A GM-only Obsidian-inspired note workspace for Foundry VTT v14 with markdown files, nested folders, optional linked documents, floating access, and scene shortcuts.",
-  "version": "0.1.3",
+  "title": "HolySheet GM Stories (Deprecated)",
+  "description": "DEPRECATED: No longer maintained. The module still works but will receive no further updates. A GM-only Obsidian-inspired note workspace for Foundry VTT v14 with markdown files, nested folders, optional linked documents, floating access, and scene shortcuts.",
+  "version": "0.1.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14",

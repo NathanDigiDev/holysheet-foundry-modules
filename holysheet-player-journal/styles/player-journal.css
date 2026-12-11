@@ -1,0 +1,402 @@
+/* =========================================================================
+   Holysheet Player Journal — habillage (jetons --hs-* uniquement)
+   ========================================================================= */
+
+/* ---- Fenêtre ------------------------------------------------------------- */
+.pj-app .window-content {
+  padding: 0;
+  background:
+    radial-gradient(ellipse at top left, var(--hs-accent-soft), transparent 55%),
+    var(--hs-bg-0);
+}
+
+.pj-root {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) 1fr;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---- Colonne de gauche --------------------------------------------------- */
+.pj-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px;
+  border-right: 1px solid var(--hs-glass-line-soft);
+  background: var(--hs-glass);
+}
+
+.pj-tabs { display: flex; gap: 6px; }
+.pj-tab {
+  flex: 1;
+  padding: 6px 8px;
+  font-family: var(--hs-title);
+  letter-spacing: 0.04em;
+}
+.pj-tab.active {
+  border-color: var(--hs-accent-line);
+  color: var(--hs-ink-strong);
+  background: var(--hs-accent-soft);
+  box-shadow: 0 0 12px var(--hs-accent-soft);
+}
+
+.pj-gm-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85em;
+  color: var(--hs-muted);
+}
+.pj-gm-filter select { flex: 1; }
+
+.pj-create {
+  padding: 6px;
+  border-color: var(--hs-accent-line);
+  color: var(--hs-accent-bright);
+}
+
+.pj-list { flex: 1; min-height: 0; overflow-y: auto; }
+
+.pj-group { margin-bottom: 6px; }
+.pj-group > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px;
+  font-family: var(--hs-title);
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hs-brass);
+  cursor: pointer;
+  border-bottom: 1px solid var(--hs-brass-soft);
+}
+.pj-group ul { margin: 4px 0 0; padding: 0; list-style: none; }
+
+.pj-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--hs-r-sm);
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+.pj-item:hover { background: var(--hs-glass-2); }
+.pj-item.selected {
+  border-color: var(--hs-accent-line);
+  background: var(--hs-accent-soft);
+}
+.pj-item.status-failed .pj-item-name { text-decoration: line-through; color: var(--hs-muted); }
+.pj-item.status-done .pj-item-name { color: var(--hs-muted); }
+.pj-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-lock { color: var(--hs-brass); font-size: 0.8em; }
+
+.pj-count,
+.pj-progress-chip {
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 0.75em;
+  color: var(--hs-ink);
+  background: var(--hs-glass-2);
+  border: 1px solid var(--hs-glass-line-soft);
+}
+
+.pj-follow { color: var(--hs-muted); }
+.pj-follow.on,
+.pj-icon.on { color: var(--hs-brass-bright); }
+
+.pj-empty,
+.pj-hint { color: var(--hs-muted); font-style: italic; font-size: 0.9em; }
+
+/* ---- Détail -------------------------------------------------------------- */
+.pj-detail { min-height: 0; overflow-y: auto; padding: 14px 18px; }
+
+.pj-doc { display: flex; flex-direction: column; gap: 10px; }
+
+.pj-doc-header { display: flex; align-items: center; gap: 8px; }
+.pj-title {
+  flex: 1;
+  height: auto;
+  padding: 4px 8px;
+  font-family: var(--hs-title);
+  font-size: 1.35em;
+  color: var(--hs-ink-strong);
+  background: transparent;
+  border-color: transparent;
+}
+.pj-title:hover:not(:disabled) { border-color: var(--hs-glass-line-soft); }
+.pj-status { width: auto; }
+.pj-status.status-active { border-color: var(--hs-accent-line); }
+.pj-status.status-done { border-color: var(--hs-brass-soft); }
+
+.pj-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+  color: var(--hs-muted);
+}
+.pj-meta select { width: auto; }
+.pj-category { display: flex; align-items: center; gap: 6px; }
+.pj-category input { width: 180px; }
+
+.pj-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+}
+.pj-share legend { padding: 0 4px; color: var(--hs-brass); font-family: var(--hs-title); font-size: 0.85em; }
+.pj-share label { display: flex; align-items: center; gap: 4px; }
+
+.pj-doc h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding-bottom: 3px;
+  font-family: var(--hs-title);
+  font-size: 1em;
+  color: var(--hs-brass-bright);
+  border-bottom: 1px solid var(--hs-brass-soft);
+}
+
+.pj-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--hs-glass-2);
+  overflow: hidden;
+}
+.pj-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--hs-accent-deep), var(--hs-accent-bright));
+  box-shadow: 0 0 10px var(--hs-accent-glow);
+  transition: width 200ms ease;
+}
+
+/* Textes libres : lecture, puis champ + Valider */
+.pj-text-view {
+  position: relative;
+  min-height: 2.2em;
+  padding: 6px 28px 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--hs-r-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.pj-text.tall .pj-text-view { min-height: 240px; }
+.pj-text-view.editable { cursor: text; }
+.pj-text-view.editable:hover { border-color: var(--hs-glass-line-soft); background: var(--hs-glass); }
+.pj-text-pen {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.8em;
+  color: var(--hs-muted);
+  opacity: 0;
+  transition: opacity 130ms ease;
+}
+.pj-text-view.editable:hover .pj-text-pen { opacity: 1; }
+.pj-text textarea {
+  width: 100%;
+  min-height: 6em;
+  padding: 8px;
+  resize: vertical;
+  line-height: 1.45;
+  font-family: var(--hs-body);
+}
+.pj-text.tall textarea { min-height: 260px; }
+.pj-text-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+.pj-text-actions .pj-hint { flex: 1; font-size: 0.8em; }
+.pj-text-actions button { width: auto; padding: 3px 12px; }
+.pj-primary { border-color: var(--hs-accent-line); color: var(--hs-accent-bright); }
+.pj-add-details { font-size: 0.8em; color: var(--hs-muted); cursor: pointer; }
+.pj-add-details:hover { color: var(--hs-accent-bright); }
+
+/* Tâches */
+.pj-tasks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.pj-task {
+  padding: 4px 6px;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass);
+}
+.pj-task-line { display: flex; align-items: center; gap: 6px; }
+.pj-task-text { flex: 1; background: transparent; border-color: transparent; }
+.pj-task-text:hover:not(:disabled) { border-color: var(--hs-glass-line-soft); }
+.pj-task.done .pj-task-text { text-decoration: line-through; color: var(--hs-muted); }
+.pj-task-desc { margin: 2px 0 2px 24px; font-size: 0.92em; }
+
+.pj-new-task { display: flex; gap: 6px; }
+.pj-new-task input { flex: 1; }
+.pj-new-task button { width: 34px; flex: none; }
+
+.pj-doc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hs-glass-line-soft);
+}
+.pj-doc-footer button { width: auto; padding: 4px 12px; }
+.pj-danger:hover { border-color: var(--hs-brass); box-shadow: 0 0 12px var(--hs-brass-soft); }
+
+.pj-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--hs-muted);
+  text-align: center;
+}
+.pj-placeholder i { font-size: 2.6em; color: var(--hs-brass-soft); margin-bottom: 10px; }
+
+/* ---- Bouton flottant ----------------------------------------------------- */
+#pj-floating-button {
+  position: fixed;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border-color: var(--hs-accent-line);
+  background: var(--hs-bg-1);
+  color: var(--hs-accent-bright);
+  font-size: 18px;
+  box-shadow: var(--hs-shadow-sm), 0 0 12px var(--hs-accent-soft);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+#pj-floating-button:hover { box-shadow: var(--hs-shadow-sm), 0 0 18px var(--hs-accent-glow); }
+#pj-floating-button.dragging { cursor: grabbing; opacity: 0.85; }
+
+/* ---- Tracker ------------------------------------------------------------- */
+#pj-tracker {
+  position: fixed;
+  z-index: 50;
+  width: 270px;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r);
+  background: var(--hs-bg-1);
+  box-shadow: var(--hs-shadow-sm);
+  /* Translucide hors survol pour ne pas gêner la vue de la scène. */
+  opacity: 0.35;
+  transition: opacity 160ms ease;
+  pointer-events: auto;
+  font-size: 0.9em;
+}
+#pj-tracker:hover,
+#pj-tracker:focus-within { opacity: 1; }
+#pj-tracker.empty:not(:hover) { opacity: 0.25; }
+
+.pj-tracker-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pj-tracker-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--hs-title);
+  color: var(--hs-brass-bright);
+  cursor: pointer;
+}
+.pj-tracker-toggle { color: var(--hs-muted); cursor: pointer; padding: 0 4px; }
+#pj-tracker.collapsed { width: auto; padding-bottom: 6px; }
+
+.pj-tracker-quest { margin-top: 6px; }
+.pj-tracker-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--hs-ink-strong);
+}
+.pj-tracker-quest ul { margin: 2px 0 0; padding: 0; list-style: none; }
+.pj-tracker-quest li label { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; }
+.pj-tracker-quest li input { margin: 2px 0 0; }
+.pj-tracker-quest li.done span { text-decoration: line-through; color: var(--hs-muted); }
+.pj-tracker-empty { margin: 6px 0 0; color: var(--hs-muted); font-style: italic; }
+
+/* Le socle HolySheet pose un fond sur .holysheet : le tracker et le bouton
+   gardent le leur, défini ci-dessus. */
+
+/* ---- Cases à cocher ------------------------------------------------------
+   Foundry v13/v14 dessine ses cases avec une icône (::before) ; le socle
+   HolySheet leur ajoute un fond de verre : le mélange donnait un carré
+   sombre illisible. On dessine donc une case complète, à nous. */
+.pj-app input[type="checkbox"],
+#pj-tracker input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--hs-brass);
+  border-radius: 5px;
+  background: var(--hs-bg-0);
+  box-shadow: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.pj-app input[type="checkbox"]::before,
+#pj-tracker input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--hs-bg-0);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 120ms ease;
+  font-size: 0;
+  background: none;
+}
+.pj-app input[type="checkbox"]::after,
+#pj-tracker input[type="checkbox"]::after { content: none; }
+.pj-app input[type="checkbox"]:hover:not(:disabled),
+#pj-tracker input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--hs-accent-bright);
+  box-shadow: 0 0 8px var(--hs-accent-soft);
+}
+.pj-app input[type="checkbox"]:checked,
+#pj-tracker input[type="checkbox"]:checked {
+  border-color: var(--hs-accent);
+  background: var(--hs-accent);
+  box-shadow: 0 0 10px var(--hs-accent-glow);
+}
+.pj-app input[type="checkbox"]:checked::before,
+#pj-tracker input[type="checkbox"]:checked::before { transform: rotate(45deg) scale(1); }
+.pj-app input[type="checkbox"]:disabled,
+#pj-tracker input[type="checkbox"]:disabled { opacity: 0.5; cursor: default; }
+#pj-tracker input[type="checkbox"] { width: 15px; height: 15px; }
+#pj-tracker input[type="checkbox"]::before { left: 4px; top: 0; width: 4px; height: 9px; }

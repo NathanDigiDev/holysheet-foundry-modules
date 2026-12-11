@@ -33,6 +33,7 @@ jobs:
             "holysheet-interactive-zones:holysheet-interactive-zones.zip:holysheet-interactive-zones-module.json"
             "holysheet-item-storage:holysheet-item-storage.zip:holysheet-item-storage-module.json"
             "holysheet-lockpicking:holysheet-lockpicking.zip:holysheet-lockpicking-module.json"
+            "holysheet-player-journal:holysheet-player-journal.zip:holysheet-player-journal-module.json"
             "holysheet-quest-system:holysheet-quest-system.zip:holysheet-quest-system-module.json"
           )
 

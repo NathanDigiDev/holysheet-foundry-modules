@@ -1,9 +1,9 @@
 {
   "id": "holysheet-custom-calendar",
   "type": "module",
-  "title": "Holysheet Custom Calendar",
-  "description": "A lightweight, system-agnostic custom calendar module with an always-visible day/night widget, month view, notes and reminders. Fully localized UI in English and French.",
-  "version": "0.1.2",
+  "title": "Holysheet Custom Calendar (Deprecated)",
+  "description": "DEPRECATED: No longer maintained. The module still works but will receive no further updates. A lightweight, system-agnostic custom calendar module with an always-visible day/night widget, month view, notes and reminders. Fully localized UI in English and French.",
+  "version": "0.1.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14",

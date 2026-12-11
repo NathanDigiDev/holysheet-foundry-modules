@@ -8,14 +8,15 @@ Use these URLs when testing installation or filling package version data.
 
 | Package | Type | Manifest URL |
 | --- | --- | --- |
-| Holysheet Custom Calendar | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-custom-calendar-module.json` |
+| Holysheet Custom Calendar (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-custom-calendar-module.json` |
 | Holysheet Foundry Friendly Interface | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-foundry-friendly-interface-module.json` |
-| HolySheet GM Stories | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-gm-stories-module.json` |
+| HolySheet GM Stories (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-gm-stories-module.json` |
 | Holysheet Immersive Books | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-immersive-books-module.json` |
 | Holysheet Interactive Zones | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-interactive-zones-module.json` |
-| HolySheet Item Storage | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-item-storage-module.json` |
+| HolySheet Item Storage (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-item-storage-module.json` |
 | Holysheet Lockpicking | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-lockpicking-module.json` |
-| Quest System | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-quest-system-module.json` |
+| Holysheet Player Journal | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-player-journal-module.json` |
+| Quest System (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-quest-system-module.json` |
 | HolySheet | System | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-system.json` |
 
 ## Public metadata checklist
