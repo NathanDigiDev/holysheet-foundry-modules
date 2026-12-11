@@ -70,6 +70,7 @@ toujours passer par les jetons `var(--hs-*)`.
 | **`foundry-settings-hooks`** | Enregistrer des settings et brancher les hooks de cycle de vie (init/setup/ready). |
 | **`foundry-socket-flags`** | Communication joueur→MJ via sockets (`module.<id>`) et persistance via flags (`get/setFlag`). |
 | **`foundry-sidebar-tab`** | Ajouter un onglet/bouton dans la sidebar Foundry (fix v13/v14 du double-icône et du mauvais alignement). |
+| **`new-project`** | Démarrer un nouveau projet (dossier, repo GitHub, cadrage, mode Claudex). Copié depuis `HalTorns/toolbox/skills/` : la source de vérité reste la toolbox, resynchroniser la copie après une modification là-bas. |
 
 > `AGENTS.md` (pour Codex) pointe vers ces mêmes skills — **source unique de
 > vérité = `.claude/skills/`**. Mettre à jour les skills, pas les copies.

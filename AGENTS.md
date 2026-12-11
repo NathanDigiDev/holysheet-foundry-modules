@@ -53,6 +53,8 @@ jetons `var(--hs-*)`.
   Communication joueur→MJ (`module.<id>`) et persistance via flags.
 - **Onglet sidebar** → `.claude/skills/foundry-sidebar-tab/SKILL.md`
   Ajouter un bouton/onglet dans la sidebar sans casser l'alignement (fix v13/v14).
+- **Nouveau projet** → `.claude/skills/new-project/SKILL.md`
+  Démarrer un projet en mode Claudex (copie de `HalTorns/toolbox`).
 
 Lire le `SKILL.md` correspondant avant d'agir sur l'un de ces sujets.
 
