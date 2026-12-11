@@ -1,6 +1,6 @@
 import { clampPercent, getHolySheetWorldConfig, SYSTEM_ID } from "../config.mjs";
 import { getCurrencyAdjustmentUpdate, getCurrencyNormalizeUpdate } from "../currency.mjs";
-import { confirmDelete, promptCurrencyAdjustment, promptRollModifier, promptSpecialSkill } from "../dialogs.mjs";
+import { confirmDelete, promptCurrencyAdjustment, promptSpecialSkill } from "../dialogs.mjs";
 import { promptRollD100 } from "../rolls.mjs";
 import { clampNumber, dropUntouchedRichText, enrichHTML, localize, pickImage, plainTextToHTML } from "../utils.mjs";
 
@@ -25,6 +25,9 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
   /** Onglet actif, conserve entre deux rendus. */
   _activeTab = "bio";
 
+  /** Sections depliables ouvertes de la fiche PNJ (la description par defaut). */
+  _openFolds = new Set(["description"]);
+
   static DEFAULT_OPTIONS = {
     classes: ["holysheet", "hs-theme-cuir", "hs-sheet", "sheet", "actor"],
     form: { submitOnChange: true, closeOnSubmit: false },
@@ -36,14 +39,12 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
       openWorldConfig: HolySheetActorSheet.#onOpenWorldConfig,
       editPortrait: HolySheetActorSheet.#onEditPortrait,
       roll: HolySheetActorSheet.#onRoll,
-      editModifier: HolySheetActorSheet.#onEditModifier,
       createSpecialSkill: HolySheetActorSheet.#onCreateSpecialSkill,
       editSpecialSkill: HolySheetActorSheet.#onEditSpecialSkill,
       deleteSpecialSkill: HolySheetActorSheet.#onDeleteSpecialSkill,
       createItem: HolySheetActorSheet.#onCreateItem,
       openItem: HolySheetActorSheet.#onOpenItem,
       deleteItem: HolySheetActorSheet.#onDeleteItem,
-      toggleEquip: HolySheetActorSheet.#onToggleEquip,
       adjustQuantity: HolySheetActorSheet.#onAdjustQuantity,
       adjustCurrency: HolySheetActorSheet.#onAdjustCurrency,
       normalizeCurrency: HolySheetActorSheet.#onNormalizeCurrency,
@@ -106,7 +107,8 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     context.system = system;
     context.actor = this.actor;
     context.hs = {
-      modules: { ...modules, level: modules.level === true },
+      modules: { ...modules, level: modules.level === true, archetype: modules.archetype !== false, origin: modules.origin !== false },
+      folds: Object.fromEntries([...this._openFolds].map((key) => [key, true])),
       editable,
       editMode,
       isGM: Boolean(game.user?.isGM),
@@ -116,6 +118,8 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
       portrait: preparePortrait(system),
       armorTotal: this.#getArmorTotal(),
       aptitudes: this.#prepareRollables(world.aptitudes, system.aptitudeValues, "aptitude", "aptitudeValues"),
+      // 1 rangee jusqu'a 5 aptitudes, puis 2 rangees equilibrees (10 => 5 + 5).
+      aptitudeColumns: (world.aptitudes?.length ?? 0) > 5 ? Math.ceil(world.aptitudes.length / 2) : 5,
       commonSkills: this.#prepareRollables(world.commonSkills, system.commonSkillValues, "commonSkill", "commonSkillValues"),
       specialSkills: this.#prepareSpecialSkills(system),
       currencies: this.#prepareCurrencies(world.currencies, system),
@@ -157,6 +161,12 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
   async _onRender(context, options) {
     await super._onRender(context, options);
+    for (const fold of this.element.querySelectorAll("details[data-fold]")) {
+      fold.addEventListener("toggle", () => {
+        if (fold.open) this._openFolds.add(fold.dataset.fold);
+        else this._openFolds.delete(fold.dataset.fold);
+      });
+    }
     for (const editor of this.element.querySelectorAll("prose-mirror")) {
       editor.addEventListener("close", () => {
         if (!this.#pendingRender) return;
@@ -175,14 +185,6 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     const html = this.element;
-
-    // Clic droit sur un jet = bonus/malus permanent (comme en 0.2.x).
-    html.addEventListener("contextmenu", (event) => {
-      const target = event.target.closest("[data-action='roll']");
-      if (!target) return;
-      event.preventDefault();
-      HolySheetActorSheet.#onEditModifier.call(this, event, target);
-    });
 
     // Apercu en direct d'une jauge pendant qu'on la fait glisser.
     html.addEventListener("input", (event) => {
@@ -211,34 +213,22 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
   /* ------------------------------------------------------------------------ */
 
   #prepareRollables(configured = [], stored = {}, group, path) {
-    const modifiers = this.actor.system.rollModifiers?.[group] ?? {};
-    return configured.map((entry) => {
-      const modifier = Number(modifiers[entry.key] ?? 0);
-      return {
-        ...entry,
-        group,
-        value: clampPercent(stored?.[entry.key]?.value ?? entry.value ?? 30),
-        modifier,
-        modifierLabel: formatModifier(modifier),
-        field: `system.${path}.${entry.key}.value`
-      };
-    });
+    return configured.map((entry) => ({
+      ...entry,
+      group,
+      value: clampPercent(stored?.[entry.key]?.value ?? entry.value ?? 30),
+      field: `system.${path}.${entry.key}.value`
+    }));
   }
 
   #prepareSpecialSkills(system) {
-    const modifiers = system.rollModifiers?.specialSkill ?? {};
-    return (system.specialSkills ?? []).map((skill) => {
-      const modifier = Number(modifiers[skill.id] ?? 0);
-      return {
-        ...skill,
-        key: skill.id,
-        label: skill.name,
-        group: "specialSkill",
-        value: clampPercent(skill.value ?? 30),
-        modifier,
-        modifierLabel: formatModifier(modifier)
-      };
-    });
+    return (system.specialSkills ?? []).map((skill) => ({
+      ...skill,
+      key: skill.id,
+      label: skill.name,
+      group: "specialSkill",
+      value: clampPercent(skill.value ?? 30)
+    }));
   }
 
   #prepareCurrencies(configured = [], system) {
@@ -299,7 +289,8 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
   #getArmorTotal() {
     return this.actor.items
-      .filter((item) => item.type === "equipment" && item.system.equipped)
+      // Plus de notion d'objet equipe : toute valeur d'armure de l'inventaire compte.
+      .filter((item) => item.type === "equipment")
       .reduce((total, item) => total + Math.max(0, Number(item.system.armorValue ?? 0)), 0);
   }
 
@@ -340,24 +331,9 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     pickImage(this.actor.img, (path) => this.actor.update({ img: path }));
   }
 
-  static async #onRoll(event, target) {
-    const { rollLabel, rollTarget, rollModifier } = target.dataset;
-    await promptRollD100({
-      actor: this.actor,
-      label: rollLabel,
-      target: Number(rollTarget),
-      modifier: Number(rollModifier ?? 0),
-      skipDialog: event.shiftKey
-    });
-  }
-
-  static async #onEditModifier(_event, target) {
-    if (!this.isEditable) return;
-    const { rollGroup, rollKey, rollLabel, rollModifier } = target.dataset;
-    if (!rollGroup || !rollKey) return;
-    const modifier = await promptRollModifier({ label: rollLabel, current: rollModifier });
-    if (modifier === null || modifier === undefined) return;
-    await this.actor.update({ [`system.rollModifiers.${rollGroup}.${rollKey}`]: modifier });
+  static async #onRoll(_event, target) {
+    const { rollLabel, rollTarget } = target.dataset;
+    await promptRollD100({ actor: this.actor, label: rollLabel, target: Number(rollTarget) });
   }
 
   static async #onCreateSpecialSkill() {
@@ -406,12 +382,6 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     if (!this.isEditable) return;
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (item && (await confirmDelete(item.name))) await item.delete();
-  }
-
-  static async #onToggleEquip(_event, target) {
-    if (!this.isEditable) return;
-    const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
-    if (item?.system.equipable) await item.update({ "system.equipped": !item.system.equipped });
   }
 
   static async #onAdjustQuantity(_event, target) {
@@ -480,11 +450,6 @@ function preparePortrait(system) {
     scale,
     style: `object-position: ${x}% ${y}%; transform: translate(${translateX}%, ${translateY}%) scale(${scale});`
   };
-}
-
-function formatModifier(modifier) {
-  if (!modifier) return "";
-  return modifier > 0 ? `+${modifier}` : String(modifier);
 }
 
 function formatItemPrice(system, currencies = []) {

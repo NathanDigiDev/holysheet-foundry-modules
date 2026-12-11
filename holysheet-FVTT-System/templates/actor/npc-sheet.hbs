@@ -1,40 +1,70 @@
 <div class="hs-actor hs-actor--npc {{#if hs.editMode}}is-editing{{/if}}">
-  <header class="hs-hero hs-hero--npc">
-    <figure class="hs-portrait hs-portrait--small">
-      <img src="{{actor.img}}" alt="{{actor.name}}" style="{{hs.portrait.style}}"
-        {{#if hs.editMode}}data-action="editPortrait" data-tooltip="{{localize "HOLYSHEET.Sheet.ChangePortrait"}}"{{else}}data-action="showPortraitArtwork"{{/if}} />
-    </figure>
-    <div class="hs-hero__identity">
-      {{#if hs.editMode}}
-      <input class="hs-hero__name hs-name-{{hs.nameSize}}" name="name" type="text" value="{{actor.name}}" placeholder="{{localize "HOLYSHEET.Placeholder.NpcName"}}" />
-      {{else}}
-      <h1 class="hs-hero__name hs-name-{{hs.nameSize}}">{{actor.name}}</h1>
-      {{/if}}
-      {{> "systems/holysheet/templates/actor/parts/vitals.hbs"}}
-    </div>
+  <header class="hs-titlebar">
+    {{#if hs.editMode}}
+    <input class="hs-hero__name hs-name-{{hs.nameSize}}" name="name" type="text" value="{{actor.name}}" placeholder="{{localize "HOLYSHEET.Placeholder.NpcName"}}" />
+    {{else}}
+    <h1 class="hs-hero__name hs-name-{{hs.nameSize}}">{{actor.name}}</h1>
+    {{/if}}
     {{#if hs.editable}}
     <button type="button" class="hs-lock {{#if hs.editMode}}is-unlocked{{/if}}" data-action="toggleEditMode"
-      data-tooltip="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.LockHint"}}{{else}}{{localize "HOLYSHEET.Sheet.UnlockHint"}}{{/if}}">
+      data-tooltip="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.LockHint"}}{{else}}{{localize "HOLYSHEET.Sheet.UnlockHint"}}{{/if}}"
+      aria-label="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.Editing"}}{{else}}{{localize "HOLYSHEET.Sheet.Edit"}}{{/if}}">
       <i class="fa-solid {{#if hs.editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
-      <span>{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.Editing"}}{{else}}{{localize "HOLYSHEET.Sheet.Edit"}}{{/if}}</span>
     </button>
     {{/if}}
   </header>
 
-  <div class="hs-scroll hs-npc-body">
-    {{#if hs.modules.aptitudes}}{{> "systems/holysheet/templates/actor/parts/aptitudes.hbs"}}{{/if}}
-    {{#if hs.modules.customStates}}{{> "systems/holysheet/templates/actor/parts/states.hbs"}}{{/if}}
-
-    <div class="hs-card">
-      <h2 class="hs-card__title">{{localize "HOLYSHEET.Label.Description"}}</h2>
-      {{#if hs.editable}}
-      <prose-mirror class="hs-editor" name="system.description" value="{{hs.description.raw}}" toggled>{{{hs.description.enriched}}}</prose-mirror>
-      {{else}}
-      <div class="hs-richtext">{{{hs.description.enriched}}}</div>
+  <div class="hs-layout">
+    <aside class="hs-side">
+      <figure class="hs-portrait">
+        <img src="{{actor.img}}" alt="{{actor.name}}" style="{{hs.portrait.style}}"
+          {{#if hs.editMode}}data-action="editPortrait" data-tooltip="{{localize "HOLYSHEET.Sheet.ChangePortrait"}}"{{else}}data-action="showPortraitArtwork"{{/if}} />
+      </figure>
+      {{#if hs.editMode}}
+      <fieldset class="hs-framing">
+        <legend>{{localize "HOLYSHEET.Sheet.PortraitFraming"}}</legend>
+        <label><span>X</span><input type="range" name="system.portrait.x" value="{{hs.portrait.x}}" min="0" max="100" step="1" /></label>
+        <label><span>Y</span><input type="range" name="system.portrait.y" value="{{hs.portrait.y}}" min="0" max="100" step="1" /></label>
+        <label><span><i class="fa-solid fa-magnifying-glass-plus"></i></span><input type="range" name="system.portrait.scale" value="{{hs.portrait.scale}}" min="1" max="2.5" step="0.05" /></label>
+      </fieldset>
       {{/if}}
-    </div>
+      {{> "systems/holysheet/templates/actor/parts/vitals.hbs"}}
+      {{#if hs.modules.customStates}}{{> "systems/holysheet/templates/actor/parts/states.hbs"}}{{/if}}
+    </aside>
 
-    {{#if hs.modules.skillsTab}}{{> "systems/holysheet/templates/actor/parts/skills.hbs"}}{{/if}}
-    {{#if hs.modules.inventory}}{{> "systems/holysheet/templates/actor/parts/inventory.hbs"}}{{/if}}
+    <main class="hs-main">
+      {{#if hs.modules.aptitudes}}{{> "systems/holysheet/templates/actor/parts/aptitudes.hbs"}}{{/if}}
+
+      <div class="hs-scroll hs-folds">
+        <details class="hs-card hs-fold" data-fold="description" {{#if hs.folds.description}}open{{/if}}>
+          <summary class="hs-card__title">{{localize "HOLYSHEET.Label.Description"}}</summary>
+          {{#if hs.editable}}
+          <prose-mirror class="hs-editor" name="system.description" value="{{hs.description.raw}}" toggled>{{{hs.description.enriched}}}</prose-mirror>
+          {{else}}
+          <div class="hs-richtext">{{{hs.description.enriched}}}</div>
+          {{/if}}
+        </details>
+        {{#if hs.modules.skillsTab}}
+        {{#if hs.modules.commonSkills}}
+        <details class="hs-card hs-fold" data-fold="commonSkills" {{#if hs.folds.commonSkills}}open{{/if}}>
+          <summary class="hs-card__title">{{localize "HOLYSHEET.Label.CommonSkills"}}</summary>
+          {{> "systems/holysheet/templates/actor/parts/common-skills.hbs"}}
+        </details>
+        {{/if}}
+        {{#if hs.modules.specialSkills}}
+        <details class="hs-card hs-fold" data-fold="specialSkills" {{#if hs.folds.specialSkills}}open{{/if}}>
+          <summary class="hs-card__title">{{localize "HOLYSHEET.Label.SpecialSkills"}}</summary>
+          {{> "systems/holysheet/templates/actor/parts/special-skills.hbs"}}
+        </details>
+        {{/if}}
+        {{/if}}
+        {{#if hs.modules.inventory}}
+        <details class="hs-card hs-fold hs-inventory" data-fold="inventory" {{#if hs.folds.inventory}}open{{/if}}>
+          <summary class="hs-card__title">{{localize "HOLYSHEET.Label.Inventory"}}</summary>
+          {{> "systems/holysheet/templates/actor/parts/inventory.hbs"}}
+        </details>
+        {{/if}}
+      </div>
+    </main>
   </div>
 </div>

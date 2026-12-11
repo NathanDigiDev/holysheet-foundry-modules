@@ -2,39 +2,12 @@ import { clampPercent, SYSTEM_ID } from "./config.mjs";
 import { localize, renderTemplate } from "./utils.mjs";
 
 const ROLL_CARD = `systems/${SYSTEM_ID}/templates/chat/roll-card.hbs`;
-const ROLL_DIALOG = `systems/${SYSTEM_ID}/templates/dialogs/roll-dialog.hbs`;
-
 /**
- * Ouvre la fenetre de jet (modificateur ponctuel) puis lance le D100.
- * Maj+clic saute la fenetre et lance directement avec le bonus permanent.
+ * Jet direct depuis la fiche : plus de fenetre ni de bonus permanent.
+ * Garde ce nom pour les macros existantes ; `modifier` reste accepte (API).
  */
-export async function promptRollD100({ actor, label, target, modifier = 0, skipDialog = false }) {
-  const permanent = Number(modifier) || 0;
-  if (skipDialog) return rollD100({ actor, label, target, modifier: permanent });
-
-  const content = await renderTemplate(ROLL_DIALOG, {
-    label,
-    target: clampPercent(target),
-    permanentLabel: permanent > 0 ? `+${permanent}` : String(permanent),
-    hasPermanent: permanent !== 0
-  });
-
-  const situational = await foundry.applications.api.DialogV2.wait({
-    window: { title: localize("HOLYSHEET.Roll.DialogTitle", { label }), icon: "fa-solid fa-dice-d20" },
-    classes: ["holysheet", "hs-theme-cuir", "hs-dialog"],
-    content,
-    rejectClose: false,
-    buttons: [{
-      action: "roll",
-      label: "HOLYSHEET.Roll.RollAction",
-      icon: "fa-solid fa-dice",
-      default: true,
-      callback: (_event, button) => Number(button.form.elements.situational.value) || 0
-    }]
-  });
-
-  if (situational === null || situational === undefined) return null;
-  return rollD100({ actor, label, target, modifier: permanent + situational });
+export function promptRollD100({ actor, label, target, modifier = 0 }) {
+  return rollD100({ actor, label, target, modifier });
 }
 
 /** Jet 1d100 sous la cible : critique 1-10, echec critique 91-100. */

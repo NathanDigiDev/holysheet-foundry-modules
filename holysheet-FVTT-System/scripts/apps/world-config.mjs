@@ -16,7 +16,9 @@ const MODULE_TOGGLES = [
   ["customStates", "HOLYSHEET.Module.CustomStates"],
   ["inventory", "HOLYSHEET.Module.Inventory"],
   ["currency", "HOLYSHEET.Module.Currency"],
-  ["level", "HOLYSHEET.Module.Level"]
+  ["level", "HOLYSHEET.Module.Level"],
+  ["archetype", "HOLYSHEET.Module.Archetype"],
+  ["origin", "HOLYSHEET.Module.Origin"]
 ];
 
 /** Champs qui changent la structure affichee : on redessine apres enregistrement. */

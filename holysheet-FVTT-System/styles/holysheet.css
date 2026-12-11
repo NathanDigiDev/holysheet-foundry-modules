@@ -254,23 +254,6 @@
 .application.hs-sheet .is-hidden { display: none !important; }
 
 /* ---- En-tete ----------------------------------------------------------- */
-.application.hs-sheet .hs-hero {
-  position: relative !important;
-  flex: none !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 16px !important;
-  padding: 16px 18px 14px !important;
-  background: linear-gradient(115deg, var(--hs-leather-0) 0%, var(--hs-leather-2) 55%, var(--hs-leather-1) 100%) !important;
-}
-.application.hs-sheet .hs-hero::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 0 !important; right: 0 !important; bottom: 0 !important;
-  height: 1px !important;
-  background: linear-gradient(90deg, transparent 4%, var(--hs-brass) 30%, var(--hs-brass-bright) 50%, var(--hs-brass) 70%, transparent 96%) !important;
-}
-.application.hs-sheet .hs-hero__identity { flex: 1 !important; min-width: 0 !important; display: grid !important; gap: 6px !important; }
 .application.hs-sheet .hs-hero__name {
   width: 100% !important;
   margin: 0 !important;
@@ -289,27 +272,7 @@
 .application.hs-sheet .hs-name-medium { font-size: 22px !important; }
 .application.hs-sheet .hs-name-long { font-size: 18px !important; }
 .application.hs-sheet .hs-name-tiny { font-size: 15px !important; }
-.application.hs-sheet .hs-hero__meta {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 4px 14px !important;
-  margin: 0 !important;
-  color: var(--hs-muted) !important;
-  font-size: 14px !important;
-  font-style: italic !important;
-}
-.application.hs-sheet .hs-hero__meta span + span::before {
-  content: "◆" !important;
-  margin-right: 14px !important;
-  color: var(--hs-brass) !important;
-  font-size: 8px !important;
-  font-style: normal !important;
-  vertical-align: middle !important;
-}
-.application.hs-sheet .hs-hero__meta--edit { display: grid !important; grid-template-columns: 1fr 1fr auto !important; gap: 8px !important; font-style: normal !important; }
-.application.hs-sheet .hs-hero__meta--edit span + span::before { content: none !important; }
-.application.hs-sheet .hs-hero__meta--edit label { display: grid !important; gap: 2px !important; }
-.application.hs-sheet .hs-hero__meta--edit label > span,
+.application.hs-sheet .hs-identity__field > span,
 .application.hs-sheet .hs-framing legend,
 .application.hs-sheet .hs-vital__label,
 .application.hs-sheet .hs-item-sheet__fields label > span {
@@ -319,7 +282,6 @@
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
-.application.hs-sheet .hs-hero__level { white-space: nowrap !important; }
 
 /* Cadenas lecture / edition */
 .application.hs-sheet .hs-lock {
@@ -327,8 +289,10 @@
   align-items: center !important;
   gap: 8px !important;
   flex: none !important;
+  justify-content: center !important;
+  width: 34px !important;
   height: 34px !important;
-  padding: 0 14px !important;
+  padding: 0 !important;
   border: 1px solid var(--hs-glass-line) !important;
   border-radius: 999px !important;
   background: var(--hs-glass) !important;
@@ -391,23 +355,8 @@
   line-height: 1.1 !important;
   font-variant-numeric: tabular-nums !important;
 }
-.application.hs-sheet .hs-aptitude .hs-mod { position: absolute !important; top: -7px !important; right: -7px !important; }
 .application.hs-sheet .hs-aptitude__input { width: 60px !important; max-width: 60px !important; }
 
-/* Badge de bonus permanent */
-.application.hs-sheet .hs-mod,
-.application.hs-dialog .hs-mod {
-  display: inline-block !important;
-  padding: 1px 6px !important;
-  border: 1px solid var(--hs-accent-line) !important;
-  border-radius: 999px !important;
-  background: var(--hs-leather-0) !important;
-  color: var(--hs-accent-bright) !important;
-  font-family: var(--hs-title) !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  font-variant-numeric: tabular-nums !important;
-}
 
 /* ---- Mise en page ------------------------------------------------------ */
 .application.hs-sheet .hs-layout {
@@ -447,7 +396,6 @@
   transform-origin: center !important;
   cursor: pointer !important;
 }
-.application.hs-sheet .hs-portrait--small { flex: none !important; width: 92px !important; aspect-ratio: 1 !important; border-radius: 50% !important; }
 .application.hs-sheet .hs-framing {
   display: grid !important;
   gap: 4px !important;
@@ -495,7 +443,6 @@
 .application.hs-sheet .hs-vital__max { color: var(--hs-muted) !important; font-size: 16px !important; }
 .application.hs-sheet .hs-vital--armor { text-align: center !important; }
 .application.hs-sheet .hs-vital--armor .hs-vital__values { justify-content: center !important; color: var(--hs-brass-bright) !important; }
-.application.hs-sheet .hs-hero--npc .hs-vitals { max-width: 320px !important; }
 
 /* Etats : jauges + jetons */
 .application.hs-sheet .hs-states { display: grid !important; gap: 10px !important; }
@@ -600,7 +547,6 @@
   background: var(--hs-glass) !important;
 }
 .application.hs-sheet .hs-card + .hs-card { margin-top: 0 !important; }
-.application.hs-sheet .hs-npc-body { display: grid !important; gap: 12px !important; align-content: start !important; padding-top: 12px !important; }
 .application.hs-sheet .hs-card__title,
 .application.hs-world-config .hs-card__title {
   display: flex !important;
@@ -751,7 +697,6 @@
 .application.hs-sheet .hs-item__main:hover { color: var(--hs-ink-strong) !important; box-shadow: none !important; }
 .application.hs-sheet .hs-item__main img { width: 32px !important; height: 32px !important; flex: none !important; border: 1px solid var(--hs-glass-line-soft) !important; border-radius: 6px !important; object-fit: cover !important; }
 .application.hs-sheet .hs-item__name { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.application.hs-sheet .hs-item.is-equipped .hs-item__name { color: var(--hs-accent-bright) !important; }
 .application.hs-sheet .hs-badge {
   flex: none !important;
   padding: 1px 7px !important;
@@ -807,7 +752,6 @@
 .application.hs-world-config .hs-check { display: flex !important; align-items: center !important; gap: 8px !important; cursor: pointer !important; }
 
 /* ---- Mode edition : on signale visuellement les champs ---------------- */
-.application.hs-sheet .is-editing .hs-hero { box-shadow: inset 0 -2px 0 var(--hs-accent-soft) !important; }
 
 /* =========================================================================
    CONFIGURATION DU MONDE (fenetre MJ)
@@ -931,7 +875,6 @@
 @media (max-width: 760px) {
   .application.hs-sheet .hs-layout { grid-template-columns: 1fr; padding-right: 16px; }
   .application.hs-sheet .hs-side { overflow: visible; }
-  .application.hs-sheet .hs-hero__meta--edit { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .application.hs-sheet *, .application.hs-world-config * { transition: none !important; }
@@ -972,3 +915,69 @@
 /* En edition, la valeur est dans le champ : on n'affiche que l'abreviation. */
 .application.hs-sheet .is-editing .hs-aptitude__value { display: none !important; }
 .application.hs-sheet .is-editing .hs-aptitude__roll { min-height: 0 !important; }
+
+/* ---- Barre de titre : seul le nom, centre ------------------------------- */
+.application.hs-sheet .hs-titlebar {
+  flex: none !important;
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) 34px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 16px 4px !important;
+}
+.application.hs-sheet .hs-titlebar .hs-hero__name { grid-column: 2 !important; text-align: center !important; }
+.application.hs-sheet .hs-titlebar .hs-lock { grid-column: 3 !important; }
+
+/* Aptitudes en tete de colonne, alignees sur le haut du portrait. Jusqu'a 10 :
+   --hs-apt-cols repartit en une ou deux rangees equilibrees. */
+.application.hs-sheet .hs-main > .hs-aptitudes {
+  display: grid !important;
+  grid-template-columns: repeat(var(--hs-apt-cols, 5), minmax(0, 76px)) !important;
+  justify-content: start !important;
+  padding: 0 16px 12px 0 !important;
+}
+.application.hs-sheet .hs-main > .hs-aptitudes .hs-aptitude__roll { width: 100% !important; }
+.application.hs-sheet .hs-main > .hs-aptitudes .hs-aptitude__input { width: 100% !important; max-width: none !important; }
+
+/* Identite (onglet Bio) */
+.application.hs-sheet .hs-identity { display: flex !important; flex-wrap: wrap !important; gap: 10px 18px !important; }
+.application.hs-sheet .hs-identity__field { display: grid !important; flex: 1 1 160px !important; gap: 2px !important; margin: 0 !important; }
+.application.hs-sheet .hs-identity__field--short { flex: 0 0 80px !important; }
+.application.hs-sheet .hs-identity__field strong { min-height: 1.3em !important; color: var(--hs-ink-strong) !important; font-weight: 600 !important; }
+
+/* Ligne d'ajout en bas d'une liste */
+.application.hs-sheet .hs-add-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  height: 30px !important;
+  margin: 8px 0 0 !important;
+  border: 1px dashed var(--hs-glass-line) !important;
+  border-radius: var(--hs-r-sm) !important;
+  background: transparent !important;
+  color: var(--hs-muted) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+.application.hs-sheet .hs-add-row:hover { border-color: var(--hs-accent-line) !important; color: var(--hs-ink-strong) !important; }
+
+/* PNJ : sections depliables */
+.application.hs-sheet .hs-folds { display: grid !important; gap: 10px !important; align-content: start !important; padding-left: 0 !important; }
+.application.hs-sheet .hs-fold > summary {
+  margin: 0 !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+.application.hs-sheet .hs-fold > summary::-webkit-details-marker { display: none !important; }
+.application.hs-sheet .hs-fold > summary::before {
+  content: "\f054" !important;
+  font-family: "Font Awesome 6 Free", "FontAwesome" !important;
+  font-weight: 900 !important;
+  font-size: 10px !important;
+  transition: transform 120ms ease !important;
+}
+.application.hs-sheet .hs-fold[open] > summary { margin-bottom: 10px !important; }
+.application.hs-sheet .hs-fold[open] > summary::before { transform: rotate(90deg) !important; }

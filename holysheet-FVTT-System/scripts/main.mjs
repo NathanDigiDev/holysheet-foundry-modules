@@ -44,9 +44,24 @@ Hooks.once("init", async () => {
     `${TEMPLATE_ROOT}/actor/parts/vitals.hbs`,
     `${TEMPLATE_ROOT}/actor/parts/states.hbs`,
     `${TEMPLATE_ROOT}/actor/parts/skills.hbs`,
+    `${TEMPLATE_ROOT}/actor/parts/common-skills.hbs`,
+    `${TEMPLATE_ROOT}/actor/parts/special-skills.hbs`,
     `${TEMPLATE_ROOT}/actor/parts/inventory.hbs`,
     `${TEMPLATE_ROOT}/actor/parts/currencies.hbs`
   ]);
+});
+
+// Langue du systeme : "auto" suit l'application (repli anglais de Foundry si
+// la langue n'existe pas) ; "fr" / "en" forcent les textes HolySheet.
+Hooks.once("i18nInit", async () => {
+  const lang = game.settings.get(SYSTEM_ID, "language");
+  if (!["fr", "en"].includes(lang) || lang === game.i18n.lang) return;
+  try {
+    const response = await fetch(`systems/${SYSTEM_ID}/lang/${lang}.json`);
+    foundry.utils.mergeObject(game.i18n.translations, foundry.utils.expandObject(await response.json()));
+  } catch (error) {
+    console.error(`HolySheet | Langue ${lang} introuvable`, error);
+  }
 });
 
 Hooks.once("ready", () => runMigrations());
