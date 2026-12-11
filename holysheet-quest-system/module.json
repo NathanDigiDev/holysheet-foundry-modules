@@ -3,7 +3,7 @@
   "type": "module",
   "title": "HolySheet Quest System (Deprecated)",
   "description": "DEPRECATED: Replaced by Holysheet Player Journal (holysheet-player-journal). The module still works but will receive no further updates. A system-agnostic quest manager for Foundry VTT v14: GM quest editor, player quest log, objectives (manual / kill / timed), automated item rewards, and immersive animated notifications.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "compatibility": {
     "minimum": "13",
     "verified": "14",
@@ -52,7 +52,8 @@
       {
         "id": "holysheet-player-journal",
         "type": "module",
-        "reason": "Successor of the deprecated Quest System."
+        "reason": "Successor of the deprecated Quest System.",
+        "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-player-journal-module.json"
       }
     ]
   }
