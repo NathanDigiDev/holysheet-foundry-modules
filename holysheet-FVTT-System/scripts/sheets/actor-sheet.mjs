@@ -133,6 +133,22 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
     return context;
   }
 
+  /**
+   * Un re-rendu remplace le DOM : un editeur de texte riche ouvert perdrait
+   * le texte en cours de saisie (clic sur le cadenas, etat coche, reglage MJ
+   * modifie...). On enregistre donc d'abord tout editeur ouvert et modifie.
+   */
+  async _preRender(context, options) {
+    await super._preRender(context, options);
+    if (!this.rendered || !this.isEditable) return;
+    for (const editor of this.element.querySelectorAll("prose-mirror")) {
+      if (!editor.open || !editor.isDirty?.()) continue;
+      editor.save();
+      const name = editor.getAttribute("name");
+      if (name) await this.document.update({ [name]: editor.value });
+    }
+  }
+
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     const html = this.element;
@@ -390,7 +406,10 @@ export class HolySheetActorSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
     const result = await promptCurrencyAdjustment(currencies);
     if (!result) return;
-    const update = getCurrencyAdjustmentUpdate(currencies, result.amounts, result.operation);
+    // Solde relu APRES la fermeture du dialogue : un ajout fait entre-temps
+    // (par le MJ par exemple) n'est pas ecrase.
+    const fresh = this.#prepareCurrencies(getHolySheetWorldConfig().currencies, this.actor.system);
+    const update = getCurrencyAdjustmentUpdate(fresh, result.amounts, result.operation);
     if (!update) return ui.notifications.warn(localize("HOLYSHEET.Notify.InsufficientFunds"));
     await this.actor.update(update);
   }

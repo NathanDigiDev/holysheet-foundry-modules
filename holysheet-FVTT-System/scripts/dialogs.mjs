@@ -75,13 +75,13 @@ export async function promptCurrencyAdjustment(currencies) {
         action: "subtract",
         label: "HOLYSHEET.Dialog.Subtract",
         icon: "fa-solid fa-minus",
+        default: true,
         callback: (_event, button) => readCurrencyForm(button.form, currencies, "subtract")
       },
       {
         action: "add",
         label: "HOLYSHEET.Dialog.Add",
         icon: "fa-solid fa-plus",
-        default: true,
         callback: (_event, button) => readCurrencyForm(button.form, currencies, "add")
       }
     ]

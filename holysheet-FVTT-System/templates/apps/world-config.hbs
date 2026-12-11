@@ -35,11 +35,11 @@
       </div>
       {{#each aptitudes}}
       <div class="hs-config-row hs-config-row--aptitude">
-        <input type="text" value="{{label}}" data-setting="aptitudes" data-index="{{@index}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
-        <input type="text" value="{{abbreviation}}" data-setting="aptitudes" data-index="{{@index}}" data-field="abbreviation" maxlength="4" />
-        <input type="number" value="{{value}}" data-setting="aptitudes" data-index="{{@index}}" data-field="value" min="1" max="100" />
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="aptitudes" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
-        <input class="hs-config-row__desc" type="text" value="{{description}}" data-setting="aptitudes" data-index="{{@index}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" />
+        <input type="text" value="{{label}}" data-setting="aptitudes" data-index="{{@index}}" data-key="{{key}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
+        <input type="text" value="{{abbreviation}}" data-setting="aptitudes" data-index="{{@index}}" data-key="{{key}}" data-field="abbreviation" maxlength="4" />
+        <input type="number" value="{{value}}" data-setting="aptitudes" data-index="{{@index}}" data-key="{{key}}" data-field="value" min="1" max="100" />
+        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="aptitudes" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+        <textarea class="hs-config-row__desc" rows="2" data-setting="aptitudes" data-index="{{@index}}" data-key="{{key}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" >{{description}}</textarea>
       </div>
       {{/each}}
     </section>
@@ -56,10 +56,10 @@
       </div>
       {{#each commonSkills}}
       <div class="hs-config-row hs-config-row--skill">
-        <input type="text" value="{{label}}" data-setting="commonSkills" data-index="{{@index}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
-        <input type="number" value="{{value}}" data-setting="commonSkills" data-index="{{@index}}" data-field="value" min="1" max="100" />
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="commonSkills" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
-        <input class="hs-config-row__desc" type="text" value="{{description}}" data-setting="commonSkills" data-index="{{@index}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" />
+        <input type="text" value="{{label}}" data-setting="commonSkills" data-index="{{@index}}" data-key="{{key}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
+        <input type="number" value="{{value}}" data-setting="commonSkills" data-index="{{@index}}" data-key="{{key}}" data-field="value" min="1" max="100" />
+        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="commonSkills" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+        <textarea class="hs-config-row__desc" rows="2" data-setting="commonSkills" data-index="{{@index}}" data-key="{{key}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" >{{description}}</textarea>
       </div>
       {{/each}}
     </section>
@@ -90,19 +90,19 @@
       <p class="hint">{{localize "HOLYSHEET.Config.StatesHint"}}</p>
       {{#each customStates}}
       <div class="hs-config-row hs-config-row--state">
-        <button type="button" class="hs-icon-pick" data-action="pickIcon" data-setting="customStates" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.PickIcon"}}"><img src="{{icon}}" alt="" /></button>
-        <input type="text" value="{{name}}" data-setting="customStates" data-index="{{@index}}" data-field="name" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
-        <select data-setting="customStates" data-index="{{@index}}" data-field="type">
+        <button type="button" class="hs-icon-pick" data-action="pickIcon" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.PickIcon"}}"><img src="{{icon}}" alt="" /></button>
+        <input type="text" value="{{name}}" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="name" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
+        <select data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="type">
           <option value="gauge" {{#unless isCheckbox}}selected{{/unless}}>{{localize "HOLYSHEET.Config.Gauge"}}</option>
           <option value="checkbox" {{#if isCheckbox}}selected{{/if}}>{{localize "HOLYSHEET.Config.Checkbox"}}</option>
         </select>
         {{#unless isCheckbox}}
-        <input type="number" value="{{value}}" data-setting="customStates" data-index="{{@index}}" data-field="value" data-tooltip="{{localize "HOLYSHEET.Placeholder.Current"}}" />
-        <input type="number" value="{{max}}" data-setting="customStates" data-index="{{@index}}" data-field="max" data-tooltip="{{localize "HOLYSHEET.Placeholder.Max"}}" />
+        <input type="number" value="{{value}}" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="value" data-tooltip="{{localize "HOLYSHEET.Placeholder.Current"}}" />
+        <input type="number" value="{{max}}" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="max" data-tooltip="{{localize "HOLYSHEET.Placeholder.Max"}}" />
         {{else}}<span></span><span></span>{{/unless}}
-        <input type="color" value="{{color}}" data-setting="customStates" data-index="{{@index}}" data-field="color" data-tooltip="{{localize "HOLYSHEET.Config.GaugeColor"}}" />
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="customStates" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
-        <input class="hs-config-row__desc" type="text" value="{{description}}" data-setting="customStates" data-index="{{@index}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" />
+        <input type="color" value="{{color}}" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="color" data-tooltip="{{localize "HOLYSHEET.Config.GaugeColor"}}" />
+        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+        <textarea class="hs-config-row__desc" rows="2" data-setting="customStates" data-index="{{@index}}" data-key="{{key}}" data-field="description" placeholder="{{localize "HOLYSHEET.Label.Description"}}" >{{description}}</textarea>
       </div>
       {{else}}
       <p class="hs-empty">{{localize "HOLYSHEET.Sheet.NoStateConfigured"}}</p>
@@ -119,16 +119,16 @@
       <p class="hint">{{localize "HOLYSHEET.Config.RateHint"}}</p>
       {{#each currencies}}
       <div class="hs-config-row hs-config-row--currency">
-        <button type="button" class="hs-icon-pick" data-action="pickIcon" data-setting="currencies" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.PickIcon"}}">{{#if icon}}<img src="{{icon}}" alt="" />{{else}}<i class="fa-solid fa-coins"></i>{{/if}}</button>
-        <input type="text" value="{{label}}" data-setting="currencies" data-index="{{@index}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
-        <input type="number" value="{{rate}}" data-setting="currencies" data-index="{{@index}}" data-field="rate" min="0" data-tooltip="{{localize "HOLYSHEET.Placeholder.Rate"}}" />
-        <select data-setting="currencies" data-index="{{@index}}" data-field="equivalentTo">
+        <button type="button" class="hs-icon-pick" data-action="pickIcon" data-setting="currencies" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.PickIcon"}}">{{#if icon}}<img src="{{icon}}" alt="" />{{else}}<i class="fa-solid fa-coins"></i>{{/if}}</button>
+        <input type="text" value="{{label}}" data-setting="currencies" data-index="{{@index}}" data-key="{{key}}" data-field="label" placeholder="{{localize "HOLYSHEET.Placeholder.Name"}}" />
+        <input type="number" value="{{rate}}" data-setting="currencies" data-index="{{@index}}" data-key="{{key}}" data-field="rate" min="0" data-tooltip="{{localize "HOLYSHEET.Placeholder.Rate"}}" />
+        <select data-setting="currencies" data-index="{{@index}}" data-key="{{key}}" data-field="equivalentTo">
           <option value="">{{localize "HOLYSHEET.Config.NoLink"}}</option>
           {{#each relationChoices}}
           <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
           {{/each}}
         </select>
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="currencies" data-index="{{@index}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteEntry" data-setting="currencies" data-index="{{@index}}" data-key="{{key}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
         <p class="hint hs-config-row__desc">{{localize "HOLYSHEET.Config.RateExample" label=label}}</p>
       </div>
       {{/each}}

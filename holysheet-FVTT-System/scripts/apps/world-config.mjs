@@ -50,6 +50,18 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
 
   _activeTab = "modules";
 
+  /**
+   * File d'attente des ecritures : renommer puis cliquer aussitot sur « + »
+   * declenche deux ecritures ; sans file, la seconde (partie d'une copie
+   * perimee) ecraserait la premiere. Chaque operation relit la config a jour.
+   */
+  #queue = Promise.resolve();
+
+  #enqueue(operation) {
+    this.#queue = this.#queue.then(operation).catch((error) => console.error("HolySheet | Configuration", error));
+    return this.#queue;
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const world = getHolySheetWorldConfig();
@@ -103,11 +115,15 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     if (rerender) this.render();
   }
 
-  async #onFieldChange(event) {
+  #onFieldChange(event) {
     const input = event.target.closest("[data-setting]");
     if (!input) return;
+    const snapshot = { dataset: { ...input.dataset }, value: input.value, checked: input.checked };
+    return this.#enqueue(() => this.#applyFieldChange(snapshot));
+  }
+
+  async #applyFieldChange(input) {
     const { setting, field } = input.dataset;
-    const index = Number(input.dataset.index);
     const world = getHolySheetWorldConfig();
 
     if (setting === "sheetModules") {
@@ -116,19 +132,21 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     }
 
     if (setting === "itemCategories") {
+      const index = Number(input.dataset.index);
       if (!(index in world.itemCategories)) return;
       world.itemCategories[index] = String(input.value || localize("HOLYSHEET.Default.Category")).trim();
       return this.#save(setting, world.itemCategories);
     }
 
     const entries = world[setting];
-    if (!Array.isArray(entries) || !entries[index] || !field) return;
+    const entry = findEntry(entries, input.dataset);
+    if (!entry || !field) return;
 
     let value = input.value;
     if (field === "value" && setting !== "customStates") value = clampPercent(value);
     else if (["value", "max"].includes(field)) value = Number(value) || 0;
     else if (field === "rate") value = Math.max(0, Number(value) || 0);
-    entries[index][field] = value;
+    entry[field] = value;
 
     return this.#save(setting, entries, { rerender: STRUCTURAL_FIELDS.has(field) || field === "label" && setting === "currencies" });
   }
@@ -138,8 +156,12 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     this.render();
   }
 
-  static async #onAddEntry(_event, target) {
+  static #onAddEntry(_event, target) {
     const setting = target.dataset.setting;
+    return this.#enqueue(() => this.#addEntry(setting));
+  }
+
+  async #addEntry(setting) {
     const world = getHolySheetWorldConfig();
     const entries = world[setting];
     if (!Array.isArray(entries)) return;
@@ -195,12 +217,18 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
     await this.#save(setting, entries, { rerender: true });
   }
 
-  static async #onDeleteEntry(_event, target) {
-    const setting = target.dataset.setting;
-    const index = Number(target.dataset.index);
-    const world = getHolySheetWorldConfig();
-    const entries = world[setting];
-    if (!Array.isArray(entries) || !(index in entries)) return;
+  static #onDeleteEntry(_event, target) {
+    const dataset = { ...target.dataset };
+    return this.#enqueue(() => this.#deleteEntry(dataset));
+  }
+
+  async #deleteEntry(dataset) {
+    const setting = dataset.setting;
+    const entries = getHolySheetWorldConfig()[setting];
+    if (!Array.isArray(entries)) return;
+    // Cible par cle stable (pas par position : un autre MJ a pu reordonner la liste).
+    const index = dataset.key ? entries.findIndex((entry) => entry?.key === dataset.key) : Number(dataset.index);
+    if (!(index in entries)) return;
 
     // Il faut garder au moins une entree, sauf pour les etats (liste vide autorisee).
     if (setting !== "customStates" && entries.length <= 1) {
@@ -219,16 +247,23 @@ export class HolySheetWorldConfig extends HandlebarsApplicationMixin(Application
   }
 
   static #onPickIcon(_event, target) {
-    const setting = target.dataset.setting;
-    const index = Number(target.dataset.index);
-    const entries = getHolySheetWorldConfig()[setting];
-    if (!Array.isArray(entries) || !entries[index]) return;
+    const dataset = { ...target.dataset };
+    const entry = findEntry(getHolySheetWorldConfig()[dataset.setting], dataset);
+    if (!entry) return;
 
-    pickImage(entries[index].icon, async (path) => {
-      const fresh = getHolySheetWorldConfig()[setting];
-      if (!fresh[index]) return;
-      fresh[index].icon = path;
-      await this.#save(setting, fresh, { rerender: true });
-    });
+    pickImage(entry.icon, (path) => this.#enqueue(async () => {
+      const fresh = getHolySheetWorldConfig()[dataset.setting];
+      const current = findEntry(fresh, dataset);
+      if (!current) return;
+      current.icon = path;
+      await this.#save(dataset.setting, fresh, { rerender: true });
+    }));
   }
+}
+
+/** Retrouve une entree par sa cle stable (data-key), sinon par sa position. */
+function findEntry(entries, dataset) {
+  if (!Array.isArray(entries)) return null;
+  if (dataset.key) return entries.find((entry) => entry?.key === dataset.key) ?? null;
+  return entries[Number(dataset.index)] ?? null;
 }

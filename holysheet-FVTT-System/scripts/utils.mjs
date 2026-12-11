@@ -20,10 +20,14 @@ export function localize(key, data) {
  * On convertit A L'AFFICHAGE seulement (aucune ecriture en base) : la valeur
  * stockee ne change que lorsque le joueur enregistre depuis l'editeur.
  */
+const HTML_TAG = /<\/?(p|div|br|span|strong|em|b|i|u|s|h[1-6]|ul|ol|li|table|thead|tbody|tr|td|th|blockquote|section|img|a|hr|figure|code|pre|secret)(\s[^>]*)?\/?>/i;
+
 export function plainTextToHTML(value) {
   const text = String(value ?? "");
   if (!text.trim()) return "";
-  if (/<[a-z][\s\S]*>/i.test(text)) return text;
+  // Seules de vraies balises HTML comptent : un texte comme « Temoin <anonyme> »
+  // reste du texte brut (sinon il disparaitrait a la sauvegarde).
+  if (HTML_TAG.test(text)) return text;
   return text
     .split(/\n{2,}/)
     .map((paragraph) => `<p>${escapeHTML(paragraph).replace(/\n/g, "<br>")}</p>`)
