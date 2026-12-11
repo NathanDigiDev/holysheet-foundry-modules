@@ -1,0 +1,24 @@
+<ul class="hs-skills">
+  {{#each hs.specialSkills}}
+  <li class="hs-skill">
+    <button type="button" class="hs-skill__roll" data-action="roll" data-roll-group="{{group}}" data-roll-key="{{key}}"
+      data-roll-label="{{label}}" data-roll-target="{{value}}"
+      data-tooltip="{{#if description}}{{description}}<br>{{/if}}<em>{{localize "HOLYSHEET.Roll.Hint"}}</em>">
+      <i class="fa-solid fa-dice-d20"></i>
+      <span class="hs-skill__name">{{label}}</span>
+    </button>
+    {{#if @root.hs.editMode}}
+    <input class="hs-skill__input" type="number" value="{{value}}" min="1" max="100" data-special-skill-value="{{id}}" aria-label="{{label}}" />
+    <button type="button" class="hs-icon-btn" data-action="editSpecialSkill" data-skill-id="{{id}}" data-tooltip="{{localize "HOLYSHEET.Action.Edit"}}"><i class="fa-solid fa-pen"></i></button>
+    <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteSpecialSkill" data-skill-id="{{id}}" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+    {{else}}
+    <span class="hs-skill__value">{{value}}</span>
+    {{/if}}
+  </li>
+  {{else}}
+  <li class="hs-empty">{{#if @root.hs.editMode}}{{localize "HOLYSHEET.Sheet.NoSpecialSkillEdit"}}{{else}}{{localize "HOLYSHEET.Sheet.NoSpecialSkill"}}{{/if}}</li>
+  {{/each}}
+</ul>
+{{#if hs.editMode}}
+<button type="button" class="hs-add-row" data-action="createSpecialSkill"><i class="fa-solid fa-plus"></i> {{localize "HOLYSHEET.Action.AddSpecialSkill"}}</button>
+{{/if}}

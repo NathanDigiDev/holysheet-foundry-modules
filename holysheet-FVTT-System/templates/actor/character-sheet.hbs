@@ -1,34 +1,18 @@
 <div class="hs-actor hs-actor--character {{#if hs.editMode}}is-editing{{/if}}">
-  <header class="hs-hero">
-    <div class="hs-hero__identity">
-      {{#if hs.editMode}}
-      <input class="hs-hero__name hs-name-{{hs.nameSize}}" name="name" type="text" value="{{actor.name}}" placeholder="{{localize "HOLYSHEET.Placeholder.CharacterName"}}" />
-      <div class="hs-hero__meta hs-hero__meta--edit">
-        <label><span>{{localize "HOLYSHEET.Label.Archetype"}}</span><input name="system.archetype" type="text" value="{{system.archetype}}" /></label>
-        <label><span>{{localize "HOLYSHEET.Label.Origin"}}</span><input name="system.origin" type="text" value="{{system.origin}}" /></label>
-        {{#if hs.modules.level}}
-        <label class="hs-hero__level"><span>{{localize "HOLYSHEET.Label.Level"}}</span><input name="system.level" type="number" value="{{system.level}}" min="0" /></label>
-        {{/if}}
-      </div>
-      {{else}}
-      <h1 class="hs-hero__name hs-name-{{hs.nameSize}}">{{actor.name}}</h1>
-      <p class="hs-hero__meta">
-        {{#if system.archetype}}<span>{{system.archetype}}</span>{{/if}}
-        {{#if system.origin}}<span>{{system.origin}}</span>{{/if}}
-        {{#if hs.modules.level}}<span class="hs-hero__level">{{localize "HOLYSHEET.Label.Level"}} {{system.level}}</span>{{/if}}
-      </p>
-      {{/if}}
-    </div>
+  <header class="hs-titlebar">
+    {{#if hs.editMode}}
+    <input class="hs-hero__name hs-name-{{hs.nameSize}}" name="name" type="text" value="{{actor.name}}" placeholder="{{localize "HOLYSHEET.Placeholder.CharacterName"}}" />
+    {{else}}
+    <h1 class="hs-hero__name hs-name-{{hs.nameSize}}">{{actor.name}}</h1>
+    {{/if}}
     {{#if hs.editable}}
     <button type="button" class="hs-lock {{#if hs.editMode}}is-unlocked{{/if}}" data-action="toggleEditMode"
-      data-tooltip="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.LockHint"}}{{else}}{{localize "HOLYSHEET.Sheet.UnlockHint"}}{{/if}}">
+      data-tooltip="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.LockHint"}}{{else}}{{localize "HOLYSHEET.Sheet.UnlockHint"}}{{/if}}"
+      aria-label="{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.Editing"}}{{else}}{{localize "HOLYSHEET.Sheet.Edit"}}{{/if}}">
       <i class="fa-solid {{#if hs.editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
-      <span>{{#if hs.editMode}}{{localize "HOLYSHEET.Sheet.Editing"}}{{else}}{{localize "HOLYSHEET.Sheet.Edit"}}{{/if}}</span>
     </button>
     {{/if}}
   </header>
-
-  {{#if hs.modules.aptitudes}}{{> "systems/holysheet/templates/actor/parts/aptitudes.hbs"}}{{/if}}
 
   <div class="hs-layout">
     <aside class="hs-side">
@@ -49,6 +33,8 @@
     </aside>
 
     <main class="hs-main">
+      {{#if hs.modules.aptitudes}}{{> "systems/holysheet/templates/actor/parts/aptitudes.hbs"}}{{/if}}
+
       {{#if hs.tabs.length}}
       <nav class="hs-tabs" aria-label="{{localize "HOLYSHEET.Sheet.Tabs"}}">
         {{#each hs.tabs}}
@@ -62,6 +48,25 @@
       <div class="hs-scroll">
         {{#if hs.modules.biography}}
         <section class="hs-tab {{#if hs.activeTab.bio}}active{{/if}}" data-tab="bio">
+          {{#if (or hs.modules.archetype hs.modules.origin hs.modules.level)}}
+          <div class="hs-card hs-identity">
+            {{#if hs.modules.archetype}}
+            <label class="hs-identity__field"><span>{{localize "HOLYSHEET.Label.Archetype"}}</span>
+              {{#if hs.editMode}}<input name="system.archetype" type="text" value="{{system.archetype}}" />{{else}}<strong>{{system.archetype}}</strong>{{/if}}
+            </label>
+            {{/if}}
+            {{#if hs.modules.origin}}
+            <label class="hs-identity__field"><span>{{localize "HOLYSHEET.Label.Origin"}}</span>
+              {{#if hs.editMode}}<input name="system.origin" type="text" value="{{system.origin}}" />{{else}}<strong>{{system.origin}}</strong>{{/if}}
+            </label>
+            {{/if}}
+            {{#if hs.modules.level}}
+            <label class="hs-identity__field hs-identity__field--short"><span>{{localize "HOLYSHEET.Label.Level"}}</span>
+              {{#if hs.editMode}}<input name="system.level" type="number" value="{{system.level}}" min="0" />{{else}}<strong>{{system.level}}</strong>{{/if}}
+            </label>
+            {{/if}}
+          </div>
+          {{/if}}
           <div class="hs-card">
             <h2 class="hs-card__title">{{localize "HOLYSHEET.Label.Description"}}</h2>
             {{#if hs.editable}}
@@ -87,7 +92,12 @@
 
         <section class="hs-tab {{#if hs.activeTab.inventory}}active{{/if}}" data-tab="inventory">
           {{#if hs.modules.currency}}{{> "systems/holysheet/templates/actor/parts/currencies.hbs"}}{{/if}}
-          {{#if hs.modules.inventory}}{{> "systems/holysheet/templates/actor/parts/inventory.hbs"}}{{/if}}
+          {{#if hs.modules.inventory}}
+          <div class="hs-card hs-inventory">
+            <h2 class="hs-card__title">{{localize "HOLYSHEET.Label.Inventory"}}</h2>
+            {{> "systems/holysheet/templates/actor/parts/inventory.hbs"}}
+          </div>
+          {{/if}}
         </section>
       </div>
     </main>

@@ -9,27 +9,6 @@ const { DialogV2 } = foundry.applications.api;
 const DIALOG_CLASSES = ["holysheet", "hs-theme-cuir", "hs-dialog"];
 const tpl = (name) => `systems/${SYSTEM_ID}/templates/dialogs/${name}.hbs`;
 
-/** Bonus/malus permanent d'un jet. Renvoie un nombre (0 = retirer) ou null. */
-export async function promptRollModifier({ label, current }) {
-  const content = await renderTemplate(tpl("modifier-dialog"), { current: Number(current) || 0 });
-  return DialogV2.wait({
-    window: { title: localize("HOLYSHEET.Dialog.ModifierTitle", { label }), icon: "fa-solid fa-sliders" },
-    classes: DIALOG_CLASSES,
-    content,
-    rejectClose: false,
-    buttons: [
-      {
-        action: "save",
-        label: "HOLYSHEET.Action.Save",
-        icon: "fa-solid fa-check",
-        default: true,
-        callback: (_event, button) => Number(button.form.elements.modifier.value) || 0
-      },
-      { action: "clear", label: "HOLYSHEET.Action.Clear", icon: "fa-solid fa-xmark", callback: () => 0 }
-    ]
-  });
-}
-
 /** Creation / edition d'une competence speciale. */
 export async function promptSpecialSkill(skill = null) {
   const content = await renderTemplate(tpl("special-skill-dialog"), {

@@ -18,10 +18,6 @@
         <span>{{localize "HOLYSHEET.Label.Quantity"}}</span>
         <input name="system.quantity" type="number" value="{{system.quantity}}" min="0" {{#unless hs.editable}}disabled{{/unless}} />
       </label>
-      <label class="hs-check">
-        <input name="system.equipable" type="checkbox" {{checked system.equipable}} {{#unless hs.editable}}disabled{{/unless}} />
-        <span>{{localize "HOLYSHEET.Label.Equipable"}}</span>
-      </label>
       <label data-armor-value-field class="{{#unless hs.showArmorValue}}is-hidden{{/unless}}">
         <span>{{localize "HOLYSHEET.Label.ArmorValue"}}</span>
         <input name="system.armorValue" type="number" value="{{system.armorValue}}" min="0" {{#unless hs.editable}}disabled{{/unless}} />

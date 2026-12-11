@@ -13,7 +13,9 @@ export const HOLYSHEET_DEFAULTS = {
     inventory: true,
     currency: true,
     customStates: true,
-    level: true
+    level: true,
+    archetype: true,
+    origin: true
   },
   aptitudes: [
     {
@@ -120,6 +122,17 @@ export function registerSettings(configApp) {
       onChange: () => refreshOpenSheets()
     });
   }
+
+  game.settings.register(SYSTEM_ID, "language", {
+    name: "HOLYSHEET.Setting.Language",
+    hint: "HOLYSHEET.Setting.LanguageHint",
+    scope: "client",
+    config: true,
+    type: String,
+    choices: { auto: "HOLYSHEET.Setting.LanguageAuto", fr: "Français", en: "English" },
+    default: "auto",
+    requiresReload: true
+  });
 
   game.settings.register(SYSTEM_ID, "schemaVersion", {
     name: "HolySheet schemaVersion",

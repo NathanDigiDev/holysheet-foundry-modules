@@ -1,39 +1,29 @@
-<div class="hs-card hs-inventory">
-  <h2 class="hs-card__title">
-    {{localize "HOLYSHEET.Label.Inventory"}}
-    {{#if hs.editable}}
-    <button type="button" class="hs-icon-btn" data-action="createItem" data-tooltip="{{localize "HOLYSHEET.Action.AddItem"}}"><i class="fa-solid fa-plus"></i></button>
-    {{/if}}
-  </h2>
-  {{#each hs.inventoryGroups}}
-  <section class="hs-inventory__group">
-    <h3>{{category}}</h3>
-    <ul>
-      {{#each items}}
-      <li class="hs-item {{#if system.equipped}}is-equipped{{/if}}" data-item-id="{{id}}">
-        <button type="button" class="hs-item__main" data-action="openItem">
-          <img src="{{img}}" alt="" />
-          <span class="hs-item__name">{{name}}</span>
-          {{#if system.armorValue}}<span class="hs-badge" data-tooltip="{{localize "HOLYSHEET.Label.ArmorValue"}}"><i class="fa-solid fa-shield"></i> {{system.armorValue}}</span>{{/if}}
-        </button>
-        {{#if system.equipable}}
-        <button type="button" class="hs-icon-btn hs-item__equip {{#if system.equipped}}is-active{{/if}}" data-action="toggleEquip"
-          aria-pressed="{{#if system.equipped}}true{{else}}false{{/if}}"
-          data-tooltip="{{#if system.equipped}}{{localize "HOLYSHEET.Action.Unequip"}}{{else}}{{localize "HOLYSHEET.Action.Equip"}}{{/if}}"><i class="fa-solid fa-shirt"></i></button>
-        {{/if}}
-        <span class="hs-qty">
-          {{#if @root.hs.editable}}<button type="button" data-action="adjustQuantity" data-delta="-1" aria-label="{{localize "HOLYSHEET.Action.RemoveOne"}}">−</button>{{/if}}
-          <strong>{{system.quantity}}</strong>
-          {{#if @root.hs.editable}}<button type="button" data-action="adjustQuantity" data-delta="1" aria-label="{{localize "HOLYSHEET.Action.AddOne"}}">+</button>{{/if}}
-        </span>
-        {{#if @root.hs.editMode}}
-        <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteItem" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
-        {{/if}}
-      </li>
-      {{/each}}
-    </ul>
-  </section>
-  {{else}}
-  <p class="hs-empty">{{localize "HOLYSHEET.Sheet.EmptyInventory"}}</p>
-  {{/each}}
-</div>
+{{#each hs.inventoryGroups}}
+<section class="hs-inventory__group">
+  <h3>{{category}}</h3>
+  <ul>
+    {{#each items}}
+    <li class="hs-item" data-item-id="{{id}}">
+      <button type="button" class="hs-item__main" data-action="openItem">
+        <img src="{{img}}" alt="" />
+        <span class="hs-item__name">{{name}}</span>
+        {{#if system.armorValue}}<span class="hs-badge" data-tooltip="{{localize "HOLYSHEET.Label.ArmorValue"}}"><i class="fa-solid fa-shield"></i> {{system.armorValue}}</span>{{/if}}
+      </button>
+      <span class="hs-qty">
+        {{#if @root.hs.editable}}<button type="button" data-action="adjustQuantity" data-delta="-1" aria-label="{{localize "HOLYSHEET.Action.RemoveOne"}}">−</button>{{/if}}
+        <strong>{{system.quantity}}</strong>
+        {{#if @root.hs.editable}}<button type="button" data-action="adjustQuantity" data-delta="1" aria-label="{{localize "HOLYSHEET.Action.AddOne"}}">+</button>{{/if}}
+      </span>
+      {{#if @root.hs.editMode}}
+      <button type="button" class="hs-icon-btn hs-icon-btn--danger" data-action="deleteItem" data-tooltip="{{localize "HOLYSHEET.Action.Delete"}}"><i class="fa-solid fa-trash"></i></button>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+</section>
+{{else}}
+<p class="hs-empty">{{localize "HOLYSHEET.Sheet.EmptyInventory"}}</p>
+{{/each}}
+{{#if hs.editable}}
+<button type="button" class="hs-add-row" data-action="createItem"><i class="fa-solid fa-plus"></i> {{localize "HOLYSHEET.Action.AddItem"}}</button>
+{{/if}}

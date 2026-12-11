@@ -1,0 +1,17 @@
+<ul class="hs-skills">
+  {{#each hs.commonSkills}}
+  <li class="hs-skill">
+    <button type="button" class="hs-skill__roll" data-action="roll" data-roll-group="{{group}}" data-roll-key="{{key}}"
+      data-roll-label="{{label}}" data-roll-target="{{value}}"
+      data-tooltip="{{#if description}}{{description}}<br>{{/if}}<em>{{localize "HOLYSHEET.Roll.Hint"}}</em>">
+      <i class="fa-solid fa-dice-d20"></i>
+      <span class="hs-skill__name">{{label}}</span>
+    </button>
+    {{#if @root.hs.editMode}}
+    <input class="hs-skill__input" name="{{field}}" type="number" value="{{value}}" min="1" max="100" aria-label="{{label}}" />
+    {{else}}
+    <span class="hs-skill__value">{{value}}</span>
+    {{/if}}
+  </li>
+  {{/each}}
+</ul>
