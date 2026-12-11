@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check scripts/book-model.mjs && node --check scripts/book-app.mjs && node --check scripts/designer-app.mjs && node --check scripts/main.mjs"
+    "check": "for f in scripts/*.mjs; do node --check \"$f\" || exit 1; done && node -e \"for (const f of ['module.json','lang/fr.json','lang/en.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\""
   }
 }
