@@ -165,6 +165,25 @@ export class HolySheetMinigameEditor extends HandlebarsApplicationMixin(Applicat
     const combo = this.element.querySelector("[data-section='combo']");
     if (pick) pick.hidden = this.lockType !== "pick";
     if (combo) combo.hidden = this.lockType !== "combo";
+    this._fitToScreen();
+  }
+
+  /**
+   * Recalcule la hauteur après un changement de contenu (type, anneaux,
+   * logos). ApplicationV2 ne fige `height: "auto"` qu'au rendu : sans ça, la
+   * fenêtre grandit vers le bas et sort de l'écran. On la remonte si besoin.
+   */
+  _fitToScreen() {
+    if (this._fitQueued) return;
+    this._fitQueued = true;
+    requestAnimationFrame(() => {
+      this._fitQueued = false;
+      if (!this.rendered) return;
+      this.setPosition({ height: "auto" });
+      const h = this.element.offsetHeight;
+      const maxTop = Math.max(0, window.innerHeight - h - 10);
+      if (this.position.top > maxTop) this.setPosition({ top: maxTop });
+    });
   }
 
   /* ----------------------------- Anneaux ----------------------------- */
@@ -257,6 +276,7 @@ export class HolySheetMinigameEditor extends HandlebarsApplicationMixin(Applicat
       return `<button type="button" class="lock-config__chip ${on ? "is-on" : ""}"
                 data-act="pool" data-icon="${ic}">${HolySheetMinigameEditor.glyphHtml(ic)}</button>`;
     }).join("");
+    this._fitToScreen();
   }
 
   /* --------------------------- Combinaison --------------------------- */
@@ -277,6 +297,7 @@ export class HolySheetMinigameEditor extends HandlebarsApplicationMixin(Applicat
                 <span class="lock-config__dial-no">${i + 1}</span>
               </button>`;
     }).join("");
+    this._fitToScreen();
   }
 
   /* ------------------------- Lecture du form ------------------------- */

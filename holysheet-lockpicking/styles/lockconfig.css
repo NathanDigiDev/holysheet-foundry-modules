@@ -1,6 +1,8 @@
 /* HolySheet Lockpicking — Fenêtre de configuration du verrou (MJ), habillage HolySheet. */
 
-.hslp-lock-config-window .window-content { padding: 0; }
+.hslp-lock-config-window .window-content { padding: 0; overflow-y: auto; }
+/* La fenêtre ne dépasse jamais de l'écran : au-delà, son contenu défile. */
+.hslp-lock-config-window { max-height: calc(100vh - 20px); }
 
 .lock-config {
   display: flex;
@@ -10,6 +12,12 @@
   color: var(--hs-ink);
   font-family: var(--hs-body);
 }
+
+/* Les sections (crochetage / cadenas) empilent leurs champs avec le même
+   espacement que le formulaire : sans ça, les champs se collaient (stepper
+   contre « Logos disponibles », case à cocher contre « Nombre d'essais »). */
+.lock-config__section { display: flex; flex-direction: column; gap: 14px; }
+.lock-config__section[hidden] { display: none; }
 
 .lock-config__field { display: flex; flex-direction: column; gap: 6px; }
 .lock-config__field--row { flex-direction: row; align-items: center; }
