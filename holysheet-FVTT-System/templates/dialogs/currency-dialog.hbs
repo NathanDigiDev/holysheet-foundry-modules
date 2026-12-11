@@ -1,0 +1,9 @@
+<div class="hs-dialog-body hs-currency-dialog">
+  <p class="hint">{{localize "HOLYSHEET.Dialog.CurrencyHint"}}</p>
+  {{#each currencies}}
+  <div class="form-group">
+    <label>{{#if icon}}<img src="{{icon}}" alt="" class="hs-dialog-icon" />{{/if}} {{label}} <small>({{amount}})</small></label>
+    <div class="form-fields"><input type="number" name="{{key}}" value="0" min="0" step="1" /></div>
+  </div>
+  {{/each}}
+</div>

@@ -92,24 +92,57 @@ export const HOLYSHEET_DEFAULTS = {
   customStates: []
 };
 
-export function registerSettings() {
-  const settings = [
-    ["sheetModules", HOLYSHEET_DEFAULTS.sheetModules],
-    ["aptitudes", HOLYSHEET_DEFAULTS.aptitudes],
-    ["commonSkills", HOLYSHEET_DEFAULTS.commonSkills],
-    ["itemCategories", HOLYSHEET_DEFAULTS.itemCategories],
-    ["currencies", HOLYSHEET_DEFAULTS.currencies],
-    ["customStates", HOLYSHEET_DEFAULTS.customStates]
-  ];
+/**
+ * Version du schema de donnees du monde. A incrementer UNIQUEMENT quand une
+ * migration est ajoutee dans `migration.mjs`. La 0.3.0 ne change pas la forme
+ * des donnees : on pose juste le compteur pour pouvoir migrer proprement plus tard.
+ */
+export const SCHEMA_VERSION = 1;
 
-  for (const [key, value] of settings) {
+/** Cles des reglages monde edites par la fenetre de configuration MJ. */
+export const WORLD_CONFIG_KEYS = ["sheetModules", "aptitudes", "commonSkills", "itemCategories", "currencies", "customStates"];
+
+/**
+ * Enregistre les reglages du systeme.
+ * IMPORTANT : les cles et le format restent ceux de la 0.2.x pour que la
+ * campagne existante soit relue telle quelle apres la mise a jour.
+ * @param {typeof Application} configApp - fenetre de configuration MJ (registerMenu)
+ */
+export function registerSettings(configApp) {
+  for (const key of WORLD_CONFIG_KEYS) {
     game.settings.register(SYSTEM_ID, key, {
       name: `HolySheet ${key}`,
       scope: "world",
       config: false,
       type: Object,
-      default: value
+      default: HOLYSHEET_DEFAULTS[key],
+      // Toute fiche ouverte se redessine quand le MJ change la configuration.
+      onChange: () => refreshOpenSheets()
     });
+  }
+
+  game.settings.register(SYSTEM_ID, "schemaVersion", {
+    name: "HolySheet schemaVersion",
+    scope: "world",
+    config: false,
+    type: Number,
+    default: 0
+  });
+
+  game.settings.registerMenu(SYSTEM_ID, "worldConfig", {
+    name: "HOLYSHEET.Config.MenuName",
+    label: "HOLYSHEET.Config.MenuLabel",
+    hint: "HOLYSHEET.Config.MenuHint",
+    icon: "fa-solid fa-sliders",
+    type: configApp,
+    restricted: true
+  });
+}
+
+/** Redessine les fiches HolySheet ouvertes (acteurs et objets). */
+export function refreshOpenSheets() {
+  for (const app of foundry.applications.instances.values()) {
+    if (app.rendered && app.options?.classes?.includes("hs-sheet")) app.render();
   }
 }
 

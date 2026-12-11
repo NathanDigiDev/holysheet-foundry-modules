@@ -1,0 +1,16 @@
+<section class="hs-aptitudes" aria-label="{{localize "HOLYSHEET.Label.Aptitudes"}}">
+  {{#each hs.aptitudes}}
+  <article class="hs-aptitude">
+    <button type="button" class="hs-aptitude__roll" data-action="roll" data-roll-group="{{group}}" data-roll-key="{{key}}"
+      data-roll-label="{{label}}" data-roll-target="{{value}}" data-roll-modifier="{{modifier}}"
+      data-tooltip="<strong>{{label}}</strong>{{#if description}}<br>{{description}}{{/if}}<br><em>{{localize "HOLYSHEET.Roll.Hint"}}</em>">
+      <span class="hs-aptitude__abbr">{{abbreviation}}</span>
+      <span class="hs-aptitude__value">{{value}}</span>
+      {{#if modifierLabel}}<span class="hs-mod">{{modifierLabel}}</span>{{/if}}
+    </button>
+    {{#if @root.hs.editMode}}
+    <input class="hs-aptitude__input" name="{{field}}" type="number" value="{{value}}" min="1" max="100" aria-label="{{label}}" />
+    {{/if}}
+  </article>
+  {{/each}}
+</section>

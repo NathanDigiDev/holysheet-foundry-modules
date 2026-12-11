@@ -1,0 +1,26 @@
+{{#if hs.currencies.length}}
+<div class="hs-card hs-purse">
+  <h2 class="hs-card__title">
+    {{localize "HOLYSHEET.Label.Currencies"}}
+    {{#if hs.editable}}
+    <span class="hs-card__actions">
+      <button type="button" class="hs-icon-btn" data-action="adjustCurrency" data-tooltip="{{localize "HOLYSHEET.Action.AdjustCurrency"}}"><i class="fa-solid fa-plus-minus"></i></button>
+      <button type="button" class="hs-icon-btn" data-action="normalizeCurrency" data-tooltip="{{localize "HOLYSHEET.Action.ConvertCurrency"}}"><i class="fa-solid fa-scale-balanced"></i></button>
+    </span>
+    {{/if}}
+  </h2>
+  <div class="hs-purse__list">
+    {{#each hs.currencies}}
+    <div class="hs-coin" data-tooltip="{{label}}">
+      {{#if icon}}<img src="{{icon}}" alt="" />{{/if}}
+      {{#if @root.hs.editMode}}
+      <input name="{{field}}" type="number" value="{{amount}}" min="0" aria-label="{{label}}" />
+      {{else}}
+      <strong>{{amount}}</strong>
+      {{/if}}
+      <span>{{label}}</span>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}

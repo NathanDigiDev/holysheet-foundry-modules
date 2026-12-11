@@ -3,10 +3,10 @@
   "type": "system",
   "title": "HolySheet",
   "description": "A simple, generic and customizable D100 system for Foundry Virtual Tabletop.",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.364"
+    "verified": "14.371"
   },
   "authors": [
     {
@@ -35,11 +35,20 @@
   "styles": [
     "styles/holysheet.css"
   ],
-  "template": "template.json",
   "documentTypes": {
     "Actor": {
-      "character": {},
-      "npc": {}
+      "character": {
+        "htmlFields": [
+          "description",
+          "history"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "description",
+          "history"
+        ]
+      }
     },
     "Item": {
       "equipment": {

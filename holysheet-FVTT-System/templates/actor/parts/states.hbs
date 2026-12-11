@@ -1,0 +1,28 @@
+{{#if hs.customStates.length}}
+<section class="hs-states" aria-label="{{localize "HOLYSHEET.Label.States"}}">
+  {{#each hs.customStates}}
+  {{#if isGauge}}
+  <label class="hs-gauge" style="--hs-state-color: {{color}}; --hs-fill: {{percent}}%;" data-tooltip="{{#if description}}{{description}}{{else}}{{name}}{{/if}}">
+    <span class="hs-gauge__head">
+      <img src="{{icon}}" alt="" />
+      <span class="hs-gauge__name">{{name}}</span>
+      <span class="hs-gauge__value">{{value}} / {{max}}</span>
+    </span>
+    <input type="range" name="{{valueField}}" value="{{value}}" min="0" max="{{max}}" step="1" data-state-gauge
+      {{#unless @root.hs.editable}}disabled{{/unless}} aria-label="{{name}}" />
+  </label>
+  {{/if}}
+  {{/each}}
+  <div class="hs-tokens">
+    {{#each hs.customStates}}
+    {{#if isCheckbox}}
+    <button type="button" class="hs-token {{#if checked}}is-active{{/if}}" data-action="toggleState" data-state-key="{{key}}"
+      style="--hs-state-color: {{color}};" aria-pressed="{{#if checked}}true{{else}}false{{/if}}"
+      data-tooltip="<strong>{{name}}</strong>{{#if description}}<br>{{description}}{{/if}}">
+      <img src="{{icon}}" alt="{{name}}" />
+    </button>
+    {{/if}}
+    {{/each}}
+  </div>
+</section>
+{{/if}}

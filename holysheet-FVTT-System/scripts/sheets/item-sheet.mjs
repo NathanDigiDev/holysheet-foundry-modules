@@ -1,123 +1,79 @@
-import { getHolySheetWorldConfig } from "../config.mjs";
+import { getHolySheetWorldConfig, SYSTEM_ID } from "../config.mjs";
+import { dropUntouchedRichText, enrichHTML, pickImage, plainTextToHTML } from "../utils.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
+/** Fiche d'objet `equipment`. Donnees identiques a la 0.2.x. */
 export class HolySheetItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["holysheet", "hs-theme-cuir", "sheet", "item"],
-    form: {
-      closeOnSubmit: false,
-      handler: this.#onSubmit,
-      submitOnChange: true
-    },
-    position: {
-      width: 560,
-      height: 480
-    },
-    tag: "form",
-    window: {
-      resizable: true
+    classes: ["holysheet", "hs-theme-cuir", "hs-sheet", "sheet", "item"],
+    form: { submitOnChange: true, closeOnSubmit: false },
+    position: { width: 540, height: 520 },
+    window: { resizable: true },
+    actions: {
+      editItemImage: HolySheetItemSheet.#onEditImage
     }
   };
 
   static PARTS = {
-    body: {
-      template: "systems/holysheet/templates/item/equipment-sheet.hbs",
-      scrollable: [""]
-    }
+    body: { template: `systems/${SYSTEM_ID}/templates/item/equipment-sheet.hbs`, scrollable: [".hs-scroll"] }
   };
-
-  get item() {
-    return this.document;
-  }
 
   get title() {
     return this.item.name;
   }
 
-  get template() {
-    return `systems/holysheet/templates/item/${this.item.type}-sheet.hbs`;
-  }
-
-  _configureRenderOptions(options) {
-    super._configureRenderOptions(options);
-    options.window ??= {};
-    options.window.title = this.title;
-  }
-
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
-    parts.body.template = this.template;
+    parts.body.template = `systems/${SYSTEM_ID}/templates/item/${this.item.type}-sheet.hbs`;
     return parts;
   }
 
   async _prepareContext(options = {}) {
     const context = await super._prepareContext(options);
-    context.system = this.item.system;
-    context.item = this.item;
-    context.cssClass = "";
     const world = getHolySheetWorldConfig();
     const categories = [...(world.itemCategories ?? [])];
     if (this.item.system.category && !categories.includes(this.item.system.category)) {
       categories.push(this.item.system.category);
     }
 
+    context.system = this.item.system;
+    context.item = this.item;
     context.hs = {
-      ...world,
-      categoryChoices: categories.map((category) => ({
-        label: category,
-        selected: category === this.item.system.category
-      })),
-      showArmorValue: this.#isArmorCategory(this.item.system.category)
+      editable: this.isEditable,
+      categoryChoices: categories.map((category) => ({ label: category, selected: category === this.item.system.category })),
+      showArmorValue: isArmorCategory(this.item.system.category) || Number(this.item.system.armorValue) > 0,
+      description: {
+        raw: plainTextToHTML(this.item.system.description),
+        enriched: await enrichHTML(this.item.system.description, this.item)
+      }
     };
     return context;
   }
 
-  async _onRender(context, options) {
-    await super._onRender(context, options);
-    this.element.querySelector("[data-item-category]")?.addEventListener("change", (event) => {
-      const showArmor = this.#isArmorCategory(event.currentTarget.value);
-      this.element.querySelector("[data-armor-value-field]")?.classList.toggle("hs-hidden-field", !showArmor);
+  /** N'ecrit un champ riche que s'il a vraiment change (voir utils.mjs). */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    return dropUntouchedRichText(submitData, this.document, ["system.description"]);
+  }
+
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    // Le champ armure n'apparait que pour les categories Armure / Vetement.
+    this.element.addEventListener("change", (event) => {
+      if (!event.target.matches("[data-item-category]")) return;
+      this.element.querySelector("[data-armor-value-field]")?.classList.toggle("is-hidden", !isArmorCategory(event.target.value));
     });
-
-    if (this.isEditable) {
-      this.element.querySelector("[data-edit='img']")?.addEventListener("click", (event) => this.#editImage(event));
-    }
   }
 
-  static async #onSubmit(event, form, formData) {
-    const submitData = this._prepareSubmitData(event, form, formData);
-    await this.item.update(submitData);
+  static #onEditImage() {
+    if (!this.isEditable) return;
+    pickImage(this.item.img, (path) => this.item.update({ img: path }));
   }
+}
 
-  _prepareSubmitData(_event, _form, formData) {
-    const expanded = foundry.utils.expandObject(formData.object);
-    if (typeof expanded.name === "string") {
-      expanded.name = expanded.name.replace(/\s*\n+\s*/g, " ").trim();
-    }
-    return foundry.utils.flattenObject(expanded);
-  }
-
-  #editImage(event) {
-    event.preventDefault();
-    const field = event.currentTarget.dataset.edit;
-    if (!field) return;
-
-    new FilePicker({
-      type: "image",
-      current: foundry.utils.getProperty(this.item, field),
-      callback: (path) => this.item.update({ [field]: path })
-    }).render(true);
-  }
-
-  #isArmorCategory(category) {
-    const normalized = String(category ?? "")
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    return ["armure", "vetement"].includes(normalized);
-  }
+function isArmorCategory(category) {
+  const normalized = String(category ?? "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return ["armure", "armures", "vetement", "vetements", "armor", "clothing"].includes(normalized);
 }
