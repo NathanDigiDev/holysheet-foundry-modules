@@ -7,9 +7,13 @@ espace de travail pour simplifier le développement. **Cible : FoundryVTT v14.**
 
 | Dossier | ID | Rôle |
 | --- | --- | --- |
-| `holysheet-quest-system/` | `holysheet-quest-system` | Gestionnaire de quêtes (éditeur MJ, journal joueur, objectifs, récompenses). `.mjs` |
-| `holysheet-custom-calendar/` | `holysheet-custom-calendar` | Calendrier custom + widget jour/nuit. `.js` |
+| `holysheet-player-journal/` | `holysheet-player-journal` | Journal de groupe façon RPG (quêtes à cocher, entrées par catégorie, visibilité par joueur, tracker). Remplace Quest System. `.mjs` |
+| `holysheet-quest-system/` | `holysheet-quest-system` | **Déprécié** (remplacé par Player Journal). Gestionnaire de quêtes. `.mjs` |
+| `holysheet-custom-calendar/` | `holysheet-custom-calendar` | **Déprécié.** Calendrier custom + widget jour/nuit. `.js` |
 | `holysheet-lockpicking/` | `holysheet-lockpicking` | Mini-jeux de crochetage/cadenas, onglet sidebar « Mini-Jeux ». `.js` |
+
+Modules dépréciés (plus maintenus, code conservé) : `holysheet-quest-system`,
+`holysheet-custom-calendar`, `holysheet-gm-stories`, `holysheet-item-storage`.
 
 Chaque module est **autonome** (son propre `module.json`, `git`, `README`). On
 ne mélange jamais le code d'un module avec un autre.

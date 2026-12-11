@@ -1,0 +1,201 @@
+{{#*inline "pjText"}}
+<div class="pj-text {{#if field.tall}}tall{{/if}} {{#if field.editing}}editing{{/if}}" data-pj-text-key="{{field.key}}">
+  {{#if field.editing}}
+  <textarea data-pj-text="{{field.key}}" rows="{{#if field.tall}}12{{else}}4{{/if}}"
+            placeholder="{{localize "PLAYER_JOURNAL.Text.Placeholder"}}">{{field.draft}}</textarea>
+  <div class="pj-text-actions">
+    <span class="pj-hint">{{localize "PLAYER_JOURNAL.Text.Shortcut"}}</span>
+    <button type="button" data-action="pjEditCancel">{{localize "PLAYER_JOURNAL.Text.Cancel"}}</button>
+    <button type="button" class="pj-primary" data-action="pjEditSave"><i class="fa-solid fa-check" inert></i> {{localize "PLAYER_JOURNAL.Text.Save"}}</button>
+  </div>
+  {{else}}
+  {{#if field.canEdit}}
+  <div class="pj-text-view editable" data-action="pjEdit" data-tooltip="{{localize "PLAYER_JOURNAL.Text.Edit"}}">
+    {{#if field.value}}{{field.value}}{{else}}<span class="pj-hint">{{localize "PLAYER_JOURNAL.Text.Empty"}}</span>{{/if}}
+    <i class="fa-solid fa-pen pj-text-pen" inert></i>
+  </div>
+  {{else}}
+  <div class="pj-text-view">{{#if field.value}}{{field.value}}{{else}}<span class="pj-hint">—</span>{{/if}}</div>
+  {{/if}}
+  {{/if}}
+</div>
+{{/inline}}
+<div class="pj-root">
+  <aside class="pj-sidebar">
+    <nav class="pj-tabs">
+      <button type="button" class="pj-tab {{#if isQuestTab}}active{{/if}}" data-action="pjTab" data-tab="quest">
+        <i class="fa-solid fa-scroll" inert></i> {{localize "PLAYER_JOURNAL.Tabs.quest"}}
+      </button>
+      <button type="button" class="pj-tab {{#unless isQuestTab}}active{{/unless}}" data-action="pjTab" data-tab="entry">
+        <i class="fa-solid fa-feather" inert></i> {{localize "PLAYER_JOURNAL.Tabs.entry"}}
+      </button>
+    </nav>
+
+    {{#if isGM}}
+    <label class="pj-gm-filter">
+      <span>{{localize "PLAYER_JOURNAL.GMFilter"}}</span>
+      <select data-pj-field="gmFilter">
+        <option value="">{{localize "PLAYER_JOURNAL.GMFilterAll"}}</option>
+        {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </label>
+    {{/if}}
+
+    {{#if canCreate}}
+    <button type="button" class="pj-create" data-action="pjCreate">
+      <i class="fa-solid fa-plus" inert></i> {{createLabel}}
+    </button>
+    {{else}}
+    <p class="pj-hint">{{localize "PLAYER_JOURNAL.Notify.NoCreatePermission"}}</p>
+    {{/if}}
+
+    <div class="pj-list">
+      {{#unless hasItems}}<p class="pj-empty">{{emptyLabel}}</p>{{/unless}}
+      {{#each groups}}
+      {{#if count}}
+      <details class="pj-group" data-state-key="{{stateKey}}" {{#if open}}open{{/if}}>
+        <summary><span>{{label}}</span><span class="pj-count">{{count}}</span></summary>
+        <ul>
+          {{#each items}}
+          <li class="pj-item {{#if selected}}selected{{/if}} status-{{status}}" data-doc-id="{{id}}" data-action="pjSelect">
+            <span class="pj-item-name">{{name}}</span>
+            {{#if private}}<i class="fa-solid fa-lock pj-lock" data-tooltip="{{localize "PLAYER_JOURNAL.Visibility.private"}}" inert></i>{{/if}}
+            {{#if progress}}<span class="pj-progress-chip">{{progress}}</span>{{/if}}
+            {{#if ../../isQuestTab}}
+            <a class="pj-follow {{#if followed}}on{{/if}}" data-action="pjFollow" data-tooltip="{{localize "PLAYER_JOURNAL.Actions.Follow"}}">
+              <i class="fa-{{#if followed}}solid{{else}}regular{{/if}} fa-star" inert></i>
+            </a>
+            {{/if}}
+          </li>
+          {{/each}}
+        </ul>
+      </details>
+      {{/if}}
+      {{/each}}
+    </div>
+  </aside>
+
+  <section class="pj-detail">
+    {{#if selected}}
+    {{#with selected}}
+    <article class="pj-doc" data-doc-id="{{id}}">
+      <header class="pj-doc-header">
+        <input class="pj-title" type="text" value="{{name}}" data-pj-field="name" {{#unless canEdit}}disabled{{/unless}}
+               aria-label="{{localize "PLAYER_JOURNAL.Fields.Name"}}">
+        {{#if isQuest}}
+        <select class="pj-status status-{{status}}" data-pj-field="status" {{#unless canEdit}}disabled{{/unless}}
+                aria-label="{{localize "PLAYER_JOURNAL.Fields.Status"}}">
+          {{#each statusOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <button type="button" class="pj-icon {{#if followed}}on{{/if}}" data-action="pjFollow"
+                data-tooltip="{{localize "PLAYER_JOURNAL.Actions.Follow"}}">
+          <i class="fa-{{#if followed}}solid{{else}}regular{{/if}} fa-star" inert></i>
+        </button>
+        {{/if}}
+      </header>
+
+      <div class="pj-meta">
+        <span><i class="fa-solid fa-user-pen" inert></i> {{creatorName}}</span>
+        {{#if canManage}}
+        <select data-pj-field="visibilityMode" aria-label="{{localize "PLAYER_JOURNAL.Fields.Visibility"}}">
+          <option value="all" {{#unless isPrivate}}selected{{/unless}}>{{localize "PLAYER_JOURNAL.Visibility.all"}}</option>
+          <option value="private" {{#if isPrivate}}selected{{/if}}>{{localize "PLAYER_JOURNAL.Visibility.private"}}</option>
+        </select>
+        {{else}}
+        <span><i class="fa-solid {{#if isPrivate}}fa-lock{{else}}fa-users{{/if}}" inert></i> {{visibilityLabel}}{{#if sharedWith}} · {{sharedWith}}{{/if}}</span>
+        {{/if}}
+        {{#unless isQuest}}
+        <label class="pj-category">
+          <i class="fa-solid fa-tag" inert></i>
+          <input type="text" list="pj-categories" value="{{category}}" data-pj-field="category"
+                 placeholder="{{localize "PLAYER_JOURNAL.Fields.Category"}}" {{#unless canEdit}}disabled{{/unless}}>
+          <datalist id="pj-categories">{{#each categories}}<option value="{{this}}"></option>{{/each}}</datalist>
+        </label>
+        {{/unless}}
+      </div>
+
+      {{#if canManage}}{{#if isPrivate}}
+      <fieldset class="pj-share">
+        <legend>{{localize "PLAYER_JOURNAL.Fields.SharedWith"}}</legend>
+        {{#each visibilityUsers}}
+        <label><input type="checkbox" value="{{id}}" data-pj-field="visibilityUser" {{#if checked}}checked{{/if}}> {{name}}</label>
+        {{else}}
+        <span class="pj-hint">{{localize "PLAYER_JOURNAL.NoPlayers"}}</span>
+        {{/each}}
+      </fieldset>
+      {{/if}}{{/if}}
+
+      {{#if isQuest}}
+      <div class="pj-bar" role="progressbar" aria-valuenow="{{progressPct}}" aria-valuemin="0" aria-valuemax="100">
+        <span style="width: {{progressPct}}%"></span>
+      </div>
+
+      <h3>{{localize "PLAYER_JOURNAL.Fields.Description"}}</h3>
+      {{> pjText field=description}}
+
+      <h3>{{localize "PLAYER_JOURNAL.Fields.Tasks"}} <span class="pj-count">{{progress.done}}/{{progress.total}}</span></h3>
+      <ol class="pj-tasks">
+        {{#each tasks}}
+        <li class="pj-task {{#if done}}done{{/if}}">
+          <div class="pj-task-line">
+            <input type="checkbox" data-pj-field="taskDone" data-task-id="{{id}}" {{#if done}}checked{{/if}}
+                   {{#unless ../canEdit}}disabled{{/unless}} aria-label="{{localize "PLAYER_JOURNAL.Fields.Done"}}">
+            <input type="text" class="pj-task-text" value="{{text}}" data-pj-field="taskText" data-task-id="{{id}}"
+                   {{#unless ../canEdit}}disabled{{/unless}}>
+            {{#if ../canEdit}}
+            <button type="button" class="pj-icon" data-action="pjDeleteTask" data-task-id="{{id}}"
+                    data-tooltip="{{localize "PLAYER_JOURNAL.Actions.DeleteTask"}}"><i class="fa-solid fa-xmark" inert></i></button>
+            {{/if}}
+          </div>
+          {{#if details.value}}
+          <div class="pj-task-desc">{{> pjText field=details}}</div>
+          {{else if details.editing}}
+          <div class="pj-task-desc">{{> pjText field=details}}</div>
+          {{else if ../canEdit}}
+          <div class="pj-task-desc" data-pj-text-key="{{details.key}}">
+            <a class="pj-add-details" data-action="pjEdit"><i class="fa-solid fa-plus" inert></i> {{localize "PLAYER_JOURNAL.Fields.TaskDescription"}}</a>
+          </div>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+      {{#if canEdit}}
+      <div class="pj-new-task">
+        <input type="text" data-pj-new-task placeholder="{{localize "PLAYER_JOURNAL.Fields.NewTask"}}">
+        <button type="button" data-action="pjAddTask"><i class="fa-solid fa-plus" inert></i></button>
+      </div>
+      {{/if}}
+      {{else}}
+      {{> pjText field=content}}
+      {{/if}}
+
+      <footer class="pj-doc-footer">
+        {{#if canEdit}}
+        {{#if isQuest}}
+          {{#if isClosed}}
+          <button type="button" data-action="pjRestore"><i class="fa-solid fa-rotate-left" inert></i> {{localize "PLAYER_JOURNAL.Actions.Reopen"}}</button>
+          {{else}}
+          <button type="button" data-action="pjRetire"><i class="fa-solid fa-check-double" inert></i> {{localize "PLAYER_JOURNAL.Actions.Complete"}}</button>
+          {{/if}}
+        {{else}}
+          {{#if archived}}
+          <button type="button" data-action="pjRestore"><i class="fa-solid fa-rotate-left" inert></i> {{localize "PLAYER_JOURNAL.Actions.Restore"}}</button>
+          {{else}}
+          <button type="button" data-action="pjRetire"><i class="fa-solid fa-box-archive" inert></i> {{localize "PLAYER_JOURNAL.Actions.Archive"}}</button>
+          {{/if}}
+        {{/if}}
+        {{/if}}
+        {{#if isGM}}
+        <button type="button" class="pj-danger" data-action="pjDestroy"><i class="fa-solid fa-trash" inert></i> {{localize "PLAYER_JOURNAL.Actions.Delete"}}</button>
+        {{/if}}
+      </footer>
+    </article>
+    {{/with}}
+    {{else}}
+    <div class="pj-placeholder">
+      <i class="fa-solid fa-book-open" inert></i>
+      <p>{{localize "PLAYER_JOURNAL.SelectHint"}}</p>
+    </div>
+    {{/if}}
+  </section>
+</div>

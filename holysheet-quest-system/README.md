@@ -1,5 +1,9 @@
 # Quest System — Foundry VTT v14
 
+> **⚠️ Deprecated / Déprécié** — This module is no longer maintained. Use **[Holysheet Player Journal](../holysheet-player-journal/README.md)** (`holysheet-player-journal`) instead. Existing installs keep working; no data is migrated.
+>
+> Ce module n'est plus maintenu. Utilisez **Holysheet Player Journal** à la place. Les installations existantes continuent de fonctionner, sans migration des données.
+
 A **system-agnostic** quest manager for Foundry VTT. It relies only on core Foundry
 concepts (Actors, Items, Users), so it works in any game system.
 

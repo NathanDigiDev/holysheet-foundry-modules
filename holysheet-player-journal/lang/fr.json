@@ -1,0 +1,95 @@
+{
+  "PLAYER_JOURNAL": {
+    "Title": "Journal du groupe",
+    "NewQuest": "Nouvelle quête",
+    "NewEntry": "Nouvelle entrée",
+    "NoCategory": "Sans catégorie",
+    "UnknownUser": "Inconnu",
+    "NoPlayers": "Aucun autre joueur.",
+    "SelectHint": "Choisis une quête ou une entrée dans la liste, ou crées-en une.",
+    "GMFilter": "Voir comme",
+    "GMFilterAll": "Tout (MJ)",
+    "Tabs": {
+      "quest": "Quêtes",
+      "entry": "Journal"
+    },
+    "Groups": {
+      "active": "En cours",
+      "pending": "En attente",
+      "closed": "Terminées et échouées",
+      "archived": "Archivées"
+    },
+    "Status": {
+      "active": "En cours",
+      "pending": "En attente",
+      "done": "Terminée",
+      "failed": "Échouée"
+    },
+    "Visibility": {
+      "all": "Tous les joueurs",
+      "private": "Privée"
+    },
+    "Empty": {
+      "Quests": "Aucune quête pour l'instant.",
+      "Entries": "Le journal est vide pour l'instant."
+    },
+    "Fields": {
+      "Name": "Titre",
+      "Status": "Statut",
+      "Visibility": "Visibilité",
+      "Category": "Catégorie",
+      "SharedWith": "Partagée avec",
+      "Description": "Description",
+      "Tasks": "Tâches",
+      "Done": "Fait",
+      "TaskDescription": "Détails",
+      "NewTask": "Nouvelle tâche, puis Entrée"
+    },
+    "Actions": {
+      "NewQuest": "Nouvelle quête",
+      "NewEntry": "Nouvelle entrée",
+      "Follow": "Suivre dans le tracker",
+      "DeleteTask": "Retirer la tâche",
+      "Complete": "Terminer la quête",
+      "Reopen": "Remettre en cours",
+      "Archive": "Archiver",
+      "Restore": "Restaurer",
+      "Delete": "Supprimer définitivement"
+    },
+    "Confirm": {
+      "Delete": "Supprimer définitivement « {name} » ? Cette action est irréversible.",
+      "GrantPermission": "Pour que les joueurs puissent créer leurs propres quêtes et entrées, ils ont besoin du droit « Créer des journaux ». Le donner au rôle Joueur maintenant ?"
+    },
+    "Notify": {
+      "NoCreatePermission": "Ton rôle n'a pas le droit « Créer des journaux ». Demande au MJ de l'activer.",
+      "PlayersCannotCreate": "Player Journal : le rôle Joueur n'a pas le droit « Créer des journaux », les joueurs ne peuvent pas créer de quêtes.",
+      "PermissionGranted": "Les joueurs peuvent maintenant créer des journaux.",
+      "VisibilityPending": "La visibilité sera appliquée dès qu'un MJ se connectera.",
+      "OnlyGMDeletes": "Seul le MJ peut supprimer définitivement. Termine la quête ou archive l'entrée.",
+      "OnlyCreatorVisibility": "Seul le créateur (ou le MJ) peut changer qui voit ceci."
+    },
+    "Button": {
+      "Tooltip": "Journal du groupe"
+    },
+    "Tracker": {
+      "Title": "Quêtes suivies",
+      "Empty": "Aucune quête suivie. Clique sur l'étoile d'une quête.",
+      "Show": "Déplier",
+      "Hide": "Replier"
+    },
+    "Settings": {
+      "ShowTracker": {
+        "Name": "Afficher le tracker de quêtes",
+        "Hint": "Petit panneau en haut à gauche avec les quêtes que tu suis."
+      }
+    },
+    "Text": {
+      "Placeholder": "Écris librement ici…",
+      "Shortcut": "Ctrl+Entrée pour valider, Échap pour annuler",
+      "Cancel": "Annuler",
+      "Save": "Valider",
+      "Edit": "Cliquer pour modifier",
+      "Empty": "Rien pour l'instant. Clique pour écrire."
+    }
+  }
+}

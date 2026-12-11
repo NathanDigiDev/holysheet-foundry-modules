@@ -1,0 +1,45 @@
+{
+  "id": "holysheet-player-journal",
+  "type": "module",
+  "title": "Holysheet Player Journal",
+  "description": "An RPG-style party journal you can keep open: quests as checklists, free journal entries by category, per-player visibility and an on-screen tracker. Written by players and GM alike.",
+  "version": "0.1.2",
+  "authors": [
+    {
+      "name": "Hal"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/holysheet.css",
+    "styles/player-journal.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": false,
+  "media": [],
+  "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
+  "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-player-journal-module.json",
+  "download": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-player-journal.zip",
+  "readme": "https://github.com/NathanDigiDev/holysheet-foundry-modules/blob/main/holysheet-player-journal/README.md",
+  "changelog": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases",
+  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues",
+  "license": "https://opensource.org/licenses/MIT"
+}

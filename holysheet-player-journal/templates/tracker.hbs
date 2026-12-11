@@ -1,0 +1,29 @@
+<header class="pj-tracker-head">
+  <a class="pj-tracker-title" data-pj-tracker="open" data-tooltip="{{localize "PLAYER_JOURNAL.Button.Tooltip"}}">
+    <i class="fa-solid fa-scroll" inert></i> {{localize "PLAYER_JOURNAL.Tracker.Title"}}
+    {{#if collapsed}}<span class="pj-count">{{count}}</span>{{/if}}
+  </a>
+  <a class="pj-tracker-toggle" data-pj-tracker="collapse"
+     data-tooltip="{{#if collapsed}}{{localize "PLAYER_JOURNAL.Tracker.Show"}}{{else}}{{localize "PLAYER_JOURNAL.Tracker.Hide"}}{{/if}}">
+    <i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}" inert></i>
+  </a>
+</header>
+{{#unless collapsed}}
+{{#each quests}}
+<div class="pj-tracker-quest" data-doc-id="{{id}}">
+  <div class="pj-tracker-name"><span>{{name}}</span>{{#if progress}}<span class="pj-count">{{progress}}</span>{{/if}}</div>
+  <ul>
+    {{#each tasks}}
+    <li class="{{#if done}}done{{/if}}">
+      <label>
+        <input type="checkbox" data-task-id="{{id}}" {{#if done}}checked{{/if}} {{#unless ../canEdit}}disabled{{/unless}}>
+        <span>{{text}}</span>
+      </label>
+    </li>
+    {{/each}}
+  </ul>
+</div>
+{{else}}
+<p class="pj-tracker-empty">{{localize "PLAYER_JOURNAL.Tracker.Empty"}}</p>
+{{/each}}
+{{/unless}}

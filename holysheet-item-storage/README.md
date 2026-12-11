@@ -1,5 +1,9 @@
 # HolySheet Item Storage
 
+> **⚠️ Deprecated / Déprécié** — This module is no longer maintained and will receive no further updates. Existing installs keep working.
+>
+> Ce module n'est plus maintenu et ne recevra plus de mise à jour. Les installations existantes continuent de fonctionner.
+
 Foundry VTT v14 module for shared item containers.
 
 ## MVP

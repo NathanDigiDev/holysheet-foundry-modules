@@ -1,5 +1,9 @@
 # Holysheet Custom Calendar
 
+> **⚠️ Deprecated / Déprécié** — This module is no longer maintained and will receive no further updates. Existing installs keep working.
+>
+> Ce module n'est plus maintenu et ne recevra plus de mise à jour. Les installations existantes continuent de fonctionner.
+
 A system-agnostic Foundry VTT v14+ module to manage fully customizable calendars, with an always-visible date widget and a continuous day/night gauge.
 
 ## Features

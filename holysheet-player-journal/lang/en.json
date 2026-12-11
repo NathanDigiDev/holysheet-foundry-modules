@@ -1,0 +1,95 @@
+{
+  "PLAYER_JOURNAL": {
+    "Title": "Party Journal",
+    "NewQuest": "New quest",
+    "NewEntry": "New entry",
+    "NoCategory": "Uncategorized",
+    "UnknownUser": "Unknown",
+    "NoPlayers": "No other players.",
+    "SelectHint": "Pick a quest or an entry from the list, or create one.",
+    "GMFilter": "View as",
+    "GMFilterAll": "Everything (GM)",
+    "Tabs": {
+      "quest": "Quests",
+      "entry": "Journal"
+    },
+    "Groups": {
+      "active": "In progress",
+      "pending": "On hold",
+      "closed": "Completed and failed",
+      "archived": "Archived"
+    },
+    "Status": {
+      "active": "In progress",
+      "pending": "On hold",
+      "done": "Completed",
+      "failed": "Failed"
+    },
+    "Visibility": {
+      "all": "All players",
+      "private": "Private"
+    },
+    "Empty": {
+      "Quests": "No quests yet.",
+      "Entries": "The journal is empty for now."
+    },
+    "Fields": {
+      "Name": "Title",
+      "Status": "Status",
+      "Visibility": "Visibility",
+      "Category": "Category",
+      "SharedWith": "Shared with",
+      "Description": "Description",
+      "Tasks": "Tasks",
+      "Done": "Done",
+      "TaskDescription": "Details",
+      "NewTask": "New task, then Enter"
+    },
+    "Actions": {
+      "NewQuest": "New quest",
+      "NewEntry": "New entry",
+      "Follow": "Track on screen",
+      "DeleteTask": "Remove task",
+      "Complete": "Complete quest",
+      "Reopen": "Set back in progress",
+      "Archive": "Archive",
+      "Restore": "Restore",
+      "Delete": "Delete permanently"
+    },
+    "Confirm": {
+      "Delete": "Permanently delete \"{name}\"? This cannot be undone.",
+      "GrantPermission": "Players need the \"Create Journal Entries\" permission to create their own quests and entries. Grant it to the Player role now?"
+    },
+    "Notify": {
+      "NoCreatePermission": "Your role lacks the \"Create Journal Entries\" permission. Ask the GM to enable it.",
+      "PlayersCannotCreate": "Player Journal: the Player role lacks the \"Create Journal Entries\" permission, so players cannot create quests.",
+      "PermissionGranted": "Players can now create journal entries.",
+      "VisibilityPending": "Visibility will be applied as soon as a GM connects.",
+      "OnlyGMDeletes": "Only the GM can delete permanently. Complete the quest or archive the entry instead.",
+      "OnlyCreatorVisibility": "Only the creator (or the GM) can change who sees this."
+    },
+    "Button": {
+      "Tooltip": "Party Journal"
+    },
+    "Tracker": {
+      "Title": "Tracked quests",
+      "Empty": "No tracked quest. Click a quest's star.",
+      "Show": "Expand",
+      "Hide": "Collapse"
+    },
+    "Settings": {
+      "ShowTracker": {
+        "Name": "Show the quest tracker",
+        "Hint": "Small panel at the top left with the quests you track."
+      }
+    },
+    "Text": {
+      "Placeholder": "Write freely here…",
+      "Shortcut": "Ctrl+Enter to save, Esc to cancel",
+      "Cancel": "Cancel",
+      "Save": "Save",
+      "Edit": "Click to edit",
+      "Empty": "Nothing yet. Click to write."
+    }
+  }
+}
