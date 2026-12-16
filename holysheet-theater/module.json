@@ -2,8 +2,8 @@
   "id": "holysheet-theater",
   "type": "module",
   "title": "Holysheet Theater",
-  "description": "Put characters on the map as large portraits with an expression wheel (GM and owning players), and drive native scene weather from a dedicated scene-controls category.",
-  "version": "0.2.0",
+  "description": "Put characters on the map as large portraits with an expression wheel, add scene elements (props, objects) with switchable variants, choose who stands in front, and drive native scene weather from a dedicated scene-controls category.",
+  "version": "0.3.2",
   "authors": [
     {
       "name": "Hal"

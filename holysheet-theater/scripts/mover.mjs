@@ -14,7 +14,7 @@
  * avant PIXI, et seulement si le clic tombe sur un personnage.
  */
 
-import { THEATER_CONTROL } from "./constants.mjs";
+import { THEATER_CONTROL, isMoveMode } from "./constants.mjs";
 import { theaterTileAt, isBoard } from "./interaction.mjs";
 import { TAB_NAME } from "./theater-tab.mjs";
 import { tileRect } from "./stage.mjs";
@@ -25,9 +25,7 @@ let selected = null;            // TileDocument sélectionné
 let frame = null;               // cadre HTML (fantôme + poignée)
 let drag = null;                // geste en cours
 
-export function isMoveMode() {
-  return Boolean(game.user?.isGM && ui.controls?.control?.name === THEATER_CONTROL);
-}
+export { isMoveMode };
 
 /* -------------------------------------------- */
 /*  Cadre                                       */

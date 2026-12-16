@@ -51,6 +51,10 @@
       "Height": {
         "Name": "Hauteur des personnages",
         "Hint": "Hauteur par défaut, en cases, d'un personnage posé sur la carte. Tu peux ensuite le redimensionner depuis la catégorie Théâtre."
+      },
+      "ElementHeight": {
+        "Name": "Hauteur des éléments de scène",
+        "Hint": "Hauteur par défaut, en cases, d'un élément posé sur la carte. Tu peux ensuite le redimensionner depuis la catégorie Théâtre."
       }
     },
     "Notify": {
@@ -60,11 +64,15 @@
       "NoGM": "Aucun MJ connecté : impossible de changer l'expression.",
       "NeutralRequired": "L'expression Neutre est obligatoire.",
       "UploadFailed": "{count} image(s) n'ont pas pu être téléversées (voir la console).",
-      "TroupePlaced": "{name} : {count} personnage(s) posé(s) sur la carte."
+      "TroupePlaced": "{name} : {count} personnage(s) posé(s) sur la carte.",
+      "ElementPlaced": "{name} est sur la carte.",
+      "ElementSaved": "Élément {name} enregistré.",
+      "GroupPlaced": "{name} : {count} image(s) posée(s) sur la carte.",
+      "NoGMVariant": "Aucun MJ connecté : impossible de changer la variante."
     },
     "Theater": {
       "Title": "Théâtre",
-      "Move": "Déplacer et redimensionner les personnages",
+      "Move": "Déplacer et redimensionner (clic droit : devant / derrière)",
       "OpenTab": "Ouvrir l'onglet Théâtre"
     },
     "Troupe": {
@@ -84,7 +92,83 @@
       "DeleteContent": "Supprimer la troupe <strong>{name}</strong> ? Ses personnages et leurs illustrations sont conservés.",
       "DragHint": "Glisse la troupe sur la carte pour poser tous ses membres.",
       "Empty": "Aucun membre.",
-      "EmptyDrop": "Cette troupe n'a aucun personnage illustré à poser."
+      "EmptyDrop": "Cette troupe n'a aucun personnage illustré à poser.",
+      "None": "Aucune troupe. Clique sur + pour en créer une."
+    },
+    "Tab": {
+      "Actors": "Acteurs",
+      "Elements": "Éléments",
+      "Groups": "Groupes"
+    },
+    "AddChoice": {
+      "Title": "Ajouter",
+      "Hint": "Que veux-tu ajouter ?",
+      "Actor": "Acteur",
+      "Element": "Élément de scène"
+    },
+    "Element": {
+      "Base": "Normal",
+      "DeleteTitle": "Supprimer l'élément",
+      "DeleteContent": "Supprimer l'élément <strong>{name}</strong> ? Les exemplaires déjà posés sur les cartes restent en place.",
+      "DragHint": "Glisse un élément sur la carte pour le poser.",
+      "Shared": "Des joueurs peuvent changer sa variante",
+      "VariantCount": "Variantes illustrées",
+      "Edit": "Modifier l'élément",
+      "Delete": "Supprimer l'élément",
+      "Empty": "Aucun élément de scène. Clique sur « Ajouter » puis « Élément de scène » pour créer un décor ou un objet."
+    },
+    "ElementEditor": {
+      "Title": "Élément : {name}",
+      "NewTitle": "Nouvel élément de scène",
+      "Name": "Nom de l'élément",
+      "NamePlaceholder": "ex. Coffre",
+      "ImportHint": "Sélectionne toutes les images d'un coup (ou glisse-les sur cette fenêtre). Une image dont le nom correspond à celui d'une variante y est rangée toute seule (« ouvert.png » ou « coffre-ouvert.png » → variante « Ouvert »). Les autres vont dans la réserve.",
+      "VariantName": "Nom de la variante",
+      "RemoveVariant": "Supprimer la variante (son image retourne dans la réserve)",
+      "AddVariant": "Ajouter une variante",
+      "Pool": "Réserve d'images",
+      "PoolHint": "Glisse une image sur une variante, ou clique-la puis clique la variante. La réserve est conservée avec l'élément.",
+      "Options": "Options",
+      "PlayersHint": "Par défaut, seul le MJ change la variante. Coche les joueurs qui peuvent aussi la changer (clic droit sur l'élément).",
+      "NoPlayers": "Aucun joueur dans ce monde.",
+      "Hint": "Seule l'image Normal est obligatoire.",
+      "NameRequired": "Donne un nom à l'élément.",
+      "BaseRequired": "La variante Normal doit avoir une image.",
+      "VariantN": "Variante {n}",
+      "Pooled": "{count} image(s) sans variante correspondante, placée(s) dans la réserve."
+    },
+    "Group": {
+      "Section": "Groupes de scène",
+      "Add": "Créer un groupe de scène",
+      "AddTitle": "Nouveau groupe de scène",
+      "EditTitle": "Modifier le groupe de scène",
+      "Name": "Nom du groupe",
+      "NamePlaceholder": "ex. La taverne",
+      "Pick": "Coche les acteurs et les éléments qui font partie du groupe.",
+      "NoneOfKind": "Aucun pour l'instant.",
+      "Save": "Enregistrer",
+      "NameRequired": "Donne un nom au groupe.",
+      "NothingToPick": "Crée d'abord au moins un acteur illustré ou un élément de scène.",
+      "Edit": "Modifier le groupe",
+      "Delete": "Supprimer le groupe",
+      "DeleteTitle": "Supprimer le groupe de scène",
+      "DeleteContent": "Supprimer le groupe <strong>{name}</strong> ? Ses acteurs et éléments sont conservés.",
+      "DragHint": "Glisse le groupe sur la carte pour poser tout son contenu.",
+      "Empty": "Groupe vide.",
+      "None": "Aucun groupe de scène. Clique sur + pour en créer un.",
+      "EmptyDrop": "Ce groupe n'a rien d'illustré à poser."
+    },
+    "Order": {
+      "front": "Premier plan",
+      "forward": "Avancer d'un cran",
+      "backward": "Reculer d'un cran",
+      "back": "Arrière-plan",
+      "Already": {
+        "front": "Déjà au premier plan.",
+        "forward": "Déjà au premier plan.",
+        "backward": "Déjà à l'arrière-plan.",
+        "back": "Déjà à l'arrière-plan."
+      }
     }
   }
 }

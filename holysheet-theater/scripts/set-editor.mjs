@@ -40,7 +40,7 @@ function guessExpression(fileName) {
 }
 
 /** Crée le dossier (et ses parents) s'il n'existe pas encore. */
-async function ensureDir(path) {
+export async function ensureDir(path) {
   const FP = FilePickerClass();
   let current = "";
   for (const part of path.split("/")) {
@@ -127,10 +127,12 @@ export class SetEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         event.preventDefault();
         event.stopPropagation();
         slot.classList.remove("is-over");
-        const files = Array.from(event.dataTransfer.files ?? []);
-        if (files.length) return this.#importFiles(files, slot.dataset.expr);
+        // Image interne d'abord : glisser une <img> de la réserve fournit AUSSI un
+        // fichier dans dataTransfer.files, qui serait sinon re-téléversé en double.
         const src = this.#readDrag(event);
-        if (src) this.#assign(slot.dataset.expr, src);
+        if (src) return this.#assign(slot.dataset.expr, src);
+        const files = Array.from(event.dataTransfer.files ?? []);
+        if (files.length) this.#importFiles(files, slot.dataset.expr);
       });
     }
 
@@ -144,6 +146,7 @@ export class SetEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onFirstRender(context, options);
     this.element.addEventListener("dragover", (event) => event.preventDefault());
     this.element.addEventListener("drop", (event) => {
+      if (this.#readDrag(event)) return;            // image interne lâchée hors d'une case : rien à importer
       const files = Array.from(event.dataTransfer?.files ?? []);
       if (!files.length) return;
       event.preventDefault();

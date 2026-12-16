@@ -1,15 +1,22 @@
 <section class="hst-body">
   <header class="hst-toolbar">
-    <button type="button" class="hst-btn" data-action="addSet">
+    <button type="button" class="hst-btn" data-action="add">
       <i class="fa-solid fa-plus"></i> {{localize "HST.Window.Add"}}
-    </button>
-    <button type="button" class="hst-btn" data-action="addTroupe">
-      <i class="fa-solid fa-people-group"></i> {{localize "HST.Troupe.Add"}}
     </button>
   </header>
 
+  <nav class="hst-views">
+    {{#each views}}
+    <a class="hst-view{{#if active}} is-active{{/if}}" data-action="view" data-view="{{id}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  {{#if isActors}}
+  <div class="hst-section-head">
+    <h3 class="hst-section-title">{{localize "HST.Troupe.Section"}}</h3>
+    <a class="hst-icon-btn" data-action="addTroupe" data-tooltip="{{localize "HST.Troupe.Add"}}"><i class="fa-solid fa-plus"></i></a>
+  </div>
   {{#if troupes.length}}
-  <h3 class="hst-section-title">{{localize "HST.Troupe.Section"}}</h3>
   <ul class="hst-troupes">
     {{#each troupes}}
     <li class="hst-troupe{{#if expanded}} is-open{{/if}}">
@@ -36,10 +43,12 @@
     </li>
     {{/each}}
   </ul>
+  {{else}}
+  <p class="hst-hint">{{localize "HST.Troupe.None"}}</p>
   {{/if}}
 
-  {{#if sets.length}}
   <h3 class="hst-section-title">{{localize "HST.Window.Characters"}}</h3>
+  {{#if sets.length}}
   <ul class="hst-sets">
     {{#each sets}}
     <li class="hst-set" draggable="true" data-actor-id="{{id}}" data-tooltip="{{localize "HST.Window.DragHint"}}">
@@ -54,5 +63,68 @@
   <p class="hst-hint"><i class="fa-solid fa-hand-pointer"></i> {{localize "HST.Window.DragHint"}}</p>
   {{else}}
   <p class="hst-empty">{{localize "HST.Window.Empty"}}</p>
+  {{/if}}
+  {{/if}}
+
+  {{#if isElements}}
+  {{#if elements.length}}
+  <ul class="hst-sets">
+    {{#each elements}}
+    <li class="hst-set" draggable="true" data-element-id="{{id}}" data-tooltip="{{localize "HST.Element.DragHint"}}">
+      <img class="hst-set__img is-element" src="{{img}}" alt="" draggable="false">
+      <span class="hst-set__name">{{name}}</span>
+      {{#if shared}}<i class="fa-solid fa-user-group hst-set__flag" data-tooltip="{{localize "HST.Element.Shared"}}"></i>{{/if}}
+      <span class="hst-set__count" data-tooltip="{{localize "HST.Element.VariantCount"}}">{{count}}</span>
+      <a class="hst-icon-btn" data-action="editElement" data-tooltip="{{localize "HST.Element.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+      <a class="hst-icon-btn is-danger" data-action="deleteElement" data-tooltip="{{localize "HST.Element.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{/each}}
+  </ul>
+  <p class="hst-hint"><i class="fa-solid fa-hand-pointer"></i> {{localize "HST.Element.DragHint"}}</p>
+  {{else}}
+  <p class="hst-empty">{{localize "HST.Element.Empty"}}</p>
+  {{/if}}
+  {{/if}}
+
+  {{#if isGroups}}
+  <div class="hst-section-head">
+    <h3 class="hst-section-title">{{localize "HST.Group.Section"}}</h3>
+    <a class="hst-icon-btn" data-action="addGroup" data-tooltip="{{localize "HST.Group.Add"}}"><i class="fa-solid fa-plus"></i></a>
+  </div>
+  {{#if groups.length}}
+  <ul class="hst-troupes">
+    {{#each groups}}
+    <li class="hst-troupe{{#if expanded}} is-open{{/if}}">
+      <div class="hst-troupe__head" draggable="true" data-group-id="{{id}}" data-tooltip="{{localize "HST.Group.DragHint"}}">
+        <a class="hst-icon-btn" data-action="toggleTroupe"><i class="fa-solid {{#if expanded}}fa-chevron-down{{else}}fa-chevron-right{{/if}}"></i></a>
+        <i class="fa-solid fa-folder-open hst-troupe__icon"></i>
+        <span class="hst-set__name" data-action="toggleTroupe">{{name}}</span>
+        <span class="hst-set__count">{{count}}</span>
+        <a class="hst-icon-btn" data-action="editGroup" data-tooltip="{{localize "HST.Group.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+        <a class="hst-icon-btn is-danger" data-action="deleteGroup" data-tooltip="{{localize "HST.Group.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      {{#if expanded}}
+      <ul class="hst-sets hst-troupe__members">
+        {{#each actors}}
+        <li class="hst-set is-member" draggable="true" data-actor-id="{{id}}" data-tooltip="{{localize "HST.Window.DragHint"}}">
+          <img class="hst-set__img" src="{{img}}" alt="" draggable="false">
+          <span class="hst-set__name">{{name}}</span>
+        </li>
+        {{/each}}
+        {{#each elements}}
+        <li class="hst-set is-member" draggable="true" data-element-id="{{id}}" data-tooltip="{{localize "HST.Element.DragHint"}}">
+          <img class="hst-set__img is-element" src="{{img}}" alt="" draggable="false">
+          <span class="hst-set__name">{{name}}</span>
+        </li>
+        {{/each}}
+        {{#unless count}}<li class="hst-hint">{{localize "HST.Group.Empty"}}</li>{{/unless}}
+      </ul>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="hst-empty">{{localize "HST.Group.None"}}</p>
+  {{/if}}
   {{/if}}
 </section>

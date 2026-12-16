@@ -51,6 +51,10 @@
       "Height": {
         "Name": "Character height",
         "Hint": "Default height, in grid squares, of a character placed on the map. You can resize it afterwards from the Theater category."
+      },
+      "ElementHeight": {
+        "Name": "Scene element height",
+        "Hint": "Default height, in grid squares, of an element placed on the map. You can resize it afterwards from the Theater category."
       }
     },
     "Notify": {
@@ -60,11 +64,15 @@
       "NoGM": "No GM connected: the expression cannot be changed.",
       "NeutralRequired": "The Neutral expression is required.",
       "UploadFailed": "{count} image(s) could not be uploaded (see console).",
-      "TroupePlaced": "{name}: {count} character(s) placed on the map."
+      "TroupePlaced": "{name}: {count} character(s) placed on the map.",
+      "ElementPlaced": "{name} is on the map.",
+      "ElementSaved": "Element {name} saved.",
+      "GroupPlaced": "{name}: {count} image(s) placed on the map.",
+      "NoGMVariant": "No GM connected: cannot change the variant."
     },
     "Theater": {
       "Title": "Theater",
-      "Move": "Move and resize characters",
+      "Move": "Move and resize (right-click: front / back)",
       "OpenTab": "Open the Theater tab"
     },
     "Troupe": {
@@ -84,7 +92,83 @@
       "DeleteContent": "Delete the troupe <strong>{name}</strong>? Its characters and their artwork are kept.",
       "DragHint": "Drag the troupe onto the map to place all its members.",
       "Empty": "No members.",
-      "EmptyDrop": "This troupe has no illustrated character to place."
+      "EmptyDrop": "This troupe has no illustrated character to place.",
+      "None": "No troupes. Click + to create one."
+    },
+    "Tab": {
+      "Actors": "Actors",
+      "Elements": "Elements",
+      "Groups": "Groups"
+    },
+    "AddChoice": {
+      "Title": "Add",
+      "Hint": "What do you want to add?",
+      "Actor": "Actor",
+      "Element": "Scene element"
+    },
+    "Element": {
+      "Base": "Normal",
+      "DeleteTitle": "Delete element",
+      "DeleteContent": "Delete the element <strong>{name}</strong>? Copies already placed on maps stay where they are.",
+      "DragHint": "Drag an element onto the map to place it.",
+      "Shared": "Some players can change its variant",
+      "VariantCount": "Illustrated variants",
+      "Edit": "Edit element",
+      "Delete": "Delete element",
+      "Empty": "No scene elements. Click “Add” then “Scene element” to create a prop or an object."
+    },
+    "ElementEditor": {
+      "Title": "Element: {name}",
+      "NewTitle": "New scene element",
+      "Name": "Element name",
+      "NamePlaceholder": "e.g. Chest",
+      "ImportHint": "Select all images at once (or drop them on this window). An image whose name matches a variant's name is filed there automatically (“open.png” or “chest-open.png” → variant “Open”). Others go to the pool.",
+      "VariantName": "Variant name",
+      "RemoveVariant": "Delete variant (its image goes back to the pool)",
+      "AddVariant": "Add a variant",
+      "Pool": "Image pool",
+      "PoolHint": "Drag an image onto a variant, or click it then click the variant. The pool is kept with the element.",
+      "Options": "Options",
+      "PlayersHint": "By default only the GM changes the variant. Tick the players who may change it too (right-click the element).",
+      "NoPlayers": "No players in this world.",
+      "Hint": "Only the Normal image is required.",
+      "NameRequired": "Give the element a name.",
+      "BaseRequired": "The Normal variant needs an image.",
+      "VariantN": "Variant {n}",
+      "Pooled": "{count} image(s) with no matching variant, placed in the pool."
+    },
+    "Group": {
+      "Section": "Scene groups",
+      "Add": "Create a scene group",
+      "AddTitle": "New scene group",
+      "EditTitle": "Edit scene group",
+      "Name": "Group name",
+      "NamePlaceholder": "e.g. The tavern",
+      "Pick": "Tick the actors and elements that belong to the group.",
+      "NoneOfKind": "None yet.",
+      "Save": "Save",
+      "NameRequired": "Give the group a name.",
+      "NothingToPick": "First create at least one illustrated actor or scene element.",
+      "Edit": "Edit group",
+      "Delete": "Delete group",
+      "DeleteTitle": "Delete scene group",
+      "DeleteContent": "Delete the group <strong>{name}</strong>? Its actors and elements are kept.",
+      "DragHint": "Drag the group onto the map to place everything in it.",
+      "Empty": "Empty group.",
+      "None": "No scene groups. Click + to create one.",
+      "EmptyDrop": "This group has nothing illustrated to place."
+    },
+    "Order": {
+      "front": "Bring to front",
+      "forward": "Bring forward",
+      "backward": "Send backward",
+      "back": "Send to back",
+      "Already": {
+        "front": "Already in front.",
+        "forward": "Already in front.",
+        "backward": "Already at the back.",
+        "back": "Already at the back."
+      }
     }
   }
 }
