@@ -2,16 +2,22 @@
  * HolySheet Theater — point d'entrée.
  *
  * - Sidebar droite (MJ) : onglet natif « Théâtre », sous Acteurs → jeux d'illustrations par acteur.
- * - Plateau : on glisse un jeu sur la carte → tuile du personnage (Neutre).
- * - Clic droit sur un personnage → roue d'expressions (MJ, ou joueur propriétaire).
- * - Survol → nom du personnage.
- * - Barre de gauche (MJ) : catégorie « Théâtre » → déplacer / redimensionner les personnages ;
+ *   Sous-onglets Acteurs / Éléments / Groupes (0.3.0).
+ * - Plateau : on glisse un jeu sur la carte → tuile du personnage (Neutre) ;
+ *   un élément de scène → tuile dans sa variante de base ; un groupe → tout son contenu.
+ * - Clic droit sur un personnage → roue d'expressions (MJ, ou joueur propriétaire) ;
+ *   sur un élément → liste des variantes (MJ, ou joueur autorisé).
+ * - Survol → nom du personnage (rien pour un élément).
+ * - Barre de gauche (MJ) : catégorie « Théâtre » → déplacer / redimensionner,
+ *   clic droit = ordre d'affichage (devant / derrière) ;
  *   catégorie « Effets de scène » → météo native.
  */
 
 import { MODULE_ID, SOCKET, DRAG_TYPE } from "./constants.mjs";
-import { placeActor, placeTroupe, onSocket, onUpdateTile } from "./stage.mjs";
+import { placeActor, placeElement, placeTroupe, placeGroup, onSocket, onUpdateTile } from "./stage.mjs";
 import { registerTroupeSetting, getTroupe } from "./troupes.mjs";
+import { registerElementSetting } from "./elements.mjs";
+import { registerGroupSetting, getGroup } from "./groups.mjs";
 import { setupInteraction } from "./interaction.mjs";
 import { onGetSceneControlButtons, onCanvasReady, onCanvasTearDown } from "./weather.mjs";
 import { onGetTheaterControls, setupMover } from "./mover.mjs";
@@ -28,12 +34,25 @@ Hooks.once("init", () => {
     default: 4
   });
 
-  // Troupes : la liste suit les changements, y compris faits par un autre MJ.
+  game.settings.register(MODULE_ID, "elementHeight", {
+    name: "HST.Settings.ElementHeight.Name",
+    hint: "HST.Settings.ElementHeight.Hint",
+    scope: "world",
+    config: true,
+    type: Number,
+    range: { min: 0.5, max: 12, step: 0.5 },
+    default: 2
+  });
+
+  // Troupes, éléments, groupes : la liste suit les changements, y compris faits par un autre MJ.
   registerTroupeSetting(() => refreshTheaterTab());
+  registerElementSetting(() => refreshTheaterTab());
+  registerGroupSetting(() => refreshTheaterTab());
 
   foundry.applications.handlebars.loadTemplates([
     `modules/${MODULE_ID}/templates/theater-tab.hbs`,
-    `modules/${MODULE_ID}/templates/set-editor.hbs`
+    `modules/${MODULE_ID}/templates/set-editor.hbs`,
+    `modules/${MODULE_ID}/templates/element-editor.hbs`
   ]);
 });
 
@@ -65,6 +84,13 @@ Hooks.on("dropCanvasData", (_canvas, data) => {
     if (troupe) placeTroupe(troupe.members, point, troupe.name).then((tiles) => {
       if (!tiles.length) ui.notifications.warn(game.i18n.localize("HST.Troupe.EmptyDrop"));
     });
+  } else if (data.groupId) {
+    const group = getGroup(data.groupId);
+    if (group) placeGroup(group, point).then((tiles) => {
+      if (!tiles.length) ui.notifications.warn(game.i18n.localize("HST.Group.EmptyDrop"));
+    });
+  } else if (data.elementId) {
+    placeElement(data.elementId, point);
   } else {
     placeActor(data.actorId, point);
   }

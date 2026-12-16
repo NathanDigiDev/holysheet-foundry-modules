@@ -429,3 +429,143 @@
   margin-bottom: 6px;
 }
 .hst-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+/* -------------------------------------------- */
+/*  0.3.0 : sous-onglets, éléments, groupes     */
+/* -------------------------------------------- */
+
+.hst-views {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--hs-brass-soft);
+}
+.hst-view {
+  flex: 1;
+  text-align: center;
+  padding: 5px 4px;
+  font-family: var(--hs-title);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hs-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.hst-view:hover { color: var(--hs-ink-strong); }
+.hst-view.is-active { color: var(--hs-brass-bright); border-bottom-color: var(--hs-accent); }
+
+.hst-section-head { display: flex; align-items: flex-end; gap: 6px; }
+.hst-section-head .hst-section-title { flex: 1; }
+.hst-section-head .hst-icon-btn { padding-bottom: 4px; }
+
+/* Un décor n'est pas un portrait : vignette carrée, image entière. */
+.hst-set__img.is-element { border-radius: var(--hs-r-sm); object-fit: contain; background: var(--hs-glass-2); }
+.hst-set__flag { color: var(--hs-accent-bright); font-size: 12px; }
+
+/* Éditeur d'élément */
+.hst-grow { flex: 1; }
+.hst-slot__name {
+  width: 100%;
+  text-align: center;
+  font-family: var(--hs-title);
+  font-size: 12px;
+  background: var(--hs-glass-2);
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  color: var(--hs-ink-strong);
+}
+.hst-slot--add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 120px;
+  border-style: dashed;
+  background: none;
+  color: var(--hs-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+.hst-slot--add:hover { color: var(--hs-accent-bright); border-color: var(--hs-accent-line); }
+.hst-checklist--inline { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; max-height: none; }
+
+/* Menu flottant (variantes d'un élément, ordre d'affichage) */
+.holysheet.hst-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 180px;
+  max-width: 280px;
+  padding: 6px;
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r-sm);
+  background: linear-gradient(160deg, var(--hs-bg-2), var(--hs-bg-0));
+  box-shadow: var(--hs-shadow);
+  animation: hst-wheel-in 120ms ease-out;
+}
+.hst-menu__title {
+  padding: 2px 6px 6px;
+  font-family: var(--hs-title);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hs-brass-bright);
+  border-bottom: 1px solid var(--hs-brass-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Beaucoup de variantes : la liste défile au lieu de sortir de l'écran. */
+.hst-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
+}
+.hst-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--hs-r-sm);
+  background: none;
+  color: var(--hs-ink);
+  font-family: var(--hs-body);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.hst-menu__item i { width: 18px; text-align: center; color: var(--hs-muted); }
+.hst-menu__item img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  object-fit: contain;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass-2);
+}
+.hst-menu__item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hst-menu__item:hover { border-color: var(--hs-accent-line); background: var(--hs-glass-2); color: var(--hs-ink-strong); }
+.hst-menu__item:hover i { color: var(--hs-accent-bright); }
+.hst-menu__item.is-active { border-color: var(--hs-brass); color: var(--hs-brass-bright); }
+.hst-menu__item.is-danger:hover, .hst-menu__item.is-danger:hover i { color: var(--hs-brass-bright); border-color: var(--hs-brass); }
+.hst-menu__sep { margin: 4px 0; border: none; border-top: 1px solid var(--hs-glass-line-soft); }
+
+/* Fenêtre de groupe : deux listes l'une sous l'autre, chacune défile seule. */
+.hst-dialog h4.hst-section-title { margin: 8px 0 4px; }
+.hst-dialog h4.hst-section-title + .hst-checklist { max-height: 200px; }
+
+/* Cases à cocher : le socle les habille comme des champs texte, par-dessus la case de Foundry. */
+.holysheet .hst-check input[type="checkbox"] {
+  border: none;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hst-checklist { padding: 4px; }

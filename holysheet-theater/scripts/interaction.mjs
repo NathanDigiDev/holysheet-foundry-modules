@@ -1,5 +1,6 @@
 /**
- * HolySheet Theater — survol (nom) et roue d'expressions.
+ * HolySheet Theater — survol (nom), roue d'expressions, menu des variantes
+ * d'un élément et menu d'ordre d'affichage (mode édition).
  *
  * Pourquoi des écouteurs DOM et pas l'interaction PIXI des tuiles : les tuiles
  * ne sont interactives que sur le calque Tuiles, et uniquement pour le MJ. Or
@@ -8,14 +9,21 @@
  * collision à partir de la position de la souris sur le plateau.
  *
  * Le clic droit est capté en phase de CAPTURE sur `window`, avant PIXI, et
- * seulement s'il tombe sur un personnage du module (et pas sur un jeton) :
+ * seulement s'il tombe sur une image du module (et pas sur un jeton) :
  * sinon on laisse Foundry faire comme d'habitude.
+ *
+ * Clic droit, selon le contexte (demande du 16 déc.) :
+ * - MJ en mode édition Théâtre → menu d'ordre (devant / derrière), JAMAIS la
+ *   roue ni les variantes ;
+ * - sinon, personnage → roue d'expressions ; élément → liste des variantes.
  */
 
-import { MODULE_ID, exprLabel, localize } from "./constants.mjs";
+import { MODULE_ID, exprLabel, localize, isMoveMode } from "./constants.mjs";
 import { availableExpressions } from "./sets.mjs";
+import { availableVariants } from "./elements.mjs";
 import {
-  isTheaterTile, tileActor, tileName, tileRect, canChangeExpression, requestExpression, removeTile
+  isTheaterTile, isActorTile, isElementTile, tileActor, tileElement, tileName, tileLabel, tileRect,
+  canChangeExpression, canChangeVariant, requestExpression, requestVariant, arrangeTile, removeTile
 } from "./stage.mjs";
 
 let nameplate = null;
@@ -122,7 +130,7 @@ function openWheel(tile, clientX, clientY) {
 
   const title = document.createElement("div");
   title.className = "hst-wheel__title";
-  title.textContent = tileName(doc);
+  title.textContent = tileLabel(doc);
   wheel.append(title);
 
   // Les expressions sont réparties sur le cercle, Neutre en haut.
@@ -166,15 +174,122 @@ function openWheel(tile, clientX, clientY) {
   document.addEventListener("keydown", onKey, true);
 }
 
-/** Clic droit sur le plateau : roue si on vise un personnage qu'on a le droit de changer. */
+/* -------------------------------------------- */
+/*  Menu en liste (variantes, ordre)            */
+/* -------------------------------------------- */
+
+/**
+ * Petit menu flottant. `items` = [{ label, icon, active, danger, onClick }].
+ * La liste défile au-delà d'une certaine hauteur (beaucoup de variantes).
+ * Il partage la variable `wheel` : un seul menu ouvert à la fois, mêmes
+ * règles de fermeture (clic à côté, Échap, déplacement de la carte).
+ */
+function openMenu(title, items, clientX, clientY) {
+  closeWheel();
+  hideNameplate();
+  wheel = document.createElement("div");
+  wheel.className = "holysheet hs-theme-lueur hst-menu";
+
+  const head = document.createElement("div");
+  head.className = "hst-menu__title";
+  head.textContent = title;
+  wheel.append(head);
+
+  const list = document.createElement("div");
+  list.className = "hst-menu__list";
+  for (const item of items) {
+    if (item.separator) {
+      const hr = document.createElement("hr");
+      hr.className = "hst-menu__sep";
+      list.append(hr);
+      continue;
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hst-menu__item";
+    if (item.active) btn.classList.add("is-active");
+    if (item.danger) btn.classList.add("is-danger");
+    if (item.img) {
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = "";
+      btn.append(img);
+    } else {
+      btn.innerHTML = `<i class="fa-solid ${item.icon ?? "fa-circle"}"></i>`;
+    }
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    btn.append(label);
+    btn.addEventListener("click", () => { closeWheel(); item.onClick(); });
+    list.append(btn);
+  }
+  wheel.append(list);
+  document.body.append(wheel);
+
+  // Reste dans la fenêtre : on le décale vers le haut / la gauche s'il déborde.
+  const rect = wheel.getBoundingClientRect();
+  const x = Math.min(clientX, window.innerWidth - rect.width - 8);
+  const y = Math.min(clientY, window.innerHeight - rect.height - 8);
+  wheel.style.left = `${Math.max(8, x)}px`;
+  wheel.style.top = `${Math.max(8, y)}px`;
+
+  document.addEventListener("pointerdown", onOutsidePointer, true);
+  document.addEventListener("keydown", onKey, true);
+}
+
+/** Variantes d'un élément (MJ ou joueur autorisé). */
+function openVariantMenu(tile, clientX, clientY) {
+  const doc = tile.document;
+  const element = tileElement(doc);
+  const current = doc.getFlag(MODULE_ID, "variant");
+  const items = availableVariants(element).map((v) => ({
+    label: v.name,
+    img: v.src,
+    active: v.id === current,
+    onClick: () => requestVariant(doc, v.id)
+  }));
+  if (game.user.isGM) {
+    items.push({ separator: true });
+    items.push({ label: localize("HST.Wheel.Remove"), icon: "fa-trash", danger: true, onClick: () => removeTile(doc) });
+  }
+  openMenu(tileLabel(doc), items, clientX, clientY);
+}
+
+/** Ordre d'affichage : seulement pour le MJ, en mode édition Théâtre. */
+function openOrderMenu(tile, clientX, clientY) {
+  const doc = tile.document;
+  const entry = (mode, icon) => ({
+    label: localize(`HST.Order.${mode}`),
+    icon,
+    onClick: () => arrangeTile(doc, mode)
+  });
+  openMenu(tileLabel(doc), [
+    entry("front", "fa-angles-up"),
+    entry("forward", "fa-angle-up"),
+    entry("backward", "fa-angle-down"),
+    entry("back", "fa-angles-down"),
+    { separator: true },
+    { label: localize("HST.Wheel.Remove"), icon: "fa-trash", danger: true, onClick: () => removeTile(doc) }
+  ], clientX, clientY);
+}
+
+/** Clic droit sur le plateau : menu adapté si on vise une image du module qu'on a le droit de changer. */
 function onPointerDown(event) {
   if (event.button !== 2 || !isBoard(event)) return;
   if (canvas.tokens?.hover) return;                 // un jeton sous la souris garde la priorité
   const tile = theaterTileAt(event.clientX, event.clientY);
-  if (!tile || !canChangeExpression(game.user, tile.document)) return;
+  if (!tile) return;
+  const doc = tile.document;
+
+  let open = null;
+  if (isMoveMode()) open = openOrderMenu;
+  else if (isActorTile(doc) && canChangeExpression(game.user, doc)) open = openWheel;
+  else if (isElementTile(doc) && canChangeVariant(game.user, doc)) open = openVariantMenu;
+  if (!open) return;
+
   event.preventDefault();
   event.stopImmediatePropagation();                 // PIXI ne voit pas ce clic (pas de HUD de tuile)
-  openWheel(tile, event.clientX, event.clientY);
+  open(tile, event.clientX, event.clientY);
 }
 
 /* -------------------------------------------- */

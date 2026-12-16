@@ -33,3 +33,15 @@ export const EXPRESSIONS = [
 export const localize = (key) => game.i18n.localize(key);
 export const format = (key, data) => game.i18n.format(key, data);
 export const exprLabel = (id) => localize(`HST.Expr.${id}`);
+
+/** Variante de base d'un élément de scène (obligatoire, non supprimable). */
+export const BASE_VARIANT = "normal";
+
+/**
+ * Vrai quand le MJ est dans la catégorie « Théâtre » de la barre de gauche
+ * (mode édition : déplacer, redimensionner, ordre d'affichage). Ici plutôt
+ * que dans mover.mjs pour éviter un import circulaire avec interaction.mjs.
+ */
+export function isMoveMode() {
+  return Boolean(game.user?.isGM && ui.controls?.control?.name === THEATER_CONTROL);
+}
