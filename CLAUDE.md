@@ -11,6 +11,7 @@ espace de travail pour simplifier le développement. **Cible : FoundryVTT v14.**
 | `holysheet-quest-system/` | `holysheet-quest-system` | **Déprécié** (remplacé par Player Journal). Gestionnaire de quêtes. `.mjs` |
 | `holysheet-custom-calendar/` | `holysheet-custom-calendar` | **Déprécié.** Calendrier custom + widget jour/nuit. `.js` |
 | `holysheet-lockpicking/` | `holysheet-lockpicking` | Mini-jeux de crochetage/cadenas, onglet sidebar « Mini-Jeux ». `.js` |
+| `holysheet-theater/` | `holysheet-theater` | Personnages en gros plan sur la carte (tuiles), roue d'expressions, troupes, météo native depuis la barre de gauche. Développé dans `HalTorns/holysheet-theater`. `.mjs` |
 
 Modules dépréciés (plus maintenus, code conservé) : `holysheet-quest-system`,
 `holysheet-custom-calendar`, `holysheet-gm-stories`, `holysheet-item-storage`.

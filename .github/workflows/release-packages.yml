@@ -35,6 +35,7 @@ jobs:
             "holysheet-lockpicking:holysheet-lockpicking.zip:holysheet-lockpicking-module.json"
             "holysheet-player-journal:holysheet-player-journal.zip:holysheet-player-journal-module.json"
             "holysheet-quest-system:holysheet-quest-system.zip:holysheet-quest-system-module.json"
+            "holysheet-theater:holysheet-theater.zip:holysheet-theater-module.json"
           )
 
           # Fichiers de dev a exclure des zips publics (specs internes, tests, tooling)

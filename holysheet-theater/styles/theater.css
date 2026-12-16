@@ -1,0 +1,431 @@
+/*
+ * HolySheet Theater — habillage (préfixe hst-).
+ * Uniquement des jetons var(--hs-*) : voir HOLYSHEET-DESIGN.md.
+ */
+
+/* -------------------------------------------- */
+/*  Fenêtres                                    */
+/* -------------------------------------------- */
+
+.holysheet.hst-window {
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r);
+  background:
+    radial-gradient(700px 360px at 12% -6%, var(--hs-brass-soft), transparent 60%),
+    radial-gradient(600px 320px at 92% 6%, var(--hs-accent-soft), transparent 58%),
+    linear-gradient(160deg, var(--hs-bg-2), var(--hs-bg-0) 62%);
+  box-shadow: var(--hs-shadow);
+  color: var(--hs-ink);
+  font-family: var(--hs-body);
+}
+
+.holysheet.hst-window .window-header {
+  border-bottom: 1px solid var(--hs-brass-soft);
+}
+
+.holysheet.hst-window .window-title {
+  font-family: var(--hs-title);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hs-brass-bright);
+}
+
+.hst-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.hst-toolbar { display: flex; justify-content: flex-end; }
+
+.hst-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--hs-title);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass);
+  color: var(--hs-ink);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: border-color 130ms, color 130ms, box-shadow 130ms, background 130ms;
+}
+.hst-btn:hover:not(:disabled) {
+  border-color: var(--hs-accent-line);
+  color: var(--hs-ink-strong);
+  box-shadow: 0 0 14px var(--hs-accent-soft);
+}
+.hst-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.hst-btn.small { font-size: 12px; width: 30px; height: 28px; padding: 0; flex: none; }
+.hst-btn.danger:hover { border-color: var(--hs-brass); color: var(--hs-brass-bright); }
+
+.hst-hint, .hst-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hs-muted);
+  font-style: italic;
+}
+.hst-empty { text-align: center; padding: 24px 12px; }
+
+/* -------------------------------------------- */
+/*  Liste des jeux                              */
+/* -------------------------------------------- */
+
+.hst-sets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hst-set {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass);
+  cursor: grab;
+  transition: border-color 130ms, box-shadow 130ms;
+}
+.hst-set:hover { border-color: var(--hs-accent-line); box-shadow: 0 0 12px var(--hs-accent-soft); }
+.hst-set:active { cursor: grabbing; }
+
+.hst-set__img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--hs-r-sm);
+  border: 1px solid var(--hs-brass-soft);
+  flex: none;
+}
+.hst-set__name { flex: 1; font-family: var(--hs-title); color: var(--hs-ink-strong); }
+.hst-set__count { font-size: 12px; color: var(--hs-muted); font-variant-numeric: tabular-nums; }
+
+.hst-icon-btn { color: var(--hs-muted); padding: 2px 4px; cursor: pointer; }
+.hst-icon-btn:hover { color: var(--hs-accent-bright); }
+.hst-icon-btn.is-danger:hover { color: var(--hs-brass-bright); }
+
+/* -------------------------------------------- */
+/*  Éditeur                                     */
+/* -------------------------------------------- */
+
+.hst-editor__actor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--hs-title);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hs-brass-bright);
+}
+.hst-editor__actor img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hs-brass-soft); object-fit: cover; }
+
+.hst-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.hst-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass);
+}
+.hst-slot.is-required { border-color: var(--hs-brass-soft); }
+.hst-slot.has-image { border-color: var(--hs-accent-line); }
+
+.hst-slot__preview {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-bg-0);
+  overflow: hidden;
+  font-size: 28px;
+  color: var(--hs-muted);
+}
+.hst-slot__preview img { width: 100%; height: 100%; object-fit: contain; border: none; }
+
+.hst-slot__label { font-family: var(--hs-title); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.hst-slot__actions { display: flex; gap: 4px; }
+
+.hst-footer { display: flex; justify-content: flex-end; }
+.hst-footer .hst-btn { padding: 6px 16px; }
+
+.hst-field { display: flex; flex-direction: column; gap: 4px; }
+
+/* -------------------------------------------- */
+/*  Nom au survol                               */
+/* -------------------------------------------- */
+
+.holysheet.hst-nameplate {
+  position: fixed;
+  z-index: 60;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+  padding: 4px 14px;
+  border: 1px solid var(--hs-brass-soft);
+  border-radius: 999px;
+  background: linear-gradient(115deg, var(--hs-bg-0), var(--hs-bg-2));
+  box-shadow: var(--hs-shadow-sm), 0 0 12px var(--hs-accent-soft);
+  font-family: var(--hs-title);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hs-brass-bright);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------- */
+/*  Roue d'expressions                          */
+/* -------------------------------------------- */
+
+.holysheet.hst-wheel {
+  position: fixed;
+  background: none;
+  z-index: 100;
+  width: 0;
+  height: 0;
+}
+
+.hst-wheel::before {
+  content: "";
+  position: absolute;
+  left: -112px;
+  top: -112px;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  border: 1px solid var(--hs-glass-line);
+  background: radial-gradient(circle, var(--hs-bg-2) 0%, var(--hs-bg-0) 70%);
+  box-shadow: var(--hs-shadow);
+  opacity: 0.55;                 /* demande du 15 déc. : roue plus transparente */
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: hst-wheel-in 140ms ease-out;
+}
+
+.hst-wheel__title {
+  position: absolute;
+  left: 0;
+  top: -138px;
+  transform: translateX(-50%);
+  font-family: var(--hs-title);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hs-brass-bright);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px var(--hs-bg-0);
+}
+
+.hst-wheel__item,
+.hst-wheel__center {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--hs-glass-line);
+  background: var(--hs-glass-2);
+  color: var(--hs-ink);
+  cursor: pointer;
+  transition: border-color 120ms, color 120ms, box-shadow 120ms, transform 120ms;
+}
+
+.hst-wheel__item {
+  width: 44px;
+  height: 44px;
+  left: -22px;
+  top: -22px;
+  font-size: 22px;
+  transform: translate(var(--dx), var(--dy));
+  animation: hst-wheel-in 160ms ease-out;
+}
+.hst-wheel__item:hover {
+  border-color: var(--hs-accent-line);
+  color: var(--hs-accent-bright);
+  box-shadow: 0 0 14px var(--hs-accent-glow);
+  transform: translate(var(--dx), var(--dy)) scale(1.12);
+}
+.hst-wheel__item.is-active {
+  border-color: var(--hs-brass);
+  color: var(--hs-brass-bright);
+  box-shadow: 0 0 12px var(--hs-brass-soft);
+}
+
+.hst-wheel__center {
+  width: 38px;
+  height: 38px;
+  left: -19px;
+  top: -19px;
+  font-size: 15px;
+  color: var(--hs-muted);
+}
+.hst-wheel__center:hover { color: var(--hs-ink-strong); border-color: var(--hs-accent-line); }
+.hst-wheel__center.is-danger:hover { color: var(--hs-brass-bright); border-color: var(--hs-brass); }
+
+@keyframes hst-wheel-in {
+  from { opacity: 0; }
+}
+
+/* -------------------------------------------- */
+/*  Éditeur : import en vrac et réserve         */
+/* -------------------------------------------- */
+
+.hst-editor__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hst-editor__head .hst-btn { padding: 6px 14px; }
+
+.hst-slot { cursor: default; transition: border-color 120ms, box-shadow 120ms; }
+.hst-slots.is-picking .hst-slot { cursor: copy; }
+.hst-slots.is-picking .hst-slot:hover,
+.hst-slot.is-over {
+  border-color: var(--hs-accent-line);
+  box-shadow: 0 0 14px var(--hs-accent-soft);
+}
+.hst-slot__preview img { cursor: grab; }
+
+.hst-editor img.is-selected {
+  outline: 2px solid var(--hs-accent-bright);
+  outline-offset: -2px;
+  box-shadow: 0 0 14px var(--hs-accent-glow);
+}
+
+.hst-pool {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r);
+  background: var(--hs-glass);
+}
+.hst-pool > legend {
+  font-family: var(--hs-title);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hs-brass-bright);
+  padding: 0 6px;
+}
+.hst-pool__items { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.hst-pool__items img {
+  width: 64px;
+  height: 80px;
+  object-fit: contain;
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-bg-0);
+  cursor: grab;
+}
+
+.hst-footer { align-items: center; justify-content: space-between; gap: 10px; }
+
+/* -------------------------------------------- */
+/*  Onglet natif de la sidebar                  */
+/* -------------------------------------------- */
+
+/* Panneau habillé HolySheet (fond sombre du socle). */
+.holysheet.hst-tab {
+  overflow-y: auto;
+  padding: 8px;
+  color: var(--hs-ink);
+  font-family: var(--hs-body);
+}
+.hst-tab .hst-toolbar .hst-btn { width: 100%; padding: 6px 10px; }
+
+/* -------------------------------------------- */
+/*  Mode déplacement : cadre et poignée         */
+/* -------------------------------------------- */
+
+.holysheet.hst-frame {
+  position: fixed;
+  z-index: 55;
+  pointer-events: none;           /* les clics traversent jusqu'au plateau… */
+  background: none;               /* le socle .holysheet pose un fond opaque */
+  border: 1px dashed var(--hs-accent-line);
+  border-radius: var(--hs-r-sm);
+  box-shadow: 0 0 14px var(--hs-accent-soft);
+}
+.hst-frame__ghost { display: none; width: 100%; height: 100%; object-fit: fill; border: none; opacity: 0.6; }
+.hst-frame.is-dragging .hst-frame__ghost { display: block; }
+.hst-frame__handle {
+  pointer-events: auto;           /* …sauf la poignée */
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--hs-brass-bright);
+  background: var(--hs-accent);
+  box-shadow: 0 0 10px var(--hs-accent-glow);
+  cursor: nwse-resize;
+}
+
+/* -------------------------------------------- */
+/*  Troupes                                     */
+/* -------------------------------------------- */
+
+.hst-toolbar { gap: 6px; flex-wrap: wrap; }
+.hst-tab .hst-toolbar .hst-btn { flex: 1; width: auto; }
+
+.hst-section-title {
+  margin: 4px 0 0;
+  font-family: var(--hs-title);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hs-brass-bright);
+  border-bottom: 1px solid var(--hs-brass-soft);
+  padding-bottom: 2px;
+}
+
+.hst-troupes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+
+.hst-troupe {
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  background: var(--hs-glass);
+}
+.hst-troupe.is-open { border-color: var(--hs-brass-soft); }
+
+.hst-troupe__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: grab;
+}
+.hst-troupe__head:hover { box-shadow: 0 0 12px var(--hs-accent-soft); }
+.hst-troupe__head .hst-set__name { cursor: pointer; }
+.hst-troupe__icon { color: var(--hs-brass); }
+
+.hst-troupe__members { padding: 0 8px 8px 28px; }
+.hst-set.is-member { padding: 3px 6px; }
+.hst-set.is-member .hst-set__img { width: 30px; height: 30px; }
+
+.hst-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 6px;
+}
+.hst-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }

@@ -1,0 +1,48 @@
+{
+  "id": "holysheet-theater",
+  "type": "module",
+  "title": "Holysheet Theater",
+  "description": "Put characters on the map as large portraits with an expression wheel (GM and owning players), and drive native scene weather from a dedicated scene-controls category.",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "Hal"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/holysheet.css",
+    "styles/theater.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "media": [],
+  "flags": {
+    "holysheet-theater": {}
+  },
+  "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
+  "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-theater-module.json",
+  "download": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-theater.zip",
+  "readme": "https://github.com/NathanDigiDev/holysheet-foundry-modules/blob/main/holysheet-theater/README.md",
+  "changelog": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases",
+  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues",
+  "license": "https://opensource.org/licenses/MIT"
+}
