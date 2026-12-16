@@ -1,0 +1,90 @@
+{
+  "HST": {
+    "Expr": {
+      "neutral": "Neutral",
+      "smiling": "Smiling",
+      "sad": "Sad",
+      "angry": "Angry",
+      "shocked": "Shocked",
+      "scared": "Scared",
+      "pensive": "Pensive",
+      "asleep": "Asleep"
+    },
+    "Window": {
+      "Title": "Theater",
+      "Add": "Add",
+      "Edit": "Edit artwork",
+      "Delete": "Delete set",
+      "Empty": "No artwork set yet. Click \"Add\" to create one from an actor.",
+      "DragHint": "Drag a character onto the map to place it.",
+      "Characters": "Characters"
+    },
+    "Add": {
+      "Title": "New artwork set",
+      "Actor": "Actor",
+      "Next": "Next"
+    },
+    "Delete": {
+      "Title": "Delete set",
+      "Content": "Delete the artwork set of <strong>{name}</strong>? Characters already placed on maps stay where they are."
+    },
+    "Editor": {
+      "Title": "Artwork: {name}",
+      "Browse": "Pick from Foundry files",
+      "Clear": "Remove image",
+      "Hint": "Only Neutral is required.",
+      "Save": "Save",
+      "Import": "Import images",
+      "ImportHint": "Select all images at once (or drop them on this window). Files whose name matches an expression (neutral, smiling, angry…) are sorted automatically.",
+      "Pool": "Images to sort",
+      "PoolHint": "Drag an image onto a slot, or click it and then click the slot."
+    },
+    "Wheel": {
+      "Remove": "Remove from map",
+      "Close": "Close"
+    },
+    "Effects": {
+      "Title": "Scene effects",
+      "None": "No weather"
+    },
+    "Settings": {
+      "Height": {
+        "Name": "Character height",
+        "Hint": "Default height, in grid squares, of a character placed on the map. You can resize it afterwards from the Theater category."
+      }
+    },
+    "Notify": {
+      "Placed": "{name} is on the map. Use the Theater category (left toolbar) to move or resize it.",
+      "Saved": "Artwork for {name} saved.",
+      "NoActor": "Every actor already has an artwork set.",
+      "NoGM": "No GM connected: the expression cannot be changed.",
+      "NeutralRequired": "The Neutral expression is required.",
+      "UploadFailed": "{count} image(s) could not be uploaded (see console).",
+      "TroupePlaced": "{name}: {count} character(s) placed on the map."
+    },
+    "Theater": {
+      "Title": "Theater",
+      "Move": "Move and resize characters",
+      "OpenTab": "Open the Theater tab"
+    },
+    "Troupe": {
+      "Section": "Troupes",
+      "Add": "Add a troupe",
+      "AddTitle": "New troupe",
+      "EditTitle": "Edit troupe",
+      "Name": "Troupe name",
+      "NamePlaceholder": "e.g. The caravan",
+      "Pick": "Tick the characters who belong to the troupe.",
+      "Save": "Save",
+      "NameRequired": "Give the troupe a name.",
+      "NoCharacters": "First create at least one character with its artwork.",
+      "Edit": "Edit troupe",
+      "Delete": "Delete troupe",
+      "DeleteTitle": "Delete troupe",
+      "DeleteContent": "Delete the troupe <strong>{name}</strong>? Its characters and their artwork are kept.",
+      "DragHint": "Drag the troupe onto the map to place all its members.",
+      "Empty": "No members.",
+      "EmptyDrop": "This troupe has no illustrated character to place."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<section class="hst-body hst-editor">
+  <div class="hst-editor__head">
+    <p class="hst-editor__actor"><img src="{{actorImg}}" alt=""> <span>{{actorName}}</span></p>
+    <button type="button" class="hst-btn" data-action="importImages" {{#if busy}}disabled{{/if}}>
+      {{#if busy}}<i class="fa-solid fa-spinner fa-spin"></i>{{else}}<i class="fa-solid fa-upload"></i>{{/if}}
+      {{localize "HST.Editor.Import"}}
+    </button>
+  </div>
+  <p class="hst-hint">{{localize "HST.Editor.ImportHint"}}</p>
+  <input type="file" accept="image/*" multiple hidden data-file-input>
+
+  <div class="hst-slots{{#if hasSelection}} is-picking{{/if}}">
+    {{#each slots}}
+    <div class="hst-slot{{#if required}} is-required{{/if}}{{#if src}} has-image{{/if}}" data-expr="{{id}}" data-action="clickSlot">
+      <div class="hst-slot__preview">
+        {{#if src}}
+        <img src="{{src}}" alt="" draggable="true" data-drag-src="{{src}}" data-action="pickImage" class="{{#if selected}}is-selected{{/if}}">
+        {{else}}<i class="fa-solid {{icon}}"></i>{{/if}}
+      </div>
+      <span class="hst-slot__label">{{label}}{{#if required}} *{{/if}}</span>
+      <div class="hst-slot__actions">
+        <button type="button" class="hst-btn small" data-action="browseImage" data-expr="{{id}}" data-tooltip="{{localize "HST.Editor.Browse"}}"><i class="fa-solid fa-folder-open"></i></button>
+        {{#if src}}<button type="button" class="hst-btn small danger" data-action="clearImage" data-expr="{{id}}" data-tooltip="{{localize "HST.Editor.Clear"}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  {{#if pool.length}}
+  <fieldset class="hst-pool">
+    <legend>{{localize "HST.Editor.Pool"}}</legend>
+    <div class="hst-pool__items">
+      {{#each pool}}
+      <img src="{{src}}" alt="" draggable="true" data-drag-src="{{src}}" data-action="pickImage" class="{{#if selected}}is-selected{{/if}}">
+      {{/each}}
+    </div>
+    <p class="hst-hint">{{localize "HST.Editor.PoolHint"}}</p>
+  </fieldset>
+  {{/if}}
+
+  <footer class="hst-footer">
+    <span class="hst-hint">{{localize "HST.Editor.Hint"}}</span>
+    <button type="button" class="hst-btn" data-action="saveSet" {{#unless canSave}}disabled{{/unless}}>
+      <i class="fa-solid fa-check"></i> {{localize "HST.Editor.Save"}}
+    </button>
+  </footer>
+</section>

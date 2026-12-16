@@ -16,6 +16,7 @@ Use these URLs when testing installation or filling package version data.
 | HolySheet Item Storage (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-item-storage-module.json` |
 | Holysheet Lockpicking | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-lockpicking-module.json` |
 | Holysheet Player Journal | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-player-journal-module.json` |
+| Holysheet Theater | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-theater-module.json` |
 | Quest System (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-quest-system-module.json` |
 | HolySheet | System | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-system.json` |
 
