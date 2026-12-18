@@ -1,0 +1,268 @@
+/* HolySheet - Connexion Dracofungus
+ * Toutes les règles sont sous .dfg-login (ou body.dfg-on / body.dfg-off) :
+ * rien ne touche au reste de Foundry. Les valeurs reprennent les jetons
+ * HolySheet (laiton, émeraude, verre dépoli, Cinzel/Spectral), redéfinis ici
+ * car le socle holysheet.css n'est pas chargé sur l'écran de connexion. */
+
+@font-face { font-family: "DFG Cinzel"; src: url("../fonts/cinzel-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DFG Cinzel"; src: url("../fonts/cinzel-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "DFG Spectral"; src: url("../fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DFG Spectral"; src: url("../fonts/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "DFG Spectral"; src: url("../fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+.dfg-login {
+  --dfg-title: "DFG Cinzel", "Cinzel", Georgia, serif;
+  --dfg-body: "DFG Spectral", "Spectral", Georgia, serif;
+  --dfg-ink: #ece1cd;
+  --dfg-ink-strong: #fff6e6;
+  --dfg-muted: #a3957c;
+  --dfg-bg-0: #0b0805;
+  --dfg-glass: rgba(20, 15, 10, 0.55);
+  --dfg-glass-2: rgba(244, 234, 211, 0.06);
+  --dfg-line: rgba(244, 234, 211, 0.14);
+  --dfg-brass: #c9a24e;
+  --dfg-brass-bright: #eccd80;
+  --dfg-brass-soft: rgba(201, 162, 78, 0.22);
+  --dfg-accent: #34c98a;
+  --dfg-accent-bright: #4ee0a2;
+  --dfg-accent-glow: rgba(52, 201, 138, 0.42);
+  --dfg-candle: rgba(255, 176, 80, 0.5);
+  --dfg-danger: #e5866b;
+  --dfg-r: 14px;
+  --dfg-r-sm: 9px;
+  --dfg-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --dfg-ease: cubic-bezier(.2, .7, .2, 1);
+  --dfg-fast: 180ms;
+  --dfg-slow: 600ms;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dfg-bg-0);
+  color: var(--dfg-ink);
+  font-family: var(--dfg-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.dfg-login *, .dfg-login *::before, .dfg-login *::after { box-sizing: border-box; }
+
+/* Le formulaire natif reste dans la page (c'est lui qui connecte) mais caché.
+ * Les notifications Foundry restent visibles au-dessus. */
+body.dfg-on #notifications { z-index: 9500; }
+body.dfg-off .dfg-login { display: none; }
+
+/* --- Décor ------------------------------------------------------------- */
+.dfg-bg {
+  position: absolute; inset: -2%;
+  background: url("../assets/fond-dracofungus.webp") right center / cover no-repeat;
+  animation: dfg-breathe 40s ease-in-out infinite alternate;
+}
+/* Assombrit la gauche pour la lisibilité, laisse le grimoire intact à droite. */
+.dfg-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 6, 4, 0.92) 0%, rgba(8, 6, 4, 0.72) 28%, rgba(8, 6, 4, 0.15) 52%, transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%);
+}
+/* Lueur chaude qui vacille du côté des bougies. */
+.dfg-glow {
+  position: absolute; left: 30%; top: 5%; width: 40vw; height: 60vh;
+  background: radial-gradient(closest-side, var(--dfg-candle), transparent);
+  mix-blend-mode: screen; opacity: .25;
+  animation: dfg-flicker 3.2s steps(1) infinite;
+  pointer-events: none;
+}
+.dfg-spores { position: absolute; inset: 0; pointer-events: none; }
+.dfg-spore {
+  position: absolute; bottom: -10px; left: var(--x);
+  width: var(--size); height: var(--size); border-radius: 50%;
+  background: var(--dfg-brass-bright);
+  box-shadow: 0 0 8px 2px var(--dfg-candle);
+  opacity: 0;
+  animation: dfg-rise var(--dur) linear var(--delay) infinite;
+}
+
+/* --- Panneau --------------------------------------------------------------- */
+.dfg-panel {
+  position: relative;
+  width: min(480px, 92vw);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  margin-left: clamp(24px, 7vw, 140px);
+  padding: 36px 34px 26px;
+  border: 1px solid var(--dfg-line);
+  border-radius: var(--dfg-r);
+  background: linear-gradient(180deg, var(--dfg-glass-2), transparent 40%), var(--dfg-glass);
+  backdrop-filter: blur(10px) saturate(1.1);
+  box-shadow: var(--dfg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: dfg-enter var(--dfg-slow) var(--dfg-ease) both;
+  scrollbar-width: thin;
+}
+.dfg-panel::before {
+  /* Filet laiton intérieur, façon reliure. */
+  content: ""; position: absolute; inset: 6px; pointer-events: none;
+  border: 1px solid var(--dfg-brass-soft); border-radius: calc(var(--dfg-r) - 4px);
+}
+
+.dfg-head { text-align: center; margin-bottom: 22px; }
+.dfg-title {
+  margin: 0; border: 0;
+  font-family: var(--dfg-title); font-weight: 700;
+  font-size: clamp(30px, 3.4vw, 44px); letter-spacing: .08em;
+  color: var(--dfg-brass-bright);
+  text-shadow: 0 0 18px var(--dfg-candle), 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+.dfg-rule {
+  height: 1px; width: 70%; margin: 10px auto 12px;
+  background: linear-gradient(90deg, transparent, var(--dfg-brass), transparent);
+}
+.dfg-subtitle { margin: 0; font-style: italic; color: var(--dfg-muted); }
+
+.dfg-label {
+  display: block; margin: 0 0 10px;
+  font-family: var(--dfg-title); font-size: 13px; font-weight: 400;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--dfg-brass);
+  border: 0;
+}
+
+/* --- Cartes joueurs -------------------------------------------------------- */
+.dfg-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.dfg-card {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--dfg-line);
+  border-radius: var(--dfg-r-sm);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: border-color var(--dfg-fast), background var(--dfg-fast), transform var(--dfg-fast), box-shadow var(--dfg-fast);
+}
+.dfg-card.is-gm { grid-column: 1 / -1; }
+.dfg-card:hover { border-color: var(--dfg-brass-soft); background: rgba(201, 162, 78, 0.07); transform: translateY(-1px); }
+.dfg-card.is-selected {
+  border-color: var(--dfg-accent);
+  background: rgba(52, 201, 138, 0.10);
+  box-shadow: 0 0 0 1px var(--dfg-accent), 0 0 22px var(--dfg-accent-glow);
+}
+.dfg-card.is-disabled { cursor: not-allowed; opacity: .45; filter: grayscale(.7); transform: none; }
+.dfg-card__radio { position: absolute; opacity: 0; pointer-events: none; }
+.dfg-card:has(.dfg-card__radio:focus-visible) { outline: 2px solid var(--dfg-brass-bright); outline-offset: 2px; }
+
+.dfg-card__portrait {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden;
+  border: 2px solid var(--dfg-brass);
+  background: radial-gradient(circle at 35% 30%, #3a2c18, #120d08);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
+}
+.dfg-card.is-selected .dfg-card__portrait { border-color: var(--dfg-accent-bright); }
+.dfg-card__img { width: 100%; height: 100%; object-fit: cover; border: 0; }
+.dfg-card__initials { font-family: var(--dfg-title); font-weight: 700; color: var(--dfg-brass-bright); }
+.dfg-card__meta { display: flex; flex-direction: column; min-width: 0; }
+.dfg-card__name {
+  font-family: var(--dfg-title); font-size: 15px; color: var(--dfg-ink-strong);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dfg-card__tag { font-size: 12px; font-style: italic; color: var(--dfg-muted); }
+.dfg-card__tag--busy { color: var(--dfg-danger); }
+
+/* --- Mot de passe ------------------------------------------------------------ */
+.dfg-pass {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: end;
+  max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-6px);
+  transition: max-height var(--dfg-slow) var(--dfg-ease), opacity var(--dfg-slow), transform var(--dfg-slow) var(--dfg-ease);
+}
+.dfg-pass .dfg-label { grid-column: 1 / -1; margin: 0; }
+.dfg-form.has-user .dfg-pass { max-height: 140px; opacity: 1; transform: none; }
+
+.dfg-input {
+  height: 44px; width: 100%; padding: 0 14px;
+  border: 1px solid var(--dfg-line); border-radius: var(--dfg-r-sm);
+  background: rgba(0, 0, 0, 0.45); color: var(--dfg-ink-strong);
+  font-family: var(--dfg-body); font-size: 17px; letter-spacing: .1em;
+  transition: border-color var(--dfg-fast), box-shadow var(--dfg-fast);
+}
+.dfg-input::placeholder { color: rgba(236, 225, 205, 0.25); }
+.dfg-input:focus { outline: none; border-color: var(--dfg-accent); box-shadow: 0 0 0 3px rgba(52, 201, 138, 0.2); }
+.dfg-login.has-error .dfg-input { border-color: var(--dfg-danger); }
+
+.dfg-enter {
+  height: 44px; padding: 0 22px; margin: 0;
+  border: 1px solid var(--dfg-brass); border-radius: var(--dfg-r-sm);
+  background: linear-gradient(180deg, #2a7f5c, #145a40);
+  color: var(--dfg-ink-strong);
+  font-family: var(--dfg-title); font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer; line-height: 1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: filter var(--dfg-fast), box-shadow var(--dfg-fast), transform var(--dfg-fast);
+}
+.dfg-enter:hover { filter: brightness(1.15); box-shadow: 0 0 22px var(--dfg-accent-glow); }
+.dfg-enter:active { transform: translateY(1px); }
+.dfg-enter:focus-visible { outline: 2px solid var(--dfg-brass-bright); outline-offset: 2px; }
+.dfg-login.is-busy .dfg-enter { pointer-events: none; filter: saturate(.4) brightness(.8); }
+
+.dfg-error { min-height: 1.4em; margin: 10px 0 0; color: var(--dfg-danger); font-size: 14px; text-align: center; }
+
+/* --- Pied ------------------------------------------------------------- */
+.dfg-foot {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--dfg-line);
+  text-align: center; font-size: 14px; color: var(--dfg-muted);
+}
+.dfg-next { margin: 0 0 6px; display: flex; flex-direction: column; gap: 2px; }
+.dfg-next__label { font-family: var(--dfg-title); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dfg-brass); }
+.dfg-next__date { color: var(--dfg-ink); }
+.dfg-next__date::first-letter { text-transform: uppercase; }
+.dfg-desc { margin: 0 0 8px; font-style: italic; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dfg-classic, .dfg-back {
+  margin: 0; padding: 2px 6px; width: auto; height: auto;
+  border: 0; background: none; box-shadow: none;
+  color: var(--dfg-muted, #a3957c); font: inherit; font-size: 12px;
+  text-decoration: underline; text-underline-offset: 3px; opacity: .7; cursor: pointer;
+}
+.dfg-classic:hover, .dfg-back:hover { opacity: 1; color: var(--dfg-brass-bright, #eccd80); }
+
+/* Bouton pour revenir à l'écran immersif depuis l'écran classique. */
+.dfg-back { display: none; position: fixed; bottom: 12px; left: 12px; z-index: 9000; font-family: Georgia, serif; }
+body.dfg-off .dfg-back { display: block; }
+
+/* --- Animations ------------------------------------------------------------- */
+@keyframes dfg-enter { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes dfg-breathe { from { transform: scale(1); } to { transform: scale(1.04) translateX(-0.5%); } }
+@keyframes dfg-flicker {
+  0% { opacity: .22; } 12% { opacity: .3; } 27% { opacity: .2; } 41% { opacity: .28; }
+  58% { opacity: .24; } 73% { opacity: .32; } 88% { opacity: .21; } 100% { opacity: .26; }
+}
+@keyframes dfg-rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: .8; }
+  80% { opacity: .5; }
+  100% { opacity: 0; transform: translate(var(--drift), -105vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dfg-bg, .dfg-glow, .dfg-spore, .dfg-panel { animation: none !important; }
+  .dfg-spore { display: none; }
+  .dfg-pass, .dfg-card { transition: none; }
+}
+
+/* --- Petits écrans -------------------------------------------------------- */
+@media (max-width: 900px) {
+  .dfg-login { align-items: flex-end; justify-content: center; }
+  .dfg-bg { background-position: 68% center; }
+  .dfg-veil { background: linear-gradient(0deg, rgba(8, 6, 4, 0.94) 0%, rgba(8, 6, 4, 0.7) 45%, rgba(8, 6, 4, 0.2) 100%); }
+  .dfg-panel { margin: 0 0 4vh; padding: 26px 20px 18px; }
+}
+@media (max-width: 520px) {
+  .dfg-cards { grid-template-columns: 1fr; }
+  .dfg-pass { grid-template-columns: 1fr; }
+  .dfg-enter { width: 100%; }
+}

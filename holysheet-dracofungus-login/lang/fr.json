@@ -1,0 +1,14 @@
+{
+  "DFGLOGIN": {
+    "Subtitle": "Le grimoire s'ouvre. Qui ose en tourner les pages ?",
+    "ChooseWho": "Qui êtes-vous ?",
+    "GameMaster": "Maître du jeu",
+    "AlreadyIn": "déjà en jeu",
+    "Password": "Mot de passe",
+    "Enter": "Entrer",
+    "NoUser": "Choisissez d'abord votre personnage.",
+    "NextSession": "Prochaine session",
+    "Classic": "Écran classique",
+    "BackToImmersive": "Revenir à l'écran Dracofungus"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "holysheet-dracofungus-login",
+  "type": "module",
+  "title": "HolySheet - Connexion Dracofungus",
+  "description": "Écran de connexion immersif pour la campagne Dracofungus : les joueurs choisissent leur personnage sur des cartes puis entrent leur mot de passe.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "HolySheet"
+    }
+  ],
+  "media": [],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/dracofungus-login.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
+  "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-dracofungus-login-module.json",
+  "download": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-dracofungus-login.zip",
+  "license": "https://opensource.org/licenses/MIT",
+  "readme": "https://github.com/NathanDigiDev/holysheet-foundry-modules/blob/main/holysheet-dracofungus-login/README.md",
+  "changelog": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases",
+  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues"
+}

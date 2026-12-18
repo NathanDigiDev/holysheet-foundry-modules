@@ -26,6 +26,7 @@ jobs:
 
           packages=(
             "holysheet-custom-calendar:holysheet-custom-calendar.zip:holysheet-custom-calendar-module.json"
+            "holysheet-dracofungus-login:holysheet-dracofungus-login.zip:holysheet-dracofungus-login-module.json"
             "holysheet-foundry-friendly-interface:holysheet-foundry-friendly-interface.zip:holysheet-foundry-friendly-interface-module.json"
             "holysheet-FVTT-System:holysheet.zip:holysheet-system.json"
             "holysheet-gm-stories:holysheet-gm-stories.zip:holysheet-gm-stories-module.json"
