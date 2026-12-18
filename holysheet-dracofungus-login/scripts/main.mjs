@@ -82,7 +82,7 @@ function isJoinView() {
 }
 
 function findNativeForm() {
-  return document.querySelector('select[name="userid"]')?.closest("form") ?? null;
+  return document.querySelector('select[name="userId"], select[name="userid"]')?.closest("form") ?? null;
 }
 
 /** Lit les joueurs dans le <select> natif, complétés par game.users si dispo. */
@@ -168,7 +168,7 @@ function buildSpores(count = 18) {
 function build(nativeForm) {
   if (document.querySelector(".dfg-login")) return;
 
-  const select = nativeForm.querySelector('select[name="userid"]');
+  const select = nativeForm.querySelector('select[name="userId"], select[name="userid"]');
   const nativePw = nativeForm.querySelector('input[name="password"]');
   const nativeJoin = nativeForm.querySelector('button[name="join"]')
     ?? nativeForm.querySelector('button[type="submit"]');
