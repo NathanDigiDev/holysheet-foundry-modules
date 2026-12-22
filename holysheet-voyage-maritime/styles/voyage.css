@@ -1,0 +1,208 @@
+/* ============================================================
+   Voyage en mer — HUD de scène, carte retournée, bandeau.
+   Jetons HolySheet uniquement (var(--hs-*)).
+   ============================================================ */
+
+/* ---------- HUD (sans cadre, à gauche, à côté des contrôles de scène) ---------- */
+#hsvm-voyage-hud.hsvoy-hud {
+  position: fixed;
+  top: 30vh;
+  left: calc(104px * var(--ui-scale, 1)); /* deux colonnes de contrôles */
+  z-index: var(--z-index-ui);
+  width: 210px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-family: var(--hs-body);
+  color: var(--hs-ink);
+  cursor: grab; touch-action: none; user-select: none;
+}
+#hsvm-voyage-hud.hsvoy-hud:active, #hsvm-voyage-compass:active { cursor: grabbing; }
+
+/* ---------- Boussole détachée ---------- */
+#hsvm-voyage-compass {
+  position: fixed;
+  top: 30vh;
+  left: calc(104px * var(--ui-scale, 1) + 226px);
+  z-index: var(--z-index-ui);
+  width: 180px; height: 180px;
+  background: none; border-radius: 50%;
+  cursor: grab; touch-action: none; user-select: none;
+}
+#hsvm-voyage-compass img { display: block; width: 100%; height: 100%; border: none; }
+
+.hsvoy {
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 60vh; overflow-y: auto;
+  padding: 10px;
+  background: linear-gradient(180deg, var(--hs-bg-1), var(--hs-bg-0));
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r-sm);
+  box-shadow: var(--hs-shadow-sm);
+}
+.hsvoy:empty { display: none; }
+
+.hsvoy__bar { display: flex; align-items: center; margin: -4px 0; }
+.hsvoy__grip { flex: 1; padding-left: 22px; text-align: center; color: var(--hs-muted); }
+.hsvoy__mini[aria-pressed="true"] { color: var(--hs-accent-bright); border-color: var(--hs-accent-line); }
+.hsvoy__hull { display: flex; align-items: center; gap: 6px; }
+.hsvoy__hull > i { color: var(--hs-brass-bright); }
+.hsvoy__hull strong { font-family: var(--hs-title); font-size: 13px; color: var(--hs-ink-strong); white-space: nowrap; }
+.hsvoy__gauge {
+  flex: 1; height: 8px;
+  background: var(--hs-glass-2);
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: 999px; overflow: hidden;
+}
+.hsvoy__gauge span {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, var(--hs-accent-deep), var(--hs-accent-bright));
+  transition: width 0.6s ease;
+}
+.hsvoy__hull.is-low .hsvoy__gauge { border-color: var(--hs-brass); box-shadow: 0 0 10px var(--hs-brass-soft); }
+.hsvoy__hull.is-low .hsvoy__gauge span { background: linear-gradient(90deg, var(--hs-brass), var(--hs-brass-bright)); }
+
+/* ---------- Sens du vent (seulement quand il est imposé) ---------- */
+.hsvoy__wind { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hsvoy__compass {
+  width: 76px; height: 76px; padding: 8px; box-sizing: border-box;
+  background: var(--hs-glass-2);
+  border: 2px solid var(--hs-brass-bright); border-radius: 50%;
+}
+.hsvoy__arrow { display: block; width: 100%; height: 100%; fill: var(--hs-ink-strong); transition: transform 1.2s cubic-bezier(.3,1.4,.5,1); }
+.hsvoy__wind span { font-size: 13px; color: var(--hs-ink); }
+
+/* ---------- Tour de rôle ---------- */
+.hsvoy__turn { display: flex; flex-direction: column; gap: 4px; }
+.hsvoy__who { display: flex; align-items: center; gap: 6px; }
+.hsvoy__who strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--hs-title); font-size: 17px; color: var(--hs-ink-strong); }
+.hsvoy__who strong.is-me { color: var(--hs-accent-bright); }
+.hsvoy__who button { margin-left: auto; }
+.hsvoy__status { margin: 0; font-size: 13px; color: var(--hs-muted); }
+.hsvoy__status b { font-family: var(--hs-title); font-size: 24px; line-height: 1; color: var(--hs-accent-bright); }
+.hsvoy__reason { margin: 0; font-size: 12px; font-style: italic; color: var(--hs-brass-bright); }
+.hsvoy__next { margin: 0; font-size: 11px; color: var(--hs-muted); }
+
+.hsvoy__btn {
+  width: 100%; height: auto;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 4px 8px;
+  font-family: var(--hs-title); font-size: 12px;
+  color: var(--hs-ink);
+  background: var(--hs-glass-2);
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r-sm);
+  cursor: pointer;
+}
+.hsvoy__btn:hover { border-color: var(--hs-accent-line); box-shadow: 0 0 10px var(--hs-accent-glow); }
+.hsvoy__btn.is-primary {
+  padding: 8px; margin: 4px 0; font-size: 14px;
+  color: var(--hs-ink-strong);
+  background: linear-gradient(180deg, var(--hs-accent), var(--hs-accent-deep));
+  border-color: var(--hs-accent-line);
+}
+.hsvoy__mini {
+  width: 22px; height: 22px; min-height: 0; flex: 0 0 22px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; line-height: 1;
+  color: var(--hs-ink); background: var(--hs-glass-2);
+  border: 1px solid var(--hs-glass-line-soft); border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ---------- Outils du MJ (roue dentée) ---------- */
+.hsvoy__gm { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--hs-glass-line-soft); padding-top: 8px; }
+.hsvoy__crew { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.hsvoy__crew li { display: flex; align-items: center; gap: 4px; margin: 0; }
+.hsvoy__name {
+  flex: 1; min-width: 0; width: auto; height: auto; min-height: 0;
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
+  padding: 2px 8px;
+  font-family: var(--hs-title); font-size: 12px; line-height: 1.4;
+  color: var(--hs-muted);
+  background: var(--hs-glass);
+  border: 1px solid var(--hs-glass-line-soft);
+  border-radius: var(--hs-r-sm);
+  cursor: pointer;
+}
+.hsvoy__crew li.is-current .hsvoy__name { color: var(--hs-ink-strong); border-color: var(--hs-accent-line); background: var(--hs-accent-soft); }
+.hsvoy__maxrow { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--hs-muted); }
+.hsvoy__maxrow button:first-of-type { margin-left: auto; }
+
+/* ---------- Carte retournée ---------- */
+.hsvoy-reveal {
+  position: fixed; inset: 0; z-index: 9000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(ellipse at center, var(--hs-bg-1) 0%, transparent 70%);
+  animation: hsvoy-fade-in 0.35s ease;
+  pointer-events: none;
+  perspective: 1400px;
+}
+.hsvoy-reveal.is-leaving { opacity: 0; transition: opacity 0.5s ease; }
+.hsvoy-reveal__deck {
+  font-family: var(--hs-title); font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--hs-accent-bright);
+  text-shadow: 0 2px 8px var(--hs-bg-0);
+}
+.hsvoy-reveal--danger .hsvoy-reveal__deck { color: var(--hs-brass-bright); }
+.hsvoy-reveal__card { width: min(300px, 38vh); aspect-ratio: 5 / 7; pointer-events: auto; cursor: pointer; }
+.hsvoy-reveal__inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) scale(0.6);
+  transition: transform 1.1s cubic-bezier(.25,.9,.3,1.15);
+}
+.hsvoy-reveal.is-flipped .hsvoy-reveal__inner { transform: rotateY(180deg) scale(1); }
+.hsvoy-reveal__face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--hs-r);
+  overflow: hidden;
+  border: 3px solid var(--hs-accent-line);
+  box-shadow: var(--hs-shadow), 0 0 40px var(--hs-accent-glow);
+  background: var(--hs-bg-0);
+}
+.hsvoy-reveal--danger .hsvoy-reveal__face { border-color: var(--hs-brass); box-shadow: var(--hs-shadow), 0 0 40px var(--hs-brass-soft); }
+.hsvoy-reveal__face img { width: 100%; height: 100%; object-fit: cover; border: none; display: block; }
+.hsvoy-reveal__face--front { transform: rotateY(180deg); }
+.hsvoy-reveal__name {
+  font-family: var(--hs-title); font-size: 30px;
+  color: var(--hs-ink-strong);
+  text-shadow: 0 2px 12px var(--hs-bg-0), 0 0 24px var(--hs-bg-0);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.5s ease 0.9s, transform 0.5s ease 0.9s;
+}
+.hsvoy-reveal.is-flipped .hsvoy-reveal__name { opacity: 1; transform: none; }
+/* Description réservée au MJ, sous le nom. */
+.hsvoy-reveal__gm {
+  max-width: min(420px, 80vw); margin: 0; padding: 8px 14px;
+  font-family: var(--hs-body); font-size: 16px; font-style: italic; text-align: center;
+  color: var(--hs-ink);
+  background: var(--hs-bg-1);
+  border: 1px solid var(--hs-glass-line);
+  border-radius: var(--hs-r-sm);
+  opacity: 0; transition: opacity 0.5s ease 1.2s;
+}
+.hsvoy-reveal.is-flipped .hsvoy-reveal__gm { opacity: 1; }
+@keyframes hsvoy-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Bandeau « Navigation parfaite » ---------- */
+.hsvoy-banner {
+  position: fixed; top: 30%; left: 50%; transform: translateX(-50%);
+  z-index: 9000;
+  padding: 14px 34px;
+  font-family: var(--hs-title); font-size: 28px;
+  color: var(--hs-ink-strong);
+  background: linear-gradient(180deg, var(--hs-bg-1), var(--hs-bg-0));
+  border: 1px solid var(--hs-accent-line);
+  border-radius: var(--hs-r);
+  box-shadow: var(--hs-shadow), 0 0 30px var(--hs-accent-glow);
+  animation: hsvoy-fade-in 0.4s ease;
+}
+.hsvoy-banner i { color: var(--hs-brass-bright); }
+.hsvoy-banner.is-leaving { opacity: 0; transition: opacity 0.5s ease; }
+
+/* ---------- Chat ---------- */
+.hsvoy-chat { margin: 0; }
+div.hsvoy-chat { display: flex; align-items: center; gap: 8px; }
+div.hsvoy-chat img { width: 48px; height: 66px; object-fit: cover; border-radius: 4px; border: 1px solid var(--hs-glass-line); }
