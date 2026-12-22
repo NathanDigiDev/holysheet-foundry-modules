@@ -12,6 +12,7 @@ espace de travail pour simplifier le développement. **Cible : FoundryVTT v14.**
 | `holysheet-custom-calendar/` | `holysheet-custom-calendar` | **Déprécié.** Calendrier custom + widget jour/nuit. `.js` |
 | `holysheet-lockpicking/` | `holysheet-lockpicking` | Mini-jeux de crochetage/cadenas, onglet sidebar « Mini-Jeux ». `.js` |
 | `holysheet-theater/` | `holysheet-theater` | Personnages en gros plan sur la carte (tuiles), roue d'expressions, troupes, météo native depuis la barre de gauche. Développé dans `HalTorns/holysheet-theater`. `.mjs` |
+| `holysheet-voyage-maritime/` | `holysheet-voyage-maritime` | Voyage maritime en jeu de plateau sur scène hexagonale (D6 à tour de rôle, cartes Événements/Dangers, vent, PV du navire), activé par une coche dans la config de scène. Développé dans `HalTorns/holysheet-voyage-maritime`. `.js` |
 
 Modules dépréciés (plus maintenus, code conservé) : `holysheet-quest-system`,
 `holysheet-custom-calendar`, `holysheet-gm-stories`, `holysheet-item-storage`.
