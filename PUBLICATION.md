@@ -8,6 +8,7 @@ Use these URLs when testing installation or filling package version data.
 
 | Package | Type | Manifest URL |
 | --- | --- | --- |
+| HolySheet Campagne | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-campagne-module.json` |
 | Holysheet Custom Calendar (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-custom-calendar-module.json` |
 | Holysheet Foundry Friendly Interface | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-foundry-friendly-interface-module.json` |
 | HolySheet GM Stories (deprecated) | Module | `https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-gm-stories-module.json` |
