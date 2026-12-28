@@ -1,133 +1,139 @@
 /* ============================================================
-   Voyage en mer — HUD de scène, carte retournée, bandeau.
-   Jetons HolySheet uniquement (var(--hs-*)).
+   Voyage en mer — barre de scène, carte retournée, bandeau.
    ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=IM+Fell+English+SC&display=swap");
 
-/* ---------- HUD (sans cadre, à gauche, à côté des contrôles de scène) ---------- */
-#hsvm-voyage-hud.hsvoy-hud {
+/* ---------- Barre « vergue » : fixe, en haut au centre ----------
+   Pièces peintes dans assets/ui/vergue/. Les sélecteurs portent l'id pour
+   passer devant les styles de boutons de Foundry et du socle HolySheet. */
+#hsvm-voyage-hud {
+  --vy-ink: #33190d;
+  --vy-cream: #f8e8c6;
+  --vy-dark: #1d0d05;
+  --vy-script: "IM Fell English SC", var(--hs-title);
   position: fixed;
-  top: 30vh;
-  left: calc(104px * var(--ui-scale, 1)); /* deux colonnes de contrôles */
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
   z-index: var(--z-index-ui);
-  width: 210px;
-  background: none;
-  border: none;
-  box-shadow: none;
-  font-family: var(--hs-body);
-  color: var(--hs-ink);
-  cursor: grab; touch-action: none; user-select: none;
+  width: min(664px, 100vw);
+  background: none; border: none; box-shadow: none;
+  font-family: "Alegreya", var(--hs-body);
+  font-size: 16px; line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  color: var(--vy-ink);
+  user-select: none;
+  pointer-events: none; /* la carte reste cliquable entre les pièces */
 }
-#hsvm-voyage-hud.hsvoy-hud:active, #hsvm-voyage-compass:active { cursor: grabbing; }
+#hsvm-voyage-hud :is(.hsvoy__spar, .hsvoy__sail, .hsvoy__flag, .hsvoy__wind, .hsvoy__gm) { pointer-events: auto; }
+#hsvm-voyage-hud p { margin: 0; }
+#hsvm-voyage-hud button {
+  height: auto; min-height: 0; margin: 0; padding: 0;
+  font-family: inherit; color: inherit;
+  background: none; border: none; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+#hsvm-voyage-hud button:focus-visible { outline: 2px solid var(--vy-cream); outline-offset: 1px; }
+#hsvm-voyage-hud button i { margin: 0; }
+
+#hsvm-voyage-hud .hsvoy__mini { width: 26px; height: 28px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; border-radius: 4px; }
+
+/* Vergue : coque du navire et outils */
+#hsvm-voyage-hud .hsvoy__spar {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 7px;
+  height: 56px; padding: 0 11%;
+  color: var(--vy-cream);
+  background: url("../assets/ui/vergue/vergue.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #10251f80);
+  text-shadow: 0 1px 2px var(--vy-dark), 0 0 4px var(--vy-dark);
+}
+#hsvm-voyage-hud .hsvoy__spar strong { font-size: 18px; font-weight: 700; white-space: nowrap; }
+#hsvm-voyage-hud .hsvoy__spar :is(button:hover, [aria-expanded="true"], [aria-pressed="true"]) { color: #ffd98a; background: #1d0d0580; }
+#hsvm-voyage-hud .hsvoy__gauge {
+  position: relative; flex: 1; min-width: 30px; height: 9px; overflow: hidden;
+  background: #1d0d05b0; border: 1px solid var(--vy-dark); border-radius: 2px;
+  box-shadow: 0 1px 0 #e2b06b40;
+}
+#hsvm-voyage-hud .hsvoy__gauge span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#e3c07a, #b2843c 55%, #80571f); transition: width 0.6s ease; }
+#hsvm-voyage-hud .is-low .hsvoy__gauge span { background: linear-gradient(#d9735a, #a43624 55%, #6d1d12); }
+#hsvm-voyage-hud .hsvoy__gauge::after {
+  --u: calc(100% / var(--ticks));
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--u) - 1px), #1d0d05b0 calc(var(--u) - 1px) var(--u));
+}
+
+/* Voile : joueur en cours et action de l'étape */
+#hsvm-voyage-hud .hsvoy__row { display: flex; align-items: flex-start; gap: 4px; padding: 0 8%; margin-top: -15px; }
+#hsvm-voyage-hud .hsvoy__sail {
+  flex: none; width: 224px; min-height: 158px; box-sizing: border-box; padding: 38px 24px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  text-align: center;
+  background: url("../assets/ui/vergue/voile.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 4px #10251f66);
+}
+#hsvm-voyage-hud .hsvoy__who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 25px/1.15 var(--vy-script); }
+#hsvm-voyage-hud .hsvoy__status b { font-size: 30px; font-weight: 800; line-height: 0.8; vertical-align: -3px; }
+#hsvm-voyage-hud .hsvoy__reason { font-weight: 700; color: #7d2a18; }
+#hsvm-voyage-hud .hsvoy__btn {
+  width: 158px; height: 42px; flex: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font: 400 18px/1 var(--vy-script); color: var(--vy-cream); text-shadow: 0 1px 2px #2a0905;
+  background: url("../assets/ui/vergue/plaque.webp") center / 100% 100% no-repeat;
+}
+#hsvm-voyage-hud .hsvoy__btn i { font-size: 14px; }
+#hsvm-voyage-hud .hsvoy__btn:hover { filter: brightness(1.18); }
+#hsvm-voyage-hud .hsvoy__btn:active { transform: translateY(1px); }
+
+/* Pavillons : joueurs suivants, toile teintée à la couleur du joueur (assombrie : texte clair lisible) */
+#hsvm-voyage-hud .hsvoy__flag {
+  flex: 0 1 80px; min-width: 0; height: 98px; box-sizing: border-box; padding: 0 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700; color: var(--vy-cream);
+  text-shadow: 0 1px 2px var(--vy-dark), 0 0 3px var(--vy-dark);
+  background: color-mix(in srgb, var(--flag) 62%, #3a2212) url("../assets/ui/vergue/pavillon.webp") center / 100% 100% no-repeat;
+  background-blend-mode: multiply;
+  -webkit-mask: url("../assets/ui/vergue/pavillon.webp") center / 100% 100% no-repeat;
+  mask: url("../assets/ui/vergue/pavillon.webp") center / 100% 100% no-repeat;
+}
+#hsvm-voyage-hud .hsvoy__flag span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hsvm-voyage-hud button.hsvoy__flag:hover { filter: brightness(1.2); }
+
+/* Sens du vent (seulement quand il est imposé) */
+#hsvm-voyage-hud .hsvoy__wind { flex: none; margin-left: auto; padding-top: 14px; text-align: center; white-space: nowrap; font-weight: 700; color: #fff5dc; text-shadow: 0 1px 3px #0b2a24, 0 0 6px #0b2a24; }
+#hsvm-voyage-hud .hsvoy__compass { width: 70px; height: 70px; margin: 0 auto 2px; background: url("../assets/ui/vergue/medaillon.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px #10251f66); }
+#hsvm-voyage-hud .hsvoy__arrow { display: block; width: 100%; height: 100%; fill: #a83a28; stroke: var(--vy-ink); stroke-width: 1; stroke-linejoin: round; transition: transform 1.2s cubic-bezier(.3,1.4,.5,1); }
+#hsvm-voyage-hud .hsvoy__arrow path + path { fill: #74211a; }
+
+/* Outils du MJ (roue dentée) */
+#hsvm-voyage-hud .hsvoy__gm {
+  position: absolute; z-index: 3; top: 50px; right: 8%;
+  width: 224px; max-height: 60vh; overflow-y: auto; box-sizing: border-box; padding: 10px;
+  background: linear-gradient(170deg, #f1dfb6, #dfc592);
+  border: 1px solid #4a2814; border-radius: 3px;
+  box-shadow: 0 4px 9px #10251f80, inset 0 0 22px #9a6a3055;
+}
+#hsvm-voyage-hud .hsvoy__tool { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; min-height: 30px; padding: 3px 8px; text-align: left; border-radius: 3px; }
+#hsvm-voyage-hud .hsvoy__tool i { width: 18px; text-align: center; }
+#hsvm-voyage-hud .hsvoy__tool span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hsvm-voyage-hud .hsvoy__gm button:hover { background: #c99f5b55; }
+#hsvm-voyage-hud .hsvoy__crew { list-style: none; margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px solid #4a281455; }
+#hsvm-voyage-hud .hsvoy__crew:empty { display: none; }
+#hsvm-voyage-hud .hsvoy__crew li { display: flex; align-items: center; margin: 0; }
+#hsvm-voyage-hud .hsvoy__crew .is-current .hsvoy__tool { font-weight: 800; background: #c99f5b55; }
+#hsvm-voyage-hud .hsvoy__maxrow { display: flex; align-items: center; gap: 4px; padding: 0 0 0 8px; }
+#hsvm-voyage-hud .hsvoy__maxrow button:first-of-type { margin-left: auto; }
 
 /* ---------- Boussole détachée ---------- */
 #hsvm-voyage-compass {
   position: fixed;
   top: 30vh;
-  left: calc(104px * var(--ui-scale, 1) + 226px);
+  left: calc(104px * var(--ui-scale, 1)); /* à droite des deux colonnes de contrôles */
   z-index: var(--z-index-ui);
   width: 180px; height: 180px;
   background: none; border-radius: 50%;
   cursor: grab; touch-action: none; user-select: none;
 }
 #hsvm-voyage-compass img { display: block; width: 100%; height: 100%; border: none; }
-
-.hsvoy {
-  display: flex; flex-direction: column; gap: 8px;
-  max-height: 60vh; overflow-y: auto;
-  padding: 10px;
-  background: linear-gradient(180deg, var(--hs-bg-1), var(--hs-bg-0));
-  border: 1px solid var(--hs-glass-line);
-  border-radius: var(--hs-r-sm);
-  box-shadow: var(--hs-shadow-sm);
-}
-.hsvoy:empty { display: none; }
-
-.hsvoy__bar { display: flex; align-items: center; margin: -4px 0; }
-.hsvoy__grip { flex: 1; padding-left: 22px; text-align: center; color: var(--hs-muted); }
-.hsvoy__mini[aria-pressed="true"] { color: var(--hs-accent-bright); border-color: var(--hs-accent-line); }
-.hsvoy__hull { display: flex; align-items: center; gap: 6px; }
-.hsvoy__hull > i { color: var(--hs-brass-bright); }
-.hsvoy__hull strong { font-family: var(--hs-title); font-size: 13px; color: var(--hs-ink-strong); white-space: nowrap; }
-.hsvoy__gauge {
-  flex: 1; height: 8px;
-  background: var(--hs-glass-2);
-  border: 1px solid var(--hs-glass-line-soft);
-  border-radius: 999px; overflow: hidden;
-}
-.hsvoy__gauge span {
-  display: block; height: 100%;
-  background: linear-gradient(90deg, var(--hs-accent-deep), var(--hs-accent-bright));
-  transition: width 0.6s ease;
-}
-.hsvoy__hull.is-low .hsvoy__gauge { border-color: var(--hs-brass); box-shadow: 0 0 10px var(--hs-brass-soft); }
-.hsvoy__hull.is-low .hsvoy__gauge span { background: linear-gradient(90deg, var(--hs-brass), var(--hs-brass-bright)); }
-
-/* ---------- Sens du vent (seulement quand il est imposé) ---------- */
-.hsvoy__wind { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.hsvoy__compass {
-  width: 76px; height: 76px; padding: 8px; box-sizing: border-box;
-  background: var(--hs-glass-2);
-  border: 2px solid var(--hs-brass-bright); border-radius: 50%;
-}
-.hsvoy__arrow { display: block; width: 100%; height: 100%; fill: var(--hs-ink-strong); transition: transform 1.2s cubic-bezier(.3,1.4,.5,1); }
-.hsvoy__wind span { font-size: 13px; color: var(--hs-ink); }
-
-/* ---------- Tour de rôle ---------- */
-.hsvoy__turn { display: flex; flex-direction: column; gap: 4px; }
-.hsvoy__who { display: flex; align-items: center; gap: 6px; }
-.hsvoy__who strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--hs-title); font-size: 17px; color: var(--hs-ink-strong); }
-.hsvoy__who strong.is-me { color: var(--hs-accent-bright); }
-.hsvoy__who button { margin-left: auto; }
-.hsvoy__status { margin: 0; font-size: 13px; color: var(--hs-muted); }
-.hsvoy__status b { font-family: var(--hs-title); font-size: 24px; line-height: 1; color: var(--hs-accent-bright); }
-.hsvoy__reason { margin: 0; font-size: 12px; font-style: italic; color: var(--hs-brass-bright); }
-.hsvoy__next { margin: 0; font-size: 11px; color: var(--hs-muted); }
-
-.hsvoy__btn {
-  width: 100%; height: auto;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 4px 8px;
-  font-family: var(--hs-title); font-size: 12px;
-  color: var(--hs-ink);
-  background: var(--hs-glass-2);
-  border: 1px solid var(--hs-glass-line);
-  border-radius: var(--hs-r-sm);
-  cursor: pointer;
-}
-.hsvoy__btn:hover { border-color: var(--hs-accent-line); box-shadow: 0 0 10px var(--hs-accent-glow); }
-.hsvoy__btn.is-primary {
-  padding: 8px; margin: 4px 0; font-size: 14px;
-  color: var(--hs-ink-strong);
-  background: linear-gradient(180deg, var(--hs-accent), var(--hs-accent-deep));
-  border-color: var(--hs-accent-line);
-}
-.hsvoy__mini {
-  width: 22px; height: 22px; min-height: 0; flex: 0 0 22px; padding: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10px; line-height: 1;
-  color: var(--hs-ink); background: var(--hs-glass-2);
-  border: 1px solid var(--hs-glass-line-soft); border-radius: 50%;
-  cursor: pointer;
-}
-
-/* ---------- Outils du MJ (roue dentée) ---------- */
-.hsvoy__gm { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--hs-glass-line-soft); padding-top: 8px; }
-.hsvoy__crew { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.hsvoy__crew li { display: flex; align-items: center; gap: 4px; margin: 0; }
-.hsvoy__name {
-  flex: 1; min-width: 0; width: auto; height: auto; min-height: 0;
-  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
-  padding: 2px 8px;
-  font-family: var(--hs-title); font-size: 12px; line-height: 1.4;
-  color: var(--hs-muted);
-  background: var(--hs-glass);
-  border: 1px solid var(--hs-glass-line-soft);
-  border-radius: var(--hs-r-sm);
-  cursor: pointer;
-}
-.hsvoy__crew li.is-current .hsvoy__name { color: var(--hs-ink-strong); border-color: var(--hs-accent-line); background: var(--hs-accent-soft); }
-.hsvoy__maxrow { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--hs-muted); }
-.hsvoy__maxrow button:first-of-type { margin-left: auto; }
 
 /* ---------- Carte retournée ---------- */
 .hsvoy-reveal {

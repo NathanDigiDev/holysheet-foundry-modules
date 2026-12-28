@@ -1,37 +1,42 @@
 <div class="hsvoy">
   {{#unless off}}
-  <div class="hsvoy__bar">
-    <span class="hsvoy__grip" data-drag-reset title="{{localize "HSVOY.DragHint"}}"><i class="fa-solid fa-grip-lines"></i></span>
+  <div class="hsvoy__spar {{#if hullLow}}is-low{{/if}}">
+    <i class="fa-solid fa-sailboat" aria-hidden="true"></i>
+    {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="hullDown" title="−1" aria-label="{{localize "HSVOY.Hull"}} −1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+    <strong title="{{localize "HSVOY.Hull"}}">{{hull}} / {{hullMax}}</strong>
+    {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="hullUp" title="+1" aria-label="{{localize "HSVOY.Hull"}} +1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    <div class="hsvoy__gauge" style="--ticks: {{hullTicks}}" title="{{localize "HSVOY.Hull"}}"><span style="width: {{hullPct}}%"></span></div>
     <button type="button" class="hsvoy__mini" data-action="toggleCompass" title="{{localize "HSVOY.Compass"}}" aria-label="{{localize "HSVOY.Compass"}}" aria-pressed="{{compassOn}}"><i class="fa-solid fa-compass"></i></button>
-  </div>
-  <div class="hsvoy__hull {{#if hullLow}}is-low{{/if}}" title="{{localize "HSVOY.Hull"}}">
-    <i class="fa-solid fa-ship"></i>
-    <div class="hsvoy__gauge"><span style="width: {{hullPct}}%"></span></div>
-    {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="hullDown" title="−1"><i class="fa-solid fa-minus"></i></button>{{/if}}
-    <strong>{{hull}} / {{hullMax}}</strong>
-    {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="hullUp" title="+1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="toggleGm" title="{{localize "HSVOY.GmTools"}}" aria-label="{{localize "HSVOY.GmTools"}}" aria-expanded="{{gmOpen}}"><i class="fa-solid fa-gear"></i></button>{{/if}}
   </div>
 
-  {{#if wind.imposed}}
-  <div class="hsvoy__wind">
-    <div class="hsvoy__compass" role="img" aria-label="{{wind.label}}">
-      <svg class="hsvoy__arrow" style="transform: rotate({{wind.from}}deg)" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 28h26V15l22 17-22 17V36H8z" /></svg>
+  <div class="hsvoy__row">
+    <div class="hsvoy__sail">
+      <strong class="hsvoy__who">{{name}}</strong>
+      {{#if reason}}<p class="hsvoy__reason">{{reason}}</p>{{/if}}
+      {{#if status}}<p class="hsvoy__status">{{#if roll}}<b>{{roll}}</b> {{/if}}{{status}}</p>{{/if}}
+      {{#if canRoll}}<button type="button" class="hsvoy__btn" data-action="roll"><i class="fa-solid fa-dice"></i> {{localize "HSVOY.Roll" dice=dice}}</button>{{/if}}
+      {{#if canValidate}}<button type="button" class="hsvoy__btn" data-action="validate"><i class="fa-solid fa-anchor"></i> {{localize "HSVOY.Validate"}}</button>{{/if}}
+      {{#if canUnlock}}<button type="button" class="hsvoy__btn" data-action="unlock"><i class="fa-solid fa-lock-open"></i> {{localize "HSVOY.Unlock"}}</button>{{/if}}
+      {{#if canRefresh}}<button type="button" class="hsvoy__btn" data-action="refreshCrew"><i class="fa-solid fa-users"></i> {{localize "HSVOY.Refresh"}}</button>{{/if}}
     </div>
-    <span>{{localize "HSVOY.WindTitle"}}</span>
-  </div>
-  {{/if}}
 
-  <div class="hsvoy__turn">
-    <div class="hsvoy__who">
-      {{#if name}}<strong class="{{#if mine}}is-me{{/if}}">{{name}}</strong>{{/if}}
-      {{#if isGM}}<button type="button" class="hsvoy__mini" data-action="toggleGm" title="{{localize "HSVOY.GmTools"}}" aria-expanded="{{gmOpen}}"><i class="fa-solid fa-gear"></i></button>{{/if}}
+    {{#each next}}
+    {{#if ../isGM}}
+    <button type="button" class="hsvoy__flag" style="--flag: {{this.color}}" data-action="setCurrent" data-id="{{this.id}}" title="{{this.name}} : {{localize "HSVOY.SetCurrent"}}"><span>{{this.name}}</span></button>
+    {{else}}
+    <div class="hsvoy__flag" style="--flag: {{this.color}}" title="{{this.name}}"><span>{{this.name}}</span></div>
+    {{/if}}
+    {{/each}}
+
+    {{#if wind.imposed}}
+    <div class="hsvoy__wind">
+      <div class="hsvoy__compass" role="img" aria-label="{{wind.label}}">
+        <svg class="hsvoy__arrow" style="transform: rotate({{wind.from}}deg)" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 32 9 26.5 17 30.5H36L33 21 55 32Z" /><path d="M13 32 9 37.5 17 33.5H36L33 43 55 32Z" /></svg>
+      </div>
+      <span>{{localize "HSVOY.WindTitle"}}</span>
     </div>
-    {{#unless canRoll}}<p class="hsvoy__status">{{#if roll}}<b>{{roll}}</b> {{/if}}{{status}}</p>{{/unless}}
-    {{#if reason}}<p class="hsvoy__reason">{{reason}}</p>{{/if}}
-    {{#if canRoll}}<button type="button" class="hsvoy__btn is-primary" data-action="roll"><i class="fa-solid fa-dice"></i> {{localize "HSVOY.Roll" dice=dice}}</button>{{/if}}
-    {{#if canValidate}}<button type="button" class="hsvoy__btn is-primary" data-action="validate"><i class="fa-solid fa-anchor"></i> {{localize "HSVOY.Validate"}}</button>{{/if}}
-    {{#if canUnlock}}<button type="button" class="hsvoy__btn is-primary" data-action="unlock"><i class="fa-solid fa-lock-open"></i> {{localize "HSVOY.Unlock"}}</button>{{/if}}
-    {{#if nextName}}<p class="hsvoy__next">{{localize "HSVOY.Then" name=nextName}}</p>{{/if}}
+    {{/if}}
   </div>
 
   {{#if gmOpen}}
@@ -39,20 +44,20 @@
     <ol class="hsvoy__crew">
       {{#each crew}}
       <li class="{{#if this.current}}is-current{{/if}}">
-        <button type="button" class="hsvoy__name" data-action="setCurrent" data-id="{{this.id}}" title="{{localize "HSVOY.SetCurrent"}}">{{this.name}}</button>
-        {{#unless this.first}}<button type="button" class="hsvoy__mini" data-action="moveUp" data-id="{{this.id}}" title="{{localize "HSVOY.MoveUp"}}"><i class="fa-solid fa-arrow-up"></i></button>{{/unless}}
+        <button type="button" class="hsvoy__tool" data-action="setCurrent" data-id="{{this.id}}" title="{{localize "HSVOY.SetCurrent"}}"><span>{{this.name}}</span></button>
+        {{#unless this.first}}<button type="button" class="hsvoy__mini" data-action="moveUp" data-id="{{this.id}}" title="{{localize "HSVOY.MoveUp"}}" aria-label="{{localize "HSVOY.MoveUp"}}"><i class="fa-solid fa-arrow-up"></i></button>{{/unless}}
       </li>
       {{/each}}
     </ol>
-    <button type="button" class="hsvoy__btn" data-action="next"><i class="fa-solid fa-forward"></i> {{localize "HSVOY.Next"}}</button>
-    <button type="button" class="hsvoy__btn" data-action="refreshCrew"><i class="fa-solid fa-users"></i> {{localize "HSVOY.RefreshCrew"}}</button>
-    {{#if wind.imposed}}<button type="button" class="hsvoy__btn" data-action="clearWind"><i class="fa-solid fa-wind"></i> {{localize "HSVOY.ClearWind"}}</button>{{/if}}
-    <button type="button" class="hsvoy__btn" data-action="reset"><i class="fa-solid fa-rotate"></i> {{localize "HSVOY.Reset"}}</button>
+    <button type="button" class="hsvoy__tool" data-action="next"><i class="fa-solid fa-forward"></i> {{localize "HSVOY.Next"}}</button>
+    <button type="button" class="hsvoy__tool" data-action="refreshCrew"><i class="fa-solid fa-users"></i> {{localize "HSVOY.RefreshCrew"}}</button>
+    {{#if wind.imposed}}<button type="button" class="hsvoy__tool" data-action="clearWind"><i class="fa-solid fa-wind"></i> {{localize "HSVOY.ClearWind"}}</button>{{/if}}
     <div class="hsvoy__maxrow">{{localize "HSVOY.HullMax"}}
-      <button type="button" class="hsvoy__mini" data-action="hullMaxDown" title="−1"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" class="hsvoy__mini" data-action="hullMaxDown" title="−1" aria-label="{{localize "HSVOY.HullMax"}} −1"><i class="fa-solid fa-minus"></i></button>
       <strong>{{hullMax}}</strong>
-      <button type="button" class="hsvoy__mini" data-action="hullMaxUp" title="+1"><i class="fa-solid fa-plus"></i></button>
+      <button type="button" class="hsvoy__mini" data-action="hullMaxUp" title="+1" aria-label="{{localize "HSVOY.HullMax"}} +1"><i class="fa-solid fa-plus"></i></button>
     </div>
+    <button type="button" class="hsvoy__tool" data-action="reset"><i class="fa-solid fa-rotate"></i> {{localize "HSVOY.Reset"}}</button>
   </div>
   {{/if}}
   {{/unless}}
