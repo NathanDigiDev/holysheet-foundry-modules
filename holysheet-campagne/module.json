@@ -1,0 +1,24 @@
+{
+  "id": "holysheet-campagne",
+  "type": "module",
+  "title": "HolySheet Campagne",
+  "description": "Importe dans Foundry les fiches préparées dans l'application HolySheet Campagne.",
+  "version": "0.1.0",
+  "authors": [{ "name": "HalTorns" }],
+  "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
+  "relationships": { "systems": [{ "id": "holysheet", "type": "system" }] },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/holysheet.css", "styles/campagne.css"],
+  "languages": [
+    { "lang": "fr", "name": "Français", "path": "lang/fr.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "media": [],
+  "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
+  "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-campagne-module.json",
+  "download": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-campagne.zip",
+  "readme": "https://github.com/NathanDigiDev/holysheet-foundry-modules/blob/main/holysheet-campagne/README.md",
+  "changelog": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases",
+  "bugs": "https://github.com/NathanDigiDev/holysheet-foundry-modules/issues",
+  "license": "https://opensource.org/licenses/MIT"
+}

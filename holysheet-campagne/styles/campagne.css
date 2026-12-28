@@ -1,0 +1,24 @@
+.hsc { display: grid; gap: 14px; padding: 16px; color: var(--hs-ink); font-family: var(--hs-body); }
+.hsc :is(h2, p) { margin: 0; border: 0; }
+.hsc h2 { color: var(--hs-brass-bright); font-family: var(--hs-title); font-size: 18px; letter-spacing: 0.05em; overflow-wrap: anywhere; }
+.hsc button { width: auto; min-height: 36px; padding: 0 14px; }
+.hsc header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hsc footer { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--hs-glass-line-soft); }
+.holysheet .hsc-principal { color: var(--hs-ink-strong); border-color: var(--hs-accent-line); background: var(--hs-accent-deep); }
+.holysheet .hsc-principal:disabled { opacity: 0.5; cursor: default; }
+.hsc-code { display: flex; gap: 10px; }
+.hsc .hsc-code input { flex: 1; height: 40px; font-size: 18px; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; }
+.holysheet.holysheet-campagne.dialog .window-content { padding: 16px; }
+.hsc-tout { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--hs-muted); }
+.hsc-liste { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+.hsc-ligne { display: grid; grid-template-columns: auto 22px 1fr auto; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--hs-glass-line-soft); border-radius: var(--hs-r-sm); background: var(--hs-glass); cursor: pointer; }
+.hsc-ligne:hover { border-color: var(--hs-accent-line); }
+.hsc-ligne > i { color: var(--hs-brass); text-align: center; }
+.hsc-ligne b { display: block; color: var(--hs-ink-strong); font-weight: 600; overflow-wrap: anywhere; }
+.hsc-ligne small { color: var(--hs-muted); font-size: 13px; }
+.hsc-ligne em { padding: 2px 9px; color: var(--hs-brass-bright); font-size: 12px; font-style: normal; border: 1px solid var(--hs-brass-soft); border-radius: 99px; }
+.hsc-erreur { padding: 9px 12px; color: var(--hs-brass-bright); border: 1px solid var(--hs-brass-soft); border-radius: var(--hs-r-sm); background: var(--hs-glass); }
+.hsc-vide { color: var(--hs-muted); }
+.hsc-faits { display: grid; gap: 10px; }
+.hsc-faits h2 { font-size: 14px; color: var(--hs-accent-bright); }
+.hsc-faits div { display: flex; flex-wrap: wrap; gap: 8px; }

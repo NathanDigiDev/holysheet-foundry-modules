@@ -1,0 +1,43 @@
+{
+  "HSC": {
+    "Titre": "HolySheet Campagne",
+    "Ouvrir": "Import",
+    "Aide": "Imports the sheets prepared in the HolySheet Campagne application.",
+    "CodeAide": "In the application, open your campaign and click “Foundry” at the top right. Type the pairing code here. You only need it once.",
+    "Code": "Pairing code",
+    "Associer": "Pair",
+    "ChangerCode": "Change code",
+    "Fichier": "Import a file",
+    "Actualiser": "Refresh the list",
+    "Attente": "Connecting to the application… If your browser asks for a permission, allow it.",
+    "Reessayer": "Try again",
+    "Tout": "Select all",
+    "Vide": "No sheet is waiting. In the application, tick “À synchroniser avec Foundry” at the bottom of a sheet.",
+    "Existe": "Already imported",
+    "ExisteAide": "The current version will be kept as “…_old”.",
+    "Importer": "Import selection ({n})",
+    "RienDeCoche": "Select at least one sheet",
+    "Images": "Uploading images…",
+    "EnCours": "Importing {i} of {n}",
+    "Importes": "Imported",
+    "Fini": "Import complete. Sheets imported: {n}.",
+    "Annuler": "Cancel",
+    "Remplacer": {
+      "Titre": "Already in Foundry",
+      "Texte": "These documents will be updated ({n}). Their current version is copied first:",
+      "Oui": "Copy and update"
+    },
+    "Type": { "perso": "Character", "avance": "Advanced character", "lieu": "Place", "objet": "Item", "histoire": "Story element", "quete": "Quest" },
+    "Document": { "Actor": "Actor", "Item": "Item", "JournalEntry": "Journal" },
+    "Erreur": {
+      "Injoignable": "The application is not responding. Check that it is open on this PC and that your browser is allowed to reach apps on this device.",
+      "Code": "This code does not match the one in the application.",
+      "Campagne": "No campaign is open in the application. Open one, then try again.",
+      "Reponse": "The application returned an error. Restart it, then try again.",
+      "Version": "The application and the module versions do not match. Update both.",
+      "Fichier": "This file does not come from HolySheet Campagne, or it is damaged.",
+      "Image": "Foundry refused the image {nom}.",
+      "Fiche": "“{nom}” was not imported: {raison}"
+    }
+  }
+}

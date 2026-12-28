@@ -1,0 +1,48 @@
+<section class="hsc">
+  {{#if erreur}}<p class="hsc-erreur" role="alert"><i class="fa-solid fa-triangle-exclamation" inert></i> {{erreur}}</p>{{/if}}
+
+  {{#if faits.length}}
+  <div class="hsc-faits">
+    <h2><i class="fa-solid fa-check" inert></i> {{localize "HSC.Importes"}}</h2>
+    <div>{{#each faits}}<button type="button" data-action="montrer" data-uuid="{{this.uuid}}">{{this.nom}}</button>{{/each}}</div>
+  </div>
+  {{/if}}
+
+  {{#if attente}}
+  <p class="hsc-vide">{{localize "HSC.Attente"}}</p>
+  {{else if liste}}
+  <header>
+    <h2>{{campagne}}</h2>
+    <button type="button" data-action="actualiser" data-tooltip="HSC.Actualiser" aria-label="{{localize "HSC.Actualiser"}}"><i class="fa-solid fa-rotate" inert></i></button>
+  </header>
+  {{#if elements.length}}
+  <label class="hsc-tout"><input type="checkbox" name="tout" checked> {{localize "HSC.Tout"}}</label>
+  <div class="hsc-liste">
+    {{#each elements}}
+    <label class="hsc-ligne">
+      <input type="checkbox" name="fiche" value="{{this.id}}" checked>
+      <i class="fa-solid {{this.icone}}" inert></i>
+      <span><b>{{this.nom}}</b><small>{{this.detail}}</small></span>
+      {{#if this.existe}}<em data-tooltip="HSC.ExisteAide">{{localize "HSC.Existe"}}</em>{{/if}}
+    </label>
+    {{/each}}
+  </div>
+  <button type="button" class="hsc-principal" data-action="importer"><i class="fa-solid fa-file-import" inert></i> <span></span></button>
+  {{else}}
+  <p class="hsc-vide">{{localize "HSC.Vide"}}</p>
+  {{/if}}
+  {{else if code}}
+  <button type="button" class="hsc-principal" data-action="actualiser"><i class="fa-solid fa-rotate" inert></i> {{localize "HSC.Reessayer"}}</button>
+  {{else}}
+  <p>{{localize "HSC.CodeAide"}}</p>
+  <div class="hsc-code">
+    <input type="text" name="code" placeholder="XXXX-XXXX" aria-label="{{localize "HSC.Code"}}" autocomplete="off" spellcheck="false" maxlength="12" autofocus>
+    <button type="button" class="hsc-principal" data-action="associer">{{localize "HSC.Associer"}}</button>
+  </div>
+  {{/if}}
+
+  <footer>
+    <button type="button" data-action="fichier"><i class="fa-solid fa-file" inert></i> {{localize "HSC.Fichier"}}</button>
+    {{#if code}}<button type="button" data-action="oublier"><i class="fa-solid fa-key" inert></i> {{localize "HSC.ChangerCode"}}</button>{{/if}}
+  </footer>
+</section>

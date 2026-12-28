@@ -1,0 +1,43 @@
+{
+  "HSC": {
+    "Titre": "HolySheet Campagne",
+    "Ouvrir": "Importer",
+    "Aide": "Importe les fiches préparées dans l'application HolySheet Campagne.",
+    "CodeAide": "Dans l'application, ouvre ta campagne puis clique sur « Foundry » en haut à droite. Recopie ici le code d'association. Il n'est demandé qu'une fois.",
+    "Code": "Code d'association",
+    "Associer": "Associer",
+    "ChangerCode": "Changer de code",
+    "Fichier": "Importer un fichier",
+    "Actualiser": "Actualiser la liste",
+    "Attente": "Connexion à l'application… Si ton navigateur demande une permission, accepte-la.",
+    "Reessayer": "Réessayer",
+    "Tout": "Tout cocher",
+    "Vide": "Aucune fiche en attente. Dans l'application, coche « À synchroniser avec Foundry » en bas d'une fiche.",
+    "Existe": "Déjà importé",
+    "ExisteAide": "La version actuelle sera gardée sous le nom « …_old ».",
+    "Importer": "Importer la sélection ({n})",
+    "RienDeCoche": "Coche au moins une fiche",
+    "Images": "Envoi des images…",
+    "EnCours": "Import en cours : {i} sur {n}",
+    "Importes": "Importé",
+    "Fini": "Import terminé. Fiches importées : {n}.",
+    "Annuler": "Annuler",
+    "Remplacer": {
+      "Titre": "Déjà dans Foundry",
+      "Texte": "Ces éléments vont être mis à jour ({n}). Leur version actuelle est d'abord copiée :",
+      "Oui": "Copier et mettre à jour"
+    },
+    "Type": { "perso": "Personnage", "avance": "Personnage avancé", "lieu": "Lieu", "objet": "Objet", "histoire": "Élément d'histoire", "quete": "Quête" },
+    "Document": { "Actor": "Acteur", "Item": "Objet", "JournalEntry": "Journal" },
+    "Erreur": {
+      "Injoignable": "L'application ne répond pas. Vérifie qu'elle est ouverte sur ce PC et que ton navigateur a la permission d'accéder aux applications de cet appareil.",
+      "Code": "Ce code ne correspond pas à celui de l'application.",
+      "Campagne": "Aucune campagne n'est ouverte dans l'application. Ouvres-en une, puis réessaie.",
+      "Reponse": "L'application a répondu par une erreur. Redémarre-la, puis réessaie.",
+      "Version": "L'application et le module n'ont pas la même version. Mets les deux à jour.",
+      "Fichier": "Ce fichier ne vient pas de HolySheet Campagne, ou il est abîmé.",
+      "Image": "Foundry a refusé l'image {nom}.",
+      "Fiche": "« {nom} » n'a pas été importé : {raison}"
+    }
+  }
+}

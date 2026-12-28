@@ -25,6 +25,7 @@ jobs:
           mkdir -p dist
 
           packages=(
+            "holysheet-campagne:holysheet-campagne.zip:holysheet-campagne-module.json"
             "holysheet-custom-calendar:holysheet-custom-calendar.zip:holysheet-custom-calendar-module.json"
             "holysheet-foundry-friendly-interface:holysheet-foundry-friendly-interface.zip:holysheet-foundry-friendly-interface-module.json"
             "holysheet-FVTT-System:holysheet.zip:holysheet-system.json"
