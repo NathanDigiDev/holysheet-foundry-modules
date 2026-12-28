@@ -3,7 +3,7 @@
   "type": "module",
   "title": "HolySheet Voyage maritime",
   "description": "Voyage maritime en jeu de plateau pour Foundry VTT v14 : sur une scène à grille hexagonale, les joueurs lancent 1D6 à tour de rôle, déplacent le navire et tirent des cartes Événements ou Dangers des mers. Sens du vent, tempêtes et barre de vie du navire. S'active d'une coche dans la configuration de la scène.",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "authors": [{ "name": "HolySheet" }],
   "url": "https://github.com/NathanDigiDev/holysheet-foundry-modules",
   "manifest": "https://github.com/NathanDigiDev/holysheet-foundry-modules/releases/latest/download/holysheet-voyage-maritime-module.json",

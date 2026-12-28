@@ -83,9 +83,9 @@ async function save(scene, state) {
 /* -------------------------------------------- */
 
 export function registerVoyageHooks() {
-  // Disposition propre à ce navigateur : { panel: {x, y}, compass: {x, y}, compassOn }
+  // Disposition propre à ce navigateur : { compass: {x, y}, compassOn }
   game.settings.register(MODULE_ID, "layout", { scope: "client", config: false, type: Object, default: {} });
-  window.addEventListener("resize", () => { place(hud?.element, "panel"); place(compassEl(), "compass"); });
+  window.addEventListener("resize", () => place(compassEl(), "compass"));
 
   // Coche « Voyage maritime » dans la configuration de la scène (onglet Basiques).
   Hooks.on("renderSceneConfig", (app, element) => injectSceneToggle(app, element));
@@ -431,7 +431,7 @@ function showBanner(data) {
 /*  HUD (barre de vie, vent, tour de rôle)    */
 /* -------------------------------------------- */
 
-/* Déplacement à la souris du panneau et de la boussole. */
+/* Déplacement à la souris de la boussole (la barre, elle, reste en haut au centre). */
 let layout = null;
 const getLayout = () => (layout ??= { ...game.settings.get(MODULE_ID, "layout") });
 const saveLayout = () => game.settings.set(MODULE_ID, "layout", { ...layout });
@@ -550,7 +550,8 @@ class VoyageHud extends HandlebarsApplicationMixin(ApplicationV2) {
     const mine = curId === game.user.id;
     const ratio = s.hullMax ? s.hull / s.hullMax : 0;
 
-    const status = L(s.order.length ? `HSVOY.Status.${s.phase}` : "HSVOY.NoCrew");
+    const crewed = s.order.length > 0;
+    const canAct = mine || isGM;
     const nameOf = (id) => game.users.get(id)?.name ?? "?";
 
     // Le gabarit repart de l'ancien angle ; _onRender tourne au plus court vers le nouveau.
@@ -571,29 +572,30 @@ class VoyageHud extends HandlebarsApplicationMixin(ApplicationV2) {
       hull: s.hull, hullMax: s.hullMax,
       hullPct: Math.round(Math.max(0, Math.min(1, ratio)) * 100),
       hullLow: ratio <= 0.35,
+      hullTicks: s.hullMax <= 40 ? s.hullMax : 10, // au-delà, un trait par PV serait illisible
       crew: s.order.map((id, i) => ({ id, name: nameOf(id), current: i === s.current, first: i === 0 })),
       mine,
-      name: curId ? (mine ? L("HSVOY.You") : nameOf(curId)) : null,
-      nextName: s.order.length > 1 ? nameOf(s.order[(s.current + 1) % s.order.length]) : null,
-      status,
+      name: !crewed ? L("HSVOY.CrewEmpty") : mine ? L("HSVOY.You") : nameOf(curId),
+      // Joueurs suivants, dans l'ordre de passage.
+      next: [...s.order.slice(s.current + 1), ...s.order.slice(0, s.current)]
+        .map((id) => ({ id, name: nameOf(id), color: String(game.users.get(id)?.color ?? "#5b4632") })),
+      // Le bouton suffit quand on peut agir, sauf pour rappeler le résultat du dé.
+      status: !crewed ? L("HSVOY.NoCrew")
+        : s.phase === "move" ? L(s.roll === 1 ? "HSVOY.Status.move1" : "HSVOY.Status.move")
+        : (s.phase === "roll" ? canAct : isGM) ? null : L(`HSVOY.Status.${s.phase}`),
       dice: `${s.dice || 1}D6`,
       reason: s.reason && s.reason !== "wind" && s.phase === "roll" ? L(`HSVOY.Reason.${s.reason}`) : null,
       roll: s.phase === "move" ? s.roll : null,
-      canRoll: s.phase === "roll" && (mine || isGM),
-      canValidate: s.phase === "move" && (mine || isGM),
-      canUnlock: isGM && s.phase === "locked" && s.order.length > 0,
+      canRoll: crewed && s.phase === "roll" && canAct,
+      canValidate: crewed && s.phase === "move" && canAct,
+      canUnlock: crewed && isGM && s.phase === "locked",
+      canRefresh: isGM && !crewed,
       wind
     };
   }
 
-  async _onFirstRender(context, options) {
-    await super._onFirstRender(context, options);
-    makeDraggable(this.element, "panel");
-  }
-
   async _onRender(context, options) {
     await super._onRender(context, options);
-    place(this.element, "panel");
     const arrow = this.element.querySelector(".hsvoy__arrow");
     if (!arrow) return;
     arrow.getBoundingClientRect(); // fixe l'angle de départ, sinon pas d'animation
